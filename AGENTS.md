@@ -1,3 +1,9 @@
+## 28/11/2026 — Mais presença
+
+Pedido do dono: **“eu quero melhorar essa landing, quero que ela tenha mais presença.”** Decisão: presença **visual** — mais impacto, empresa de tecnologia segura de si, não um site tímido. SEO/AEO do commit d1760dc não é o foco.
+
+Implementado neste checkout (branch `feat/mais-presenca`): abertura mais forte (H1 maior e mais pesado, escultura azul com mais escala, CTA principal mais evidente, lede mais pesado), títulos de seção e de projetos com mais escala e peso, botões mais pesados, molduras de prova com mais sombra, e dois capítulos (`#servico` e `#faq`) em fundo de tinta `#142033` com texto claro, dentro da paleta existente. Identidade, pessoas, fotos, contatos, oferta, preços, fatos dos projetos, superfícies para máquinas, arte de compartilhamento v1 e metadados preservados. `openingPhoto` permanece `null`. Nada da lista “Em aberto com o dono” foi implementado; “Os combinados” segue comentado. Modos de movimento, palcos existentes, movimento reduzido, sem-JS, texto ampliado, foco e teclado preservados; nenhum palco fixo novo.
+
 ## Documentação e QA — orientação vigente de 01/11/2026
 
 Não salvar resultados de testes, relatórios de verificação, JSONs de execução, logs, capturas, miniaturas ou outros artefatos de QA em `docs/`, nem versioná-los em outro diretório. Informar os resultados somente no chat; se uma ferramenta precisar gerar arquivos temporários, usar a pasta temporária do sistema, fora do repositório. Esta orientação substitui as exigências históricas abaixo de registrar resultados e evidências em arquivos. Manter apenas a documentação técnica necessária, decisões de produto e fontes editáveis dos assets.

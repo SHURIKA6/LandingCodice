@@ -9,7 +9,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 body,button,a,summary{-webkit-tap-highlight-color:transparent}
 ::selection{background:var(--blue);color:white}
 h1,h2,h3,h4,p,figure{margin:0}
-h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.03;letter-spacing:-.055em}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.03;letter-spacing:-.055em}
 em{font-style:normal;color:var(--blue)}
 a{color:inherit;text-decoration:none}
 button,summary{font:inherit;color:inherit;cursor:pointer}
@@ -26,7 +26,7 @@ section[id]{scroll-margin-top:100px}
 .skip-link:focus{transform:none}
 .section-shell{width:calc(100% - 112px);max-width:1480px;margin-inline:auto}
 .eyebrow{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.5;display:flex;align-items:center;gap:10px}
-.button{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;min-height:54px;padding:15px 24px;font-size:15px;font-weight:600;border-radius:3px;transition:background .2s,color .2s}
+.button{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;min-height:58px;padding:17px 28px;font-size:15px;font-weight:700;border-radius:3px;transition:background .2s,color .2s}
 .button svg{width:20px;height:20px}
 .button-primary{background:var(--blue);color:white}
 .button-primary:hover{background:#203bd8}
@@ -117,7 +117,7 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 .work-section{background:var(--mist);padding-block:104px 112px;position:relative;z-index:2}
 .section-heading{position:relative;margin-bottom:80px;display:grid;grid-template-columns:1.2fr 1fr;column-gap:80px;align-items:end}
 .section-heading>.eyebrow{grid-column:1/-1;margin-bottom:28px}
-.section-heading h2{font-size:clamp(48px,5.5vw,86px);font-weight:500}
+.section-heading h2{font-size:clamp(56px,6.4vw,104px);font-weight:700}
 .section-heading>p:last-child:not(.eyebrow){max-width:31ch;justify-self:end;font-size:17px;padding-bottom:4px}
 /* Both projects (owner, 06/11/2026): the words beside the capture, one case on each side, one label
    pattern (category, name, status, description, tags, links). The words come first in the DOM. */
@@ -128,7 +128,7 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 .corretor-case>.case-copy{grid-column:2;grid-row:1}
 .corretor-case>.project-stage{grid-column:1;grid-row:1;min-width:0}
 .case-copy-text>.eyebrow{font-size:10px;margin-bottom:24px}
-.case-copy h3{font-size:clamp(40px,4.2vw,66px);font-weight:500}
+.case-copy h3{font-size:clamp(46px,4.8vw,74px);font-weight:700}
 .case-copy h3 em{font-size:.79em}
 .case-dot{color:var(--blue)}
 .case-copy-text>.case-tagline{margin-top:16px}
@@ -140,7 +140,7 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 /* A status, not a control: no pill, no border, nothing that reads as clickable. */
 .project-status{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.02em;line-height:1.5;color:var(--quiet)}
 .project-status::before{content:'';width:6px;height:6px;background:currentColor;flex-shrink:0}
-.project-browser{background:var(--paper);padding:12px;box-shadow:0 20px 45px #1420330d}
+.project-browser{background:var(--paper);padding:12px;box-shadow:0 28px 60px #1420331a}
 .browser-bar{display:flex;align-items:center;gap:12px;min-height:40px;padding:4px 8px 12px;font-size:11px;letter-spacing:.015em;color:var(--quiet)}
 .browser-dots{display:flex;gap:4px;margin-right:8px}
 .browser-dots i{width:5px;height:5px;border:1px solid currentColor;border-radius:50%}
@@ -161,7 +161,7 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 .feature-list li::before{content:'';width:5px;height:5px;background:var(--blue);flex-shrink:0}
 .case-scope{font-size:12px;line-height:1.65;color:var(--quiet);max-width:60ch}
 /* The same frame as the Corretor's: the two captures face each other across the zigzag. */
-.roger-media{min-width:0;background:var(--paper);padding:12px;box-shadow:0 20px 45px #1420330d}
+.roger-media{min-width:0;background:var(--paper);padding:12px;box-shadow:0 28px 60px #1420331a}
 .roger-media>img{width:100%;aspect-ratio:1.6;object-fit:cover;object-position:top}
 .case-links{display:flex;flex-wrap:wrap;gap:4px 24px}
 
@@ -170,7 +170,7 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 .package-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;border-top:1px solid var(--line);padding-top:44px}
 .package-summary{position:sticky;top:120px;align-self:start}
 .package-heading>.eyebrow{margin-bottom:26px}
-.package-heading h2{font-size:clamp(42px,4.4vw,68px);line-height:1.06;letter-spacing:-.045em;font-weight:500}
+.package-heading h2{font-size:clamp(48px,5vw,76px);line-height:1.06;letter-spacing:-.045em;font-weight:700}
 .package-heading>p:last-child{font-size:17px;line-height:1.65;margin-top:22px;max-width:40ch}
 .package-gloss{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:grid;gap:10px}
 .package-label{font:500 clamp(22px,2vw,30px)/1.2 var(--display);letter-spacing:-.03em;color:var(--ink)}
@@ -198,7 +198,7 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 /* The final blue field keeps the conversation one click away. */
 .contact-section{background:var(--blue);color:white;padding-top:88px;overflow:visible}
 .contact-heading>.eyebrow{color:#e0e7ff}
-.contact-heading h2{font-size:clamp(66px,8.4vw,130px);font-weight:500;position:relative;margin-top:28px;max-width:1100px}
+.contact-heading h2{font-size:clamp(72px,9vw,144px);font-weight:700;position:relative;margin-top:28px;max-width:1100px}
 .contact-heading h2 em{color:inherit}
 .contact-heading>p:last-child{font-size:17px;margin-top:32px;color:#e0e7ff;max-width:58ch}
 .founders{display:grid;grid-template-columns:1fr 1fr;gap:100px;margin-top:64px}
@@ -271,6 +271,29 @@ main.section-shell>p:first-child{margin-bottom:24px}
 .faq-item summary:hover{color:var(--blue)}
 .faq-item p{font-size:16px;line-height:1.65;color:var(--ink);max-width:72ch;padding:0 0 24px}
 @media(max-width:767px){.faq-section{padding-block:56px}.faq-section .section-heading{margin-bottom:32px}.faq-item summary{min-height:64px;font-size:19px}.faq-item p{font-size:15px}}
+
+/* Presence (28/11/2026): two chapters on ink, to break the light-field monotony. */
+.services-section, .faq-section { background: var(--ink); color: var(--paper); }
+.services-section .section-shell, .faq-section .section-shell { color: inherit; }
+.services-section .eyebrow, .faq-section .eyebrow { color: #a6b6cd; }
+.services-section .section-heading h2, .faq-section .section-heading h2 { color: var(--paper); }
+.services-section .section-heading > p:last-child:not(.eyebrow), .faq-section .section-heading > p:last-child:not(.eyebrow) { color: #a6b6cd; }
+/* services */
+.services-section .service-panel { border-top-color: rgb(247 249 252 / .16); }
+.services-section .service-panel-kicker { color: var(--paper); }
+.services-section .service-panel-phrase { color: #a6b6cd; }
+.services-section .service-panel-signature { color: var(--paper); }
+.services-section .service-panel-scope { color: var(--paper); }
+.services-section .service-panel-media { background: var(--paper); border-color: rgb(247 249 252 / .24); }
+.services-section .service-panels-closing-phrase { color: var(--paper); }
+.services-section .service-progress-track { background: rgb(247 249 252 / .2); }
+.services-section .service-progress-stops > span { border-color: rgb(247 249 252 / .3); background: var(--ink); }
+/* faq */
+.faq-section .faq-list { border-top-color: rgb(247 249 252 / .2); }
+.faq-section .faq-item { border-bottom-color: rgb(247 249 252 / .2); }
+.faq-section .faq-item summary { color: var(--paper); }
+.faq-section .faq-item summary svg { color: #a6b6cd; }
+.faq-section .faq-item p { color: #a6b6cd; }
 
 /* Editorial choreography extends the photographic stage into the next chapters. */
 .person-name>span{overflow:clip;padding-block:.12em;margin-block:-.12em}
