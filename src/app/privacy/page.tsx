@@ -23,6 +23,11 @@ export default function PrivacyPage() {
         serviço contratado.
       </p>
       <p>
+        Para acompanhar a velocidade das páginas, usamos o Vercel Speed Insights. Ele registra o endereço da página,
+        medidas de desempenho, tipo de dispositivo, sistema, navegador, velocidade da rede e país. Segundo a Vercel,
+        esses dados não são associados a um visitante nem a um endereço IP.
+      </p>
+      <p>
         Este site pode utilizar hospedagem e infraestrutura de terceiros, que podem registrar informações técnicas
         padrão, como endereço IP e tipo de navegador, para fins de segurança e funcionamento. Ao continuar
         navegando, você concorda com este tratamento. Para dúvidas sobre privacidade, entre em contato pelos

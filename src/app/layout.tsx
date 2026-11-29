@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { landing } from '../data/landing';
 import { sharingImage } from '../data/metadata';
 import { SmoothExperience } from '../components/experience/SmoothExperience';
@@ -30,5 +31,5 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="pt-BR" className={`${displayFont.variable} ${bodyFont.variable}`}><head>
     <meta name="theme-color" content="#f7f9fc" />
-  </head><body><a className="skip-link fixed z-[100] left-5 top-3 px-5.5 py-3 bg-ink text-white [transform:translateY(-200%)] focus:[transform:none]" href="#conteudo">Ir para o conteúdo</a><SmoothExperience>{children}</SmoothExperience></body></html>;
+  </head><body><a className="skip-link fixed z-[100] left-5 top-3 px-5.5 py-3 bg-ink text-white [transform:translateY(-200%)] focus:[transform:none]" href="#conteudo">Ir para o conteúdo</a><SmoothExperience>{children}</SmoothExperience><SpeedInsights /></body></html>;
 }

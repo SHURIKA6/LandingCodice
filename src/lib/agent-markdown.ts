@@ -79,7 +79,7 @@ export function pageMarkdown(pathname: string): string {
   const clean = pathname.replace(/\/$/, '') || '/';
   if (clean === '/about') return `# About Codice\n\nCodice is a programming and web design studio in Sinop, Mato Grosso, Brazil, serving the whole state: custom websites and systems by its devs and programmers, consulting, and maintenance of PCs, notebooks and networks. The packaged offer is a one-page website; custom software, consulting and maintenance are quoted separately. Team: Fernando Riad, Eduardo Gobatto, Victor Rafael and Jose Vitor.\n\nHomepage: ${siteUrl}/\n`;
   if (clean === '/contact') return `# Contact Codice\n\nWhatsApp Fernando: https://wa.me/5566999356646\nWhatsApp Eduardo: https://wa.me/556684184488\nBase: Sinop, Mato Grosso — serving all of Mato Grosso.\n`;
-  if (clean === '/privacy') return `# Privacy — Codice\n\nCodice collects only information you send voluntarily when contacting the team and uses it only for service and proposals.\n`;
+  if (clean === '/privacy') return `# Privacy — Codice\n\nCodice uses the information you send voluntarily when contacting the team only for service and proposals. The site also uses Vercel Speed Insights to measure page speed: page address, performance metrics, device type, operating system, browser, network speed and country. According to Vercel, this data is not associated with a visitor or an IP address.\n`;
   if (clean === '/docs') return `# Documentation — Codice\n\nResources: ${siteUrl}/llms.txt, ${siteUrl}/sitemap.xml, ${siteUrl}/.well-known/mcp, ${siteUrl}/openapi.json, ${siteUrl}/api, ${siteUrl}/developers.\n`;
   if (clean === '/developers') {
     return `# Developers — Codice

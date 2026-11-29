@@ -67,7 +67,7 @@ A autorização de 20/10/2026 permite as fotografias dos perfis GitHub indicados
 
 ### Executar localmente
 
-Requer Node.js `>=22.22.0`. Na raiz do projeto:
+Requer Node.js 26 (`26.x` em `package.json`). Na raiz do projeto:
 
 ```sh
 npm install

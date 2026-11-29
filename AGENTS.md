@@ -14,6 +14,13 @@ Compatibilidade de imagem: requisições ao antigo endereço público `/media/co
 
 Conforme o plano aprovado, usar o checkout atual em `main`, sem nova branch/worktree. O fechamento inicial foi local; em 01/11/2026, o usuário pediu **“faça commit e push”**, autorizando registrar e enviar esta entrega para `origin/main`. Essa autorização substitui o limite inicial de não versionar esta alteração; o pedido de versionamento de 21/10 abaixo pertence à entrega daquela data. Verificar metadados por smoke HTTP e navegador, além dos checks aplicáveis, informando resultados somente no chat. Preservar os assets originais, a experiência e todo o histórico documental.
 
+## 29/11/2026 — Node fixo e Speed Insights
+
+Depois da auditoria `vercel-optimize` (limitada, sem Observability Plus), o dono autorizou com **“faça entt”** as duas mudanças propostas.
+
+- **Node:** `engines.node` passou de `>=22.22.0` para `26.x`. A faixa aberta ignorava a versão configurada na Vercel e subiria sozinha de versão principal.
+- **Speed Insights:** `@vercel/speed-insights` 2.1.1, versão fixa, com `<SpeedInsights />` em `layout.tsx`. A página `/privacy` e a versão em Markdown dela descrevem a coleta; se a medição sair, ajustar as duas. No plano Hobby, a documentação consultada informa 10.000 eventos em 30 dias e só o Real Experience Score; não mudar de plano sem decisão do dono. Fora da Vercel, o script `/_vercel/speed-insights/script.js` não existe e responde 404 no build local.
+
 ## 28/11/2026 — Logo se junta na abertura
 
 Pedido do dono: **“tem como fazer a nossa logo meio que aparecer da esquerda (prata) e direita (azul) e se juntarem?”**; escolhas: **“Longa, de fora da área”** e **“Ao abrir a página”**. Substitui a chegada `sculpture-arrive` da escultura.
