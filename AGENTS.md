@@ -33,6 +33,18 @@ Pedido do dono: **“sabe oq eu estou sentindo falta? da print do roger”**, na
 
 Pedido do dono, com captura do celular: **“essas barras de progressos desalinhadas nao me agradam [...] faça com que elas subam e completem depois que fiquem acima do popup do wa”**. No palco de `#servico` no celular e no tablet em retrato, o stepper vai de uma borda à outra da coluna, logo acima do botão flutuante, em vez de parar antes dele (`service-panels.css`, `--float-clear`). A captura cede a altura necessária. O stepper das pessoas, que já era assim, não muda.
 
+## 28/11/2026 — Corte limpo entre o processo e o FAQ
+
+Proposta de corte sem efeito na passagem de `#pacote` para `#faq`, que têm o mesmo fundo claro, aceita pelo dono com **“use”**. Saíram os cantos arredondados e a linha azul ligados ao scroll, em todas as larguras e modos. A passagem para `#contato` continua com o degradê suave.
+
+## 28/11/2026 — “Por que sob medida” como folha arredondada
+
+Pedido do dono, com captura do celular: **“tem outras opções para mudar essa passagem?”**, na passagem dos serviços (`#servico`) para `#trabalho`; entre quatro opções, **“vamos na 2”** (folha arredondada). A seção clara sobe sobre o campo escuro com os cantos superiores redondos (32 a 48 px), em todas as larguras e modos, só em CSS (`chapter-choreography.css`). Os serviços ganham no pé a mesma altura que a folha cobre. Nessa passagem saíram a faixa clara, a linha azul e o raio ligado ao scroll.
+
+## 28/11/2026 — Passagem para o processo em degradê
+
+Pedido do dono, com captura do celular: **“essa transição ali esta estranha, vamos mudar ela”**, na passagem de “Por que sob medida” (`#trabalho`) para o processo (`#pacote`). Aplicado o mesmo degradê suave do fechamento: o azul-claro se dissolve no claro, em todas as larguras e modos, só em CSS (`chapter-choreography.css`). Nessa passagem saíram os cantos arredondados, a faixa diagonal e a linha azul ligadas ao scroll; as demais passagens e a linha de progresso do processo não mudam.
+
 ## 28/11/2026 — Passagem do fechamento em degradê
 
 Pedido do dono: **“essa parte do footer que é escuro está com uma transiçao de cor muito seca”**, e a escolha **“Degradê suave”**. A passagem azul-escura de `#contato` continua deslizando com o scroll, mas perdeu o recorte reto: dissolve para baixo e na borda inclinada (`chapter-choreography.css`), e a faixa clara de 32 px do topo segue a mesma regra. O degradê tem essa função de transição; as passagens dos outros capítulos e os fallbacks não mudam.

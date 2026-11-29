@@ -1,7 +1,6 @@
 /* Painted passages hand the reading plane to the next chapter. */
 section.motion-chapter[data-choreography=true] { isolation: isolate; }
 section.work-section[data-choreography=true] { background: var(--mist); }
-section.package-section[data-choreography=true] { background: var(--paper); }
 section.contact-section[data-choreography=true] { background: var(--blue); }
 section.motion-chapter[data-choreography=true] > .chapter-surface-clip {
   display: block; position: absolute; inset: 0 0 auto; height: clamp(240px, 38vh, 460px);
@@ -12,10 +11,30 @@ section.motion-chapter[data-choreography=true] > .chapter-surface-clip {
   clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
   transform: translate3d(calc(var(--chapter-entry, 1) * -108%), 0, 0);
 }
-.package-section[data-choreography=true] .chapter-surface {
-  background: var(--mist); clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
-  transform: translate3d(calc(var(--chapter-entry, 1) * 108%), 0, 0);
+/* Owner, 28/11/2026: "Por que sob medida" blends into the process. The mist fades into the paper in every mode,
+   with no rounded sheet, slanted field or blue seam, which crossed each other halfway through the scroll. */
+section.package-section.motion-chapter {
+  border-radius: 0 !important;
+  background:
+    linear-gradient(to bottom, var(--mist), color-mix(in srgb, var(--mist) 78%, transparent) 24%,
+      color-mix(in srgb, var(--mist) 42%, transparent) 52%, color-mix(in srgb, var(--mist) 12%, transparent) 78%, transparent)
+      top / 100% clamp(220px, 34svh, 380px) no-repeat,
+    var(--paper);
 }
+section.package-section.motion-chapter > .chapter-surface-clip { display: none !important; }
+/* Owner, 28/11/2026 ("vamos na 2"): "Por que sob medida" is a rounded sheet resting on the dark services field,
+   in every mode and without scroll motion. The services chapter adds the same height it lends to the corners, so
+   the sheet never covers its content. */
+:root { --sheet-radius: clamp(32px, 3.4vw, 48px); }
+section.services-section.motion-chapter::after { content: ''; display: block; height: var(--sheet-radius); }
+section.work-section.why-section.motion-chapter {
+  z-index: 1; margin-top: calc(-1 * var(--sheet-radius));
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0 !important;
+}
+section.why-section.motion-chapter > .chapter-surface-clip { display: none !important; }
+/* Owner, 28/11/2026: the process and the questions share the paper ground, so nothing is painted between them. */
+section.faq-section.motion-chapter { border-radius: 0 !important; }
+section.faq-section.motion-chapter > .chapter-surface-clip { display: none !important; }
 /* The closing passage dissolves into the blue field: no straight foot, no cut along the slant. */
 .contact-section[data-choreography=true] .chapter-surface {
   background: linear-gradient(to bottom, var(--blue-hover, #203bd8), transparent); clip-path: none;
@@ -27,10 +46,6 @@ section.motion-chapter[data-choreography=true] > .chapter-surface-clip {
   transform: translate3d(calc(7% - var(--chapter-entry, 1) * 116%), 0, 0);
   opacity: calc(1 - var(--chapter-entry, 1));
   filter: drop-shadow(10px 12px 16px rgb(20 32 51 / .08));
-}
-.package-section[data-choreography=true] .chapter-seam {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
-  transform: translate3d(calc(-7% + var(--chapter-entry, 1) * 116%), 0, 0);
 }
 .contact-section[data-choreography=true] .chapter-seam {
   background: linear-gradient(to bottom, var(--paper), transparent); clip-path: none; filter: none;
