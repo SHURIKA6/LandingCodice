@@ -49,6 +49,10 @@ Pedido do dono, com captura do celular: **“essa transição ali esta estranha,
 
 Pedido do dono: **“essa parte do footer que é escuro está com uma transiçao de cor muito seca”**, e a escolha **“Degradê suave”**. A passagem azul-escura de `#contato` continua deslizando com o scroll, mas perdeu o recorte reto: dissolve para baixo e na borda inclinada (`chapter-choreography.css`), e a faixa clara de 32 px do topo segue a mesma regra. O degradê tem essa função de transição; as passagens dos outros capítulos e os fallbacks não mudam.
 
+## 28/11/2026 — Palavra “codice” alinhada no fechamento
+
+Pedido do dono, com captura do desktop: **“vamos alinhar esse codice, estou achando esse footer com muito espaço vazio”**. A partir de 1024 px, a palavra vai de uma borda à outra do shell, alinhada pelo desenho das letras à linha e ao botão (`chapter-choreography.css`). Isso substitui o teto de 240 px de “Escala no desktop”. Em janelas baixas ela diminui para o fechamento caber em uma tela. Com 1360 px ou mais, o © encosta na borda direita do shell, já fora do alcance do botão flutuante. Celular e tablet não mudam.
+
 ## 28/11/2026 — Entrada de títulos, labels e textos
 
 Pedido do dono: **“adapte nosso projeto com isso aqui”**, com um padrão de entrada em CSS no compositor (só `opacity` e `transform`), e depois **“revise as alterações, e aumente as transições”**. Decisões: os palcos de pessoas e serviços ficam como estão; sai só o movimento de texto ligado ao scroll. Este bloco prevalece sobre os anteriores no que trata, inclusive sobre “CTA da abertura visível desde o início” (05/11) e sobre os títulos por linhas em máscara (20/10 e 21/10).

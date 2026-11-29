@@ -394,9 +394,6 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 /* The closing fills the screen: words and action on top, the full-width wordmark and colophon at the foot. */
 .contact-cta:is(:hover,:focus-visible){color:white}
 .contact-cta.button-primary:focus-visible{outline-color:white}
-@media (min-width:1024px){
-  .contact-section.motion-chapter .footer-word>.footer-letters{font-size:min(18vw,240px,26svh)}
-}
 @media (max-width:767px){
   :root{--header:var(--site-header-height,72px)}
   .why-section{padding-block:calc(var(--header) + clamp(12px,2.8svh,36px)) 68px}

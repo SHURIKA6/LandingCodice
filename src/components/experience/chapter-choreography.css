@@ -115,4 +115,14 @@ html[data-large-text] .chapter-surface-clip { display: none !important; }
     font-size: min(calc(100cqw / 2.75), 51svh);
   }
   html[data-large-text] .motion-chapter .footer-word > .footer-letters { font-size: calc(100cqw / 7.7); }
+  /* Owner, 28/11/2026 ("vamos alinhar esse codice"): on desktop the ink, not the letter boxes, meets both edges of
+     the shell. 2.742em is the ink width in Bricolage and .033em the side bearing of the "c". The second term keeps
+     the closing within one screen on short windows. */
+  @media (min-width: 1024px) {
+    .motion-chapter .footer-word > .footer-letters {
+      margin-left: -.123em;
+      letter-spacing: -.085em; /* inherited, it would be a length from .footer-word's own size */
+      font-size: min(calc(100cqw / 2.742), calc((100svh - 360px) * 1.22));
+    }
+  }
 }
