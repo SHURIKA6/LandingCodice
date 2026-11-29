@@ -166,6 +166,9 @@
    one hold per service over the same 300svh, with the portraits' stepper underneath. ---------- */
 .service-progress { display: none; }
 .service-panels[data-stage="story"] .service-panels-track { height: 300svh; }
+/* The room the floating button takes from the foot of the screen (sizes in WhatsAppFloat.tsx). */
+.service-panels[data-stage="story"] { --float-clear: calc(max(12px, env(safe-area-inset-bottom)) + 48px); }
+@media (min-width: 768px) { .service-panels[data-stage="story"] { --float-clear: calc(max(16px, env(safe-area-inset-bottom)) + 52px); } }
 .service-panels[data-stage="story"] .service-panels-viewport {
   position: sticky;
   top: var(--site-header-height, 72px);
@@ -184,7 +187,7 @@
   position: relative;
   flex: 1;
   min-height: 0;
-  margin: 12px 0 calc(72px + env(safe-area-inset-bottom));
+  margin: 12px 0 calc(var(--float-clear) + 32px);
 }
 .service-panels[data-stage="story"] .service-panel {
   position: absolute;
@@ -234,13 +237,12 @@
 .service-panels[data-stage="story"] .service-panel-signature { grid-area: signature; font-size: 15px; margin: 0; gap: .5rem; }
 .service-panels[data-stage="story"] .service-panel-signature img { width: 32px; height: 32px; }
 .service-panels[data-stage="story"] .service-panel-repo { grid-area: repo; justify-self: end; gap: 8px; }
-/* The stepper shares the foot of the screen with the floating button, which keeps the right corner. */
+/* Owner, 28/11/2026: the stepper runs the whole column, above the floating button. */
 .service-panels[data-stage="story"] .service-progress {
   display: block;
   position: absolute;
-  left: 0;
-  right: 68px;
-  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 19px);
+  inset-inline: 0;
+  bottom: calc(var(--float-clear) + 12px);
   padding-block: 4px;
 }
 .service-progress-track { height: 2px; background: var(--line); overflow: hidden; }

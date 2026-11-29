@@ -29,6 +29,10 @@ Pedido do dono: **“baixei umas skills do google, e nao sei qual é para otimiz
 
 Pedido do dono: **“sabe oq eu estou sentindo falta? da print do roger”**, na seção das soluções (a das frases); escolha: **“Roger na Consultoria”**. `/media/roger-shot.png` substitui, em `#servico`, o print do repositório no painel da Consultoria (`image` em `services.ts`), com recorte centralizado no palco do celular e imagem de volta ao sitemap. A Nexfort continua em “Site profissional”. O Roger continua sendo projeto demonstrativo, sem contrato. No mesmo dia, também em `#servico`: os links “Ver no GitHub” saíram do capítulo (comentados em `ServicePanels.tsx`), e o painel de software passou a usar a captura do site da Imobiliária Lucas Gobatto (`/media/corretor-site.webp`), com o link “Ver o site”.
 
+## 28/11/2026 — Barra dos serviços acima do botão flutuante
+
+Pedido do dono, com captura do celular: **“essas barras de progressos desalinhadas nao me agradam [...] faça com que elas subam e completem depois que fiquem acima do popup do wa”**. No palco de `#servico` no celular e no tablet em retrato, o stepper vai de uma borda à outra da coluna, logo acima do botão flutuante, em vez de parar antes dele (`service-panels.css`, `--float-clear`). A captura cede a altura necessária. O stepper das pessoas, que já era assim, não muda.
+
 ## 28/11/2026 — Passagem do fechamento em degradê
 
 Pedido do dono: **“essa parte do footer que é escuro está com uma transiçao de cor muito seca”**, e a escolha **“Degradê suave”**. A passagem azul-escura de `#contato` continua deslizando com o scroll, mas perdeu o recorte reto: dissolve para baixo e na borda inclinada (`chapter-choreography.css`), e a faixa clara de 32 px do topo segue a mesma regra. O degradê tem essa função de transição; as passagens dos outros capítulos e os fallbacks não mudam.
