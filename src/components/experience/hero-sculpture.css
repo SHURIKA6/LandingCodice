@@ -11,7 +11,7 @@
   75% { transform: translate3d(-3%, 5%, 0) rotate(-9deg) scale(.97); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-sculpture-float { animation: sculpture-float 7s ease-in-out 2s infinite; }
+  .hero-sculpture-float { animation: sculpture-float 7s ease-in-out 1.6s infinite; }
   html[data-motion-paused] .hero-sculpture-float { animation-play-state: paused; }
   html[data-large-text] .hero-sculpture-float { animation: none; }
   .opening:has(.sculpture-pause input:checked) .hero-sculpture-float { animation-play-state: paused; }
@@ -21,12 +21,51 @@
 .sculpture-pause:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
 .sculpture-pause input:checked + .sculpture-pause-icon { width: 0; height: 0; border-block: 7px solid transparent; border-inline: 11px solid transparent; border-inline-width: 11px 0; border-left-color: currentColor; }
 html[data-large-text] .sculpture-pause { display: none; }
-@keyframes sculpture-arrive {
-  from { opacity: .6; transform: scale(.9) rotate(-8deg); }
-  to { opacity: 1; transform: scale(1) rotate(0); }
+/* Owner, 28/11/2026: the silver C comes from the left, the blue C from the right, and they join
+   ("Longa, de fora da área"; then "quero eles saindo das bordas"). The two letters are layers cut from
+   the artwork (HeroSculpture.tsx); each has a gap where the other passed in front of it, visible in
+   flight by choice. Each starts a full viewport width away, so it enters from the screen's edge at any
+   size (the opening clips the overflow). Across and down are separate animations with different curves
+   (`translate` decelerates early, `transform` eases in and out), so the path is an arc, with the letter
+   turning and growing on the way in. The whole artwork stays hidden while they travel and returns in the
+   frame they end, when the parts fall back to opacity 0: stacked, the parts are the artwork, so the swap
+   is invisible. opening.css starts the sequence. */
+@keyframes sculpture-join-left-x {
+  from { opacity: 1; translate: -100vw 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes sculpture-join-left-y {
+  from { transform: translate3d(0, 40%, 0) rotate(-40deg) scale(.85); }
+  to { transform: none; }
+}
+@keyframes sculpture-join-right-x {
+  from { opacity: 1; translate: 100vw 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes sculpture-join-right-y {
+  from { transform: translate3d(0, -40%, 0) rotate(40deg) scale(.85); }
+  to { transform: none; }
+}
+@keyframes sculpture-join-rest {
+  from, to { opacity: 0; }
+}
+/* Liquid metal (owner, 28/11/2026: "nao tem como transformar eles em liquido???"): the liquid copy of each
+   letter wobbles like a drop while it flies and gives way to the solid letter, which fades in over it as
+   the two lock (HeroSculpture.tsx). The liquid copy is a baked image: no filter runs in the page. */
+@keyframes sculpture-liquid {
+  from { opacity: 1; transform: scale(1.1, .9) rotate(-4deg); }
+  20% { transform: scale(.92, 1.08) rotate(3deg); }
+  40% { transform: scale(1.06, .95) rotate(-2deg); }
+  60% { transform: scale(.97, 1.03) rotate(1deg); }
+  70% { opacity: 1; }
+  to { opacity: 0; transform: none; }
+}
+@keyframes sculpture-solid {
+  from, 45% { opacity: 0; }
+  90%, to { opacity: 1; }
 }
 html[data-large-text] .hero-sculpture-parallax,
 html[data-large-text] .hero-sculpture-pointer { transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-sculpture-parallax, .hero-sculpture-pointer, .hero-sculpture-entry { animation: none; transform: none !important; }
+  .hero-sculpture-parallax, .hero-sculpture-pointer, .hero-sculpture-entry, .hero-sculpture-rest, .hero-sculpture-part { animation: none; transform: none !important; translate: none !important; }
 }

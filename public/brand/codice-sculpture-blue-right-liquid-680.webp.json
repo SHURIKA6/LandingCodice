@@ -1,0 +1,25 @@
+{
+  "createdAtUtc": "2026-11-29T03:50:46Z",
+  "source": {
+    "path": "public/brand/codice-sculpture-blue.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1431514,
+    "sha256": "4d3f2b2ac352c296423ed12f189afc350beb15fe0cafce2b206656fb54478a10"
+  },
+  "derivative": {
+    "path": "public/brand/codice-sculpture-blue-right-liquid-680.webp",
+    "width": 884,
+    "height": 884,
+    "bytes": 34430,
+    "sha256": "945b2c924a25f2df5d6fd182b9fe2ac7d57496eb8123ca6065ef3c4ea9d333d3"
+  },
+  "transformations": [
+    "binary colour mask keeping only the blue enamel C, as in codice-sculpture-blue-right-680.webp",
+    "Lanczos resize to 680x680, centred on a transparent 884x884 canvas",
+    "fixed SVG filter rendered by librsvg (sharp): fractal noise (seed 11) displacement and goo edges (scripts/split-sculpture.mjs, bakeLiquid)",
+    "WebP quality 88, alpha quality 90, effort 6, preset picture (sharp)",
+    "no retouching or AI; shown only while the letters fly in, never at rest"
+  ],
+  "originalBytesPreserved": true
+}

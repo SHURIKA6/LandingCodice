@@ -1,0 +1,24 @@
+{
+  "createdAtUtc": "2026-11-29T03:25:14Z",
+  "source": {
+    "path": "public/brand/codice-sculpture-blue.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1431514,
+    "sha256": "4d3f2b2ac352c296423ed12f189afc350beb15fe0cafce2b206656fb54478a10"
+  },
+  "derivative": {
+    "path": "public/brand/codice-sculpture-blue-left-680.webp",
+    "width": 680,
+    "height": 680,
+    "bytes": 35620,
+    "sha256": "6fe2b53b315845599b254a51b4a98e206cd2659f13af887a308f9fae3ce672be"
+  },
+  "transformations": [
+    "binary colour mask keeping only the chrome (silver) C; other pixels made transparent (scripts/split-sculpture.mjs: BLUE_MIN 55, CHROME_MAX 18, ISLAND_MAX 2500, CHROME_ISLAND_MAX 40000)",
+    "Lanczos resize to 680x680",
+    "WebP quality 90, alpha quality 100, effort 6, preset picture (sharp)",
+    "no crop, retouching or AI; the two layers stacked reproduce the source"
+  ],
+  "originalBytesPreserved": true
+}

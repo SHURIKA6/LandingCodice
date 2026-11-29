@@ -21,7 +21,7 @@ export function OpeningCopyMotion({ children }: { children: ReactNode }) {
   const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
   const moving = mode !== 'static' && !largeText;
 
-  return <motion.div ref={copy} className="opening-copy flex min-w-0 flex-col items-start lg:col-start-1 lg:row-start-1" style={moving ? { y, opacity } : undefined}>
+  return <motion.div ref={copy} className="opening-copy relative z-[1] flex min-w-0 flex-col items-start lg:col-start-1 lg:row-start-1" style={moving ? { y, opacity } : undefined}>
     {children}
   </motion.div>;
 }

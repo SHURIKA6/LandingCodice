@@ -14,6 +14,25 @@ Compatibilidade de imagem: requisições ao antigo endereço público `/media/co
 
 Conforme o plano aprovado, usar o checkout atual em `main`, sem nova branch/worktree. O fechamento inicial foi local; em 01/11/2026, o usuário pediu **“faça commit e push”**, autorizando registrar e enviar esta entrega para `origin/main`. Essa autorização substitui o limite inicial de não versionar esta alteração; o pedido de versionamento de 21/10 abaixo pertence à entrega daquela data. Verificar metadados por smoke HTTP e navegador, além dos checks aplicáveis, informando resultados somente no chat. Preservar os assets originais, a experiência e todo o histórico documental.
 
+## 28/11/2026 — Logo se junta na abertura
+
+Pedido do dono: **“tem como fazer a nossa logo meio que aparecer da esquerda (prata) e direita (azul) e se juntarem?”**; escolhas: **“Longa, de fora da área”** e **“Ao abrir a página”**. Substitui a chegada `sculpture-arrive` da escultura.
+
+- **Camadas:** `scripts/split-sculpture.mjs` separa `codice-sculpture-blue.png` em `codice-sculpture-blue-left-{360,680}.webp` (C prateado) e `-right-` (C azul). O corte é feito por máscara binária de cor, sem retoque nem IA, e cada arquivo tem seu `.webp.json`. Cada pixel vai para uma camada só, então as duas sobrepostas formam a arte. Onde um C passa na frente do outro, o de trás fica com um vão, visível durante o voo por escolha do dono. Dois Cs inteiros exigiriam arte nova, que fica para decisão dele.
+- **Movimento** (`hero-sculpture.css`, `opening.css`), depois de **“quero eles saindo das bordas”**:
+  - cada C parte a uma largura de tela de distância (±100vw) e entra pela borda em qualquer largura; a abertura corta o excesso;
+  - o trajeto é um arco: o horizontal (`translate`, `--ease-out-quint`) e o vertical, giro e escala (`transform`, de ±40% de altura, ±40° e 0,85, com curva de entrada e saída) são animações separadas;
+  - o encaixe dura 1,4 s a partir de 0,15 s, junto com o título, e a flutuação começa em 1,6 s;
+  - a coluna de texto tem `z-[1]` (`OpeningCopyMotion.tsx`), e no desktop o C prateado passa por trás do título e do parágrafo;
+  - o original fica oculto durante o voo e volta no quadro final, igual ao repouso.
+- **Líquido** (**“nao tem como transformar eles em liquido???”**):
+  - cada C voa em duas cópias empilhadas: uma líquida, que balança como gota (só `transform`), e a sólida;
+  - a sólida aparece sobre a líquida entre 45% e 90% do encaixe, e a líquida some até o fim;
+  - a cópia líquida é uma imagem pronta (`*-liquid-{360,680}.webp`, 30% maior que a letra, com `.webp.json`), gerada por `node scripts/split-sculpture.mjs --liquid`: ruído deslocando a letra e bordas de gota, renderizados pelo librsvg, sem retoque nem IA;
+  - não usar filtro SVG na página: ao vivo, ele derrubou o desktop para ~30 fps, e o relógio do SVG só começa no `load`; com a imagem pronta, o custo é o mesmo de sem o efeito (~53–57 fps no build com GPU).
+- **LCP:** a entrada pelas bordas tem custo. Medido em 28/11, em dev local: antes ~0,4 s; agora 0,63 s em 1440 px e ~1,8 s em 1024, 390 e 360 px, quando o original volta no fim do encaixe. As partes ficam opacas desde o primeiro quadro, porque, com opacidade animada desde zero, nenhuma conta no LCP.
+- **Sem mudança:** sem JS, com movimento reduzido ou depois de foco na abertura (`data-interacted`), só o original aparece. O arco de scroll, o ponteiro, a pausa e a variante com foto (`.opening-mark`) continuam como antes.
+
 ## 28/11/2026 — Velocidade, SEO e acessibilidade
 
 Pedido do dono: **“baixei umas skills do google, e nao sei qual é para otimizar o site, quando achar, use ela no nosso”**. O pacote `google/skills` não tem skill de otimização de site; escolhas dele: **“Juntar as duas”** (`modern-web-guidance`, do time do Chrome, com `impeccable/reference/optimize.md` e `antislop-ui/references/CORE-WEB-VITALS.md`) e **“Velocidade + SEO”**, sem mudar visual, textos ou movimento. A entrega foi fechada primeiro no computador; depois o dono pediu **“commit e pushs”**, autorizando enviar para `origin/main` (publica em produção).
