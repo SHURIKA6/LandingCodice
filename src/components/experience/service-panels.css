@@ -207,11 +207,11 @@
   will-change: transform, opacity;
 }
 /* Owner, 28/11/2026 (design review): a phone frame shows a legible part of each capture, not the whole page
-   shrunk: the repository's name, files and README; the Corretor's headline; Roger's services. */
+   shrunk: the repository's name, files and README; the Corretor's headline; Nexfort's headline. */
 .service-panels[data-stage="story"] .service-panel-media img { position: absolute; inset: 0; object-position: left top; transform: scale(1.7); transform-origin: 32% 39%; }
 .service-panels[data-stage="story"] .service-panel[data-stop="3"] .service-panel-media img { transform-origin: 32% 75%; }
 .service-panels[data-stage="story"] .service-panel-media[data-photo="software"] img { transform: scale(1.2); transform-origin: left top; }
-.service-panels[data-stage="story"] .service-panel-media[data-photo="site"] img { object-position: center top; transform: none; }
+.service-panels[data-stage="story"] .service-panel-media[data-photo="site"] img { transform: scale(1.15); transform-origin: left top; }
 /* The words sit under the capture, in a mask that hugs them: like the names, the outgoing words leave
    downward and the incoming ones arrive from above, each clipped by its own mask. */
 .service-panels[data-stage="story"] .service-panel-copy-mask {
@@ -270,3 +270,6 @@
 .service-panels-closing-phrase { color: var(--paper); }
 .service-panels[data-enhanced="true"] .service-panel-scope { border-top-color: #ffffff26; }
 @media (max-width: 639px) { .service-panel-phrase { color: var(--paper); } }
+/* The desktop stage keeps its heading for assistive technology only: it never crosses the screen, so it
+   rests in its final state instead of waiting for an entrance nobody sees (globals.css, "Entrances"). */
+.service-panels[data-enhanced="true"] .section-heading[data-reveal] :is([data-reveal-item], .reveal-line) { opacity: 1; transform: none; transition: none; }

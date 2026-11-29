@@ -9,6 +9,7 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @theme inline {
   --color-paper: var(--paper);
@@ -25,6 +26,12 @@
 }
 
 :root{--paper:#f7f9fc;--ink:#142033;--blue:#2f4bff;--mist:#dce5f3;--quiet:#526079;--line:#c5cfdf;--display:var(--font-display),sans-serif;--body:var(--font-body),sans-serif}
+/* Entrance of titles, labels and text blocks (owner, 28/11/2026). Amplified the same day ("aumente as
+   transições"): about three times the travel, a longer settle and a wider cascade. */
+:root{--enter-rise:clamp(48px,8svh,80px);--enter-slide:clamp(96px,10vw,160px);--enter-duration:1200ms;--enter-stagger:120ms}
+@media (prefers-reduced-motion:reduce){
+  :root{--enter-duration:500ms;--enter-stagger:40ms}
+}
 
 /* Element defaults, in the base layer so utilities win over them. */
 @layer base{
@@ -223,7 +230,7 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
   section[id]{scroll-margin-top:86px}
   .header-cta{font-size:12px;gap:12px}
   .header-cta svg{width:16px;height:16px}
-  .people-hero{padding-top:72px;--person-kicker-size:12px}
+  .people-hero{--person-kicker-size:12px}
   .hero-sticky{padding-top:30px;padding-bottom:0}
   .person-card{grid-template-columns:1fr;gap:30px;min-height:0;padding-block:44px 52px}
   .person-portrait{grid-row:1;width:calc(100% - 10px);max-width:460px;justify-self:start}
@@ -279,6 +286,13 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
   .founders{grid-template-columns:1fr;gap:36px;margin-top:44px}
   .founder h3{font-size:30px}
   .founder-contact{font-size:18px}
+}
+/* Owner, 28/11/2026 ("tem um gap de uma seção pra outra"): below the desktop stage the people chapter starts
+   right after the opening. The header clearance it carried is already given by the sticky stage (top under the
+   header) and by the anchor's scroll margin; enlarged text keeps its own padding (mobile-hero.css). */
+@media (max-width:1023px){
+  .people-hero{padding-top:0}
+  .people-hero .hero-sticky{padding-top:0}
 }
 @media (max-width:374px){
   .header-cta{font-size:11px;gap:8px}
@@ -415,3 +429,40 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
   .people-hero .person-name{font-size:clamp(56px,5.4vw,84px)}
   .services-section .section-heading h2{font-size:clamp(34px,3.2vw,52px)}
 }
+
+/* Entrances (owner, 28/11/2026): compositor only (opacity and transform), cascaded by --i. Phones rise;
+   from 64rem the words arrive from their side. One keyframe serves every case: the width, enlarged text and
+   reduced motion only move the starting point (--enter-x, --enter-y), never swap the animation, so crossing
+   64rem, the large-text mark set at hydration or a live preference change cannot replay the opening. */
+@keyframes enter{from{opacity:0;transform:translate3d(var(--enter-x),var(--enter-y),0)}}
+.hero-line,.hero-fade,[data-reveal]{--enter-x:0px;--enter-y:var(--enter-rise)}
+@media (min-width:64rem){
+  .hero-line,.hero-fade,[data-reveal-from=left]{--enter-x:calc(var(--enter-slide) * -1);--enter-y:0px}
+  /* Beside a heading, the block from the right waits two steps, so the heading leads and the two meet. */
+  [data-reveal-from=right]{--enter-x:var(--enter-slide);--enter-y:0px;--enter-lag:2}
+}
+/* Enlarged text and reduced motion: opacity only. */
+html[data-large-text] :is(.hero-line,.hero-fade,[data-reveal]){--enter-x:0px;--enter-y:0px}
+@media (prefers-reduced-motion:reduce){
+  :is(.hero-line,.hero-fade,[data-reveal]){--enter-x:0px;--enter-y:0px}
+}
+/* The opening runs in CSS alone, without waiting for script. */
+.hero-line,.hero-fade{animation:enter var(--enter-duration) var(--ease-out-quint) both;animation-delay:calc(150ms + var(--i,0) * var(--enter-stagger))}
+/* Chapters (Reveal.tsx): every block shows in the server HTML, without script and until the app hydrates.
+   A block still below the screen then waits on its side (data-reveal-armed) and enters once, when its top
+   crosses 78% of the screen or focus reaches it. */
+.reveal-line{display:block}
+[data-reveal-armed]:not([data-revealed]) :is([data-reveal-item],[data-reveal-title] .reveal-line){opacity:0;transform:translate3d(var(--enter-x),var(--enter-y),0)}
+[data-reveal-armed][data-revealed] :is([data-reveal-item],[data-reveal-title] .reveal-line){transition:opacity var(--enter-duration) var(--ease-out-quint),transform var(--enter-duration) var(--ease-out-quint);transition-delay:calc((var(--i,0) + var(--enter-lag,0)) * var(--enter-stagger))}
+/* Sideways travel never widens the page; clip keeps the sticky stages working. */
+#conteudo{overflow-x:clip}
+/* The answer the visitor opens settles under its question. */
+.faq-item[open]>p{animation:faq-in 480ms var(--ease-out-quint) both}
+@keyframes faq-in{from{opacity:0;transform:translateY(-12px)}}
+/* Reduced motion keeps a short fade: more specific than the global switch-off above. */
+@media (prefers-reduced-motion:reduce){
+  .hero-line,.hero-fade{animation:enter var(--enter-duration) var(--ease-out-quint) both!important;animation-delay:calc(150ms + var(--i,0) * var(--enter-stagger))!important}
+  [data-reveal-armed][data-revealed] :is([data-reveal-item],[data-reveal-title] .reveal-line){transition:opacity var(--enter-duration) var(--ease-out-quint)!important;transition-delay:calc((var(--i,0) + var(--enter-lag,0)) * var(--enter-stagger))!important}
+}
+/* A control reached by focus is never left waiting for its entrance. Last, so it also outranks the fade above. */
+[data-reveal]:focus-within :is([data-reveal-item],[data-reveal-title] .reveal-line){transition:none!important}

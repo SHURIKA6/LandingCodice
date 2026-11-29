@@ -31,6 +31,18 @@ A composição aprovada de 1200 × 630 px usa a marca textual atual `codice` com
 
 **Escolha vigente:** o usuário esclareceu explicitamente que prefere a v1 lateral, com marca/texto à esquerda e escultura à direita. Essa composição (`codice-share-v1.png`) é a imagem do endereço original; a v2 central permanece como alternativa histórica. A fonte atual `card.html` corresponde à v1.
 
+## 28/11/2026 — Entrada de títulos, labels e textos
+
+Pedido do dono: **“adapte nosso projeto com isso aqui”**, com um padrão de entrada em CSS no compositor (só `opacity` e `transform`), e depois **“revise as alterações, e aumente as transições”**. Decisões: os palcos de pessoas e serviços ficam como estão; sai só o movimento de texto ligado ao scroll. Este bloco prevalece sobre os anteriores no que trata, inclusive sobre “CTA da abertura visível desde o início” (05/11) e sobre os títulos por linhas em máscara (20/10 e 21/10).
+
+- **Tokens** (`globals.css`): `--ease-out-quint` no `@theme`; em `:root`, depois do “aumente as transições”, `--enter-rise: clamp(48px, 8svh, 80px)`, `--enter-slide: clamp(96px, 10vw, 160px)`, `--enter-duration: 1200ms` e `--enter-stagger: 120ms` (eram 24 px, 48 px, 900 ms e 80 ms). Com movimento reduzido: só opacidade, 500 ms e 40 ms.
+- **Uma keyframe só** (`enter`), com o ponto de partida em `--enter-x` e `--enter-y`. Largura, texto ampliado e movimento reduzido mudam só esse ponto, nunca a animação: cruzar 64rem, a marca de texto ampliado na hidratação ou a preferência trocada ao vivo não repetem a abertura.
+- **Abertura:** `.hero-fade` no eyebrow, no parágrafo e no bloco do link; `.hero-line` em cada linha do H1, sem máscara. A ordem vem de `--i` inline, a partir de 150 ms. Só CSS, sem esperar JS: sobe no celular; a partir de 64rem, entra da esquerda. A escultura mantém a chegada própria, e `data-interacted` encerra a sequência também com movimento reduzido.
+- **Capítulos:** `Reveal.tsx` (`from="left" | "right"`) marca `data-reveal`; `revealItem(i)` marca cada parágrafo, item de lista, pergunta ou ação; títulos têm `data-reveal-title` e uma `.reveal-line` por linha, sem máscara. O HTML do servidor mostra tudo: sem JS, com hidratação lenta ou ao chegar por âncora, nada fica esperando. Depois da hidratação, um bloco ainda abaixo da tela recebe `data-reveal-armed` e espera do seu lado; `data-revealed` vem uma vez, com o topo do bloco a 78% da tela, se ele ficar acima dela ou ao receber foco, e o foco mostra o controle na hora. No desktop, o bloco da direita espera dois passos (`--enter-lag: 2`), para o título chegar primeiro. O botão do contato entra como passo 1, dentro de um `div`, para manter as transições de hover dele.
+- **FAQ:** a resposta aberta entra com `faq-in` (480 ms, −12 px).
+- **Saiu:** os títulos inclinados e os textos deslizando com o scroll, as entradas WAAPI de `MotionChapter` e o movimento de números e textos do processo; na revisão, também o script inline `data-js` de `layout.tsx` e o prazo de 4 s. **Ficam:** cantos, faixas entre capítulos, linha de progresso do processo, letras de “codice”, saída da abertura no scroll e os dois palcos.
+- `#conteudo` tem `overflow-x: clip`, para o deslocamento lateral não criar rolagem horizontal sem quebrar os `sticky`. No palco de serviços do desktop, o título só existe para leitores de tela e fica sempre no estado final.
+
 ## 05/11/2026 — Limpeza e soluções tecnológicas
 
 Pedido do dono: **“Está com coisas desnecessárias soltas na tela. Vamos tentar ajustar isso.”**, com **“Foto real da equipe”** / **“Vou enviar depois”** para a abertura e **“Manter como está”** para o movimento. Paleta, fontes, marca e favicon não mudam.

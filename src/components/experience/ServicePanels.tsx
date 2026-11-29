@@ -121,8 +121,8 @@ function ServiceProgress({ progress, active }: { progress: MotionValue<number>; 
 }
 
 /** `heading` is the chapter's heading (page.tsx). It sits inside the viewport in every stage so the phone
- *  stage holds title, capture and words on one screen; the node never remounts, because MotionChapter
- *  splits its lines in place. */
+ *  stage holds title, capture and words on one screen; the node never remounts, so its entrance (Reveal.tsx)
+ *  keeps its state when the stage changes. */
 export function ServicePanels({ heading }: { heading: ReactNode }) {
   const section = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);

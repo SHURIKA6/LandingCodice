@@ -34,14 +34,9 @@
   .process ol[data-process-motion=true]::before { background: var(--line); }
   .process ol[data-process-motion=true]::after { background: var(--blue); transform-origin: top; transform: scaleY(var(--process-progress, 0)); }
   .process ol[data-process-motion=true] > li { border-top: 0; }
-  .process ol[data-process-motion=true] .process-number {
-    opacity: calc(.45 + var(--step-progress, 0) * .55);
-    transform: translateY(calc((1 - var(--step-progress, 0)) * 22px));
-  }
-  .process ol[data-process-motion=true] :is(li h3, li > p) { transform: translateY(calc((1 - var(--step-progress, 0)) * 24px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header :is(.header-cta, .nav-menu summary, .nav-menu nav a, .menu-strokes i),
   .motion-chapter :is(.button, .founder-contact, .text-link) { transition: none; scale: 1; }
-  .menu-label, .menu-panel-surface, .footer-letter, .process :is(li h3, li > p, .process-number) { animation: none !important; transform: none !important; }
+  .menu-label, .menu-panel-surface, .footer-letter { animation: none !important; transform: none !important; }
 }

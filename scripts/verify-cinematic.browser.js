@@ -121,25 +121,27 @@ async (page) => {
       return { tilted, controlsStable: true, pointerLeaveReturnsToRest: true };
     });
 
-    await run('chapter-seam-skew-copy-and-final-reading-state', async current => {
-      await scrollTo(current, '#trabalho', 700);
-      await current.waitForFunction(() => Number(document.querySelector('#trabalho').style.getPropertyValue('--chapter-entry')) > .25);
-      const entering = await current.locator('#trabalho').evaluate(node => ({
+    // 28/11/2026: titles and text blocks enter once (Reveal.tsx), from the side on desktop; the painted seam
+    // still follows the scroll.
+    await run('chapter-seam-follows-scroll-and-words-reveal-once-from-their-side', async current => {
+      await scrollTo(current, '#trabalho', 900);
+      await current.waitForFunction(() => Number(document.querySelector('#trabalho').style.getPropertyValue('--chapter-entry')) > .05);
+      const waiting = await current.locator('#trabalho').evaluate(node => ({
         progress: node.style.getPropertyValue('--chapter-entry'),
-        title: getComputedStyle(node.querySelector('.chapter-title-line > span')).transform,
-        skew: new DOMMatrix(getComputedStyle(node.querySelector('.chapter-title-line > span')).transform).c,
         seam: getComputedStyle(node.querySelector('.chapter-seam')).transform,
-        drift: getComputedStyle(node.querySelector('.chapter-copy-drift')).transform,
+        revealed: node.querySelectorAll('[data-revealed]').length,
+        title: new DOMMatrix(getComputedStyle(node.querySelector('[data-reveal-title] .reveal-line')).transform).e,
+        list: new DOMMatrix(getComputedStyle(node.querySelector('.why-list > li')).transform).e,
       }));
-      assert(Math.abs(entering.skew) > .001, 'title has no skew while entering');
-      await scrollTo(current, '#trabalho', 100);
-      await current.waitForFunction(() => Number(document.querySelector('#trabalho').style.getPropertyValue('--chapter-entry')) === 1);
-      const settled = await current.locator('#trabalho .chapter-title-line > span').first().evaluate(node => {
-        const matrix = new DOMMatrix(getComputedStyle(node).transform);
-        return { x: matrix.e, y: matrix.f, skew: matrix.c };
-      });
-      assert(Object.values(settled).every(value => Math.abs(value) < .001), 'title never settled');
-      return { entering, settled };
+      assert(waiting.revealed === 0 && waiting.title < -1 && waiting.list > 1, `blocks did not wait on their sides: ${JSON.stringify(waiting)}`);
+      await scrollTo(current, '#trabalho', 0);
+      await current.waitForFunction(() => document.querySelectorAll('#trabalho [data-revealed]').length === 2);
+      await current.waitForFunction(() => [...document.querySelectorAll('#trabalho :is([data-reveal-item], .reveal-line)')]
+        .every(node => getComputedStyle(node).opacity === '1' && getComputedStyle(node).transform === 'none'));
+      await scrollTo(current, '#inicio', 0);
+      const kept = await current.locator('#trabalho [data-revealed]').count();
+      assert(kept === 2, 'a revealed block was hidden again');
+      return { waiting, settled: true, revealedOnce: true };
     });
 
     await run('header-label-roll-keeps-one-accessible-name', async current => {
@@ -238,7 +240,7 @@ async (page) => {
       await current.waitForFunction(() => document.querySelector('.people-hero').dataset.mode === 'static');
       const state = await current.evaluate(() => ({
         effects: [...document.querySelectorAll('.opening-backdrop, .hero-sculpture-parallax, .hero-sculpture-pointer, .scroll-frame-tilt, .scroll-frame-surface, .hero-project-arrow')].map(node => getComputedStyle(node).transform),
-        chapters: document.querySelectorAll('.chapter-title-line, .chapter-copy-drift, .footer-letter-ink').length,
+        chapters: document.querySelectorAll('.footer-letter-ink').length,
         canvas: document.querySelectorAll('canvas').length,
         people: document.querySelectorAll('.person-card').length,
         running: document.getAnimations().filter(animation => animation.playState === 'running').length,

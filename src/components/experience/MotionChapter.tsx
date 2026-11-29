@@ -7,11 +7,10 @@ import { useMotionMode } from './useMotionMode';
 import './mobile-chapters.css';
 import './chapter-choreography.css';
 
-const ease = 'cubic-bezier(.16,1,.3,1)';
-const control = 'a, button, summary, input, select, textarea, [tabindex]';
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
-/** The section stays in document flow; only its lettering and painted field move. */
+/** The section stays in document flow; only its painted field, process rule and final word follow the
+ *  scroll. Titles and text blocks enter once through Reveal.tsx (28/11/2026). */
 export function MotionChapter({ children, className, id, labelledBy }: {
   children: ReactNode;
   className: string;
@@ -19,19 +18,14 @@ export function MotionChapter({ children, className, id, labelledBy }: {
   labelledBy: string;
 }) {
   const section = useRef<HTMLElement>(null);
-  const revealed = useRef(new WeakSet<HTMLElement>());
   const mode = useMotionMode();
   const { scrollYProgress, scrollY } = useScroll({ target: section, offset: ['start end', 'start 20%'] });
-  // The heading lines keep their travel but end it earlier than the painted passage, so every
-  // heading is at rest before its top reaches mid-viewport (05/11/2026; it was 'start 20%').
-  const { scrollYProgress: titleProgress } = useScroll({ target: section, offset: ['start end', 'start 45%'] });
   const radius = useTransform(scrollYProgress, [0, 1], [64, 0]);
 
   useEffect(() => {
     const root = section.current;
     if (!root || mode === 'static' || !('IntersectionObserver' in window)) return;
     const mobile = mode !== 'desktop';
-    const animations = new Map<Animation, HTMLElement>();
     const restores: (() => void)[] = [];
     const written = new Map<HTMLElement, Map<string, string>>();
     const largeText = () => document.documentElement.hasAttribute('data-large-text');
@@ -42,48 +36,6 @@ export function MotionChapter({ children, className, id, labelledBy }: {
       if (properties.get(property) === next) return;
       properties.set(property, next); target.style.setProperty(property, next);
     };
-    const cancel = () => { animations.forEach((_, animation) => animation.cancel()); animations.clear(); };
-    const play = (target: HTMLElement, frames: Keyframe[], duration: number, delay = 0) => {
-      if (!Element.prototype.animate || document.hidden || largeText() || root.contains(document.activeElement)
-        || target.matches(control) || target.querySelector(control)) return;
-      const previous = target.style.willChange;
-      target.style.willChange = 'transform, opacity';
-      const animation = target.animate(frames, { duration, easing: ease, delay, fill: 'backwards' });
-      animations.set(animation, target);
-      const finish = () => { target.style.willChange = previous; animations.delete(animation); };
-      animation.addEventListener('finish', finish, { once: true });
-      animation.addEventListener('cancel', finish, { once: true });
-    };
-
-    // Preserve the original nodes, authored line breaks and inline emphasis. The split heading is a
-    // flex column, so the masks' negative margins never collapse and the lines keep their places.
-    root.querySelectorAll<HTMLElement>('[data-reveal="heading"] h2').forEach(heading => {
-      const original = Array.from(heading.childNodes);
-      if (!original.some(node => node instanceof HTMLBRElement)) return;
-      heading.classList.add('chapter-title-split');
-      const fragment = document.createDocumentFragment();
-      let line: HTMLSpanElement;
-      const nextLine = () => {
-        const mask = document.createElement('span'); mask.className = 'chapter-title-line';
-        line = document.createElement('span'); mask.append(line); fragment.append(mask);
-      };
-      nextLine();
-      original.forEach(node => {
-        if (node instanceof HTMLBRElement) nextLine();
-        else if (!(node instanceof SVGElement)) line!.append(node);
-      });
-      original.filter(node => node instanceof SVGElement).forEach(node => fragment.append(node));
-      heading.replaceChildren(fragment);
-      restores.push(() => { heading.replaceChildren(...original); heading.classList.remove('chapter-title-split'); });
-    });
-
-    root.querySelectorAll<HTMLElement>('[data-reveal="heading"] > p:last-child:not(.eyebrow)').forEach(copy => {
-      const original = Array.from(copy.childNodes);
-      const drift = document.createElement('span'); drift.className = 'chapter-copy-drift';
-      drift.append(...original); copy.append(drift);
-      restores.push(() => copy.replaceChildren(...original));
-    });
-
     const word = root.querySelector<HTMLElement>('.footer-word[aria-hidden="true"]');
     let letters: HTMLElement[] = [];
     if (word) {
@@ -131,41 +83,15 @@ export function MotionChapter({ children, className, id, labelledBy }: {
     const inclusions = root.querySelector<HTMLElement>('.package-details > ul');
     const inclusionItems = inclusions ? Array.from(inclusions.querySelectorAll<HTMLElement>(':scope > li')) : [];
     const process = root.querySelector<HTMLOListElement>('.process ol');
-    const steps = process ? Array.from(process.querySelectorAll<HTMLElement>(':scope > li')) : [];
     process?.setAttribute('data-process-motion', 'true');
     process?.setAttribute('data-process-axis', mobile ? 'vertical' : 'horizontal');
     const processScreen = process?.closest<HTMLElement>('.process');
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const target = entry.target as HTMLElement; observer.unobserve(target);
-        if (revealed.current.has(target)) return;
-        revealed.current.add(target);
-        const kind = target.dataset.reveal;
-        if (kind === 'heading') {
-          const eyebrow = target.querySelector<HTMLElement>('.eyebrow');
-          const copy = target.querySelector<HTMLElement>('p:last-child:not(.eyebrow)');
-          if (eyebrow) play(eyebrow, [{ transform: 'translateX(-24px)', opacity: .6 }, { transform: 'translateX(0)', opacity: 1 }], 600);
-          if (copy) play(copy, [{ transform: 'translateY(28px)', opacity: .6 }, { transform: 'translateY(0)', opacity: 1 }], 700, 100);
-        } else if (kind === 'inclusion') {
-          const delay = Math.min(240, Math.max(0, Number(target.dataset.delay || 0)));
-          play(target, [{ transform: 'translateX(28px)', opacity: .65 }, { transform: 'translateX(0)', opacity: 1 }], 650, delay);
-        } else if (kind !== 'process' && kind !== 'word') {
-          play(target, [{ transform: `translateY(${mobile ? 40 : 32}px)`, opacity: .6 }, { transform: 'translateY(0)', opacity: 1 }], 750);
-        }
-      });
-    }, { threshold: .05, rootMargin: '0px 0px -3% 0px' });
-    root.querySelectorAll<HTMLElement>('[data-reveal]').forEach(target => {
-      if (!target.matches(control) && !target.querySelector(control)) observer.observe(target);
-    });
 
     const visible = new Set<HTMLElement>();
     const targets = [offer, inclusions, process, word].filter((node): node is HTMLElement => !!node);
     const updateEntry = () => {
       if (document.hidden || largeText()) return;
       write(root, '--chapter-entry', clamp(scrollYProgress.get()));
-      write(root, '--chapter-title-entry', clamp(titleProgress.get()));
     };
     const update = () => {
       if (document.hidden || largeText()) return;
@@ -179,11 +105,11 @@ export function MotionChapter({ children, className, id, labelledBy }: {
       });
       if (process && bounds.has(process)) {
         const rect = bounds.get(process)!;
-        // The process is one screen (28/11/2026): the four steps follow it and are complete as it settles.
+        // The process is one screen (28/11/2026): the rule follows it and is complete as it settles. The steps
+        // themselves enter once through Reveal.tsx.
         const top = processScreen ? processScreen.getBoundingClientRect().top : rect.top;
         const progress = clamp((viewport * .7 - top) / (viewport * .6));
         write(process, '--process-progress', progress);
-        steps.forEach((step, index) => write(step, '--step-progress', clamp(progress * steps.length - index)));
       }
       if (word && bounds.has(word)) {
         const rect = bounds.get(word)!;
@@ -202,9 +128,8 @@ export function MotionChapter({ children, className, id, labelledBy }: {
     const resizeObserver = new ResizeObserver(() => { updateEntry(); update(); });
     targets.forEach(target => resizeObserver.observe(target));
     const stopEntry = scrollYProgress.on('change', updateEntry);
-    const stopTitle = titleProgress.on('change', updateEntry);
     const stopScroll = scrollY.on('change', update);
-    const stabilize = () => { cancel(); resetWordPointer(); };
+    const stabilize = () => { resetWordPointer(); };
     const visibility = () => { if (document.hidden) stabilize(); else { updateEntry(); update(); } };
     const textObserver = new MutationObserver(() => {
       root.dataset.choreography = String(!largeText());
@@ -216,8 +141,8 @@ export function MotionChapter({ children, className, id, labelledBy }: {
     root.addEventListener('focusin', stabilize); root.addEventListener('pointerdown', stabilize, { passive: true });
     window.addEventListener('resize', update, { passive: true });
     return () => {
-      observer.disconnect(); localObserver.disconnect(); resizeObserver.disconnect(); textObserver.disconnect();
-      stopEntry(); stopTitle(); stopScroll(); stabilize();
+      localObserver.disconnect(); resizeObserver.disconnect(); textObserver.disconnect();
+      stopEntry(); stopScroll(); stabilize();
       word?.removeEventListener('pointermove', moveWordPointer);
       word?.removeEventListener('pointerleave', resetWordPointer);
       window.removeEventListener('blur', resetWordPointer);
@@ -228,7 +153,7 @@ export function MotionChapter({ children, className, id, labelledBy }: {
       written.forEach((properties, target) => properties.forEach((_, property) => target.style.removeProperty(property)));
       restores.reverse().forEach(restore => restore());
     };
-  }, [mode, scrollY, scrollYProgress, titleProgress]);
+  }, [mode, scrollY, scrollYProgress]);
 
   return <motion.section ref={section} id={id} aria-labelledby={labelledBy}
     className={`${className} motion-chapter`} data-motion={mode !== 'static'} data-motion-mode={mode}
