@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [
         `${siteUrl}/media/codice-share-v1.png`,
         `${siteUrl}/media/corretor-poster.webp`,
-        `${siteUrl}/media/roger-shot.png`,
+        `${siteUrl}/media/nexfort-shot.webp`,
       ],
     },
     ...['/about', '/contact', '/privacy', '/docs', '/developers'].map(path => ({

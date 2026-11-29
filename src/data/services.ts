@@ -95,7 +95,9 @@ export const services = [
     side: 'left',
     kicker: 'Site profissional',
     phrase: 'Seu trabalho é bom. O site só precisa mostrar isso.',
-    image: { src: '/media/roger-shot.png', alt: 'Página de serviços do site Roger Estética Automotiva, projeto demonstrativo.', width: 1440, height: 900 },
+    // Owner, 28/11/2026: Nexfort Capital is also the house's project and takes this frame from Roger.
+    // On that date the site's own footer called it a demonstration preview, pending the client's validation.
+    image: { src: '/media/nexfort-shot.webp', alt: 'Página inicial do site da Nexfort Capital, consultoria financeira em Sinop, em prévia de demonstração.', width: 1440, height: 900 },
     scope: {
       text: 'Uma página com até seis seções, adaptada ao celular e ao computador.',
       link: { label: 'Como começar', href: '#pacote' },
