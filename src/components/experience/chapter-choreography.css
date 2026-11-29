@@ -73,7 +73,7 @@ section.motion-chapter[data-choreography=true] > .chapter-surface-clip {
   opacity: calc(.6 + var(--step-progress, 1) * .4);
   transform: translateY(calc((1 - var(--step-progress, 1)) * 20px));
 }
-.motion-chapter[data-choreography=true] .process ol[data-process-axis=horizontal] :is(h4, li > p) {
+.motion-chapter[data-choreography=true] .process ol[data-process-axis=horizontal] :is(li h3, li > p) {
   transform: translateY(calc((1 - var(--step-progress, 1)) * 16px));
 }
 /* The trailing glyph ink outgrows the negative letter-spacing box; inline
@@ -92,7 +92,7 @@ section.motion-chapter[data-choreography=true] > .chapter-surface-clip {
   transform: translate3d(0, calc((1 - var(--letter-progress, 1)) * -95%), 0) rotate(calc((1 - var(--letter-progress, 1)) * -6deg));
 }
 /* A focused action stabilizes all its chapter's supporting choreography. */
-.motion-chapter[data-choreography=true]:focus-within :is(.chapter-title-line > span, .chapter-copy-drift, .package-index, .footer-letter, .footer-letter-ink, .process-number, .process h4, .process li > p) { transform: none; transition: none; }
+.motion-chapter[data-choreography=true]:focus-within :is(.chapter-title-line > span, .chapter-copy-drift, .package-index, .footer-letter, .footer-letter-ink, .process-number, .process h3, .process li > p) { transform: none; transition: none; }
 @media (max-width: 1023px) {
   .motion-chapter[data-choreography=true] .chapter-title-line > span {
     transform: translate3d(calc((1 - var(--chapter-title-entry, 1)) * 40px), calc((1 - var(--chapter-title-entry, 1)) * 20px), 0) skewX(calc((1 - var(--chapter-title-entry, 1)) * -2deg));
@@ -105,12 +105,12 @@ section.motion-chapter[data-choreography=true] > .chapter-surface-clip {
 html[data-large-text] .motion-chapter { border-radius: 0 !important; }
 html[data-large-text] .chapter-title-line { overflow: visible; }
 html[data-large-text] .motion-chapter .footer-word > .footer-letters { overflow: visible; }
-html[data-large-text] .motion-chapter :is(.chapter-title-line > span, .chapter-copy-drift, .package-index, .chapter-surface, .footer-letter, .footer-letter-ink, .process-number, .process h4, .process li > p) { transform: none !important; transition: none; }
+html[data-large-text] .motion-chapter :is(.chapter-title-line > span, .chapter-copy-drift, .package-index, .chapter-surface, .footer-letter, .footer-letter-ink, .process-number, .process h3, .process li > p) { transform: none !important; transition: none; }
 html[data-large-text] .chapter-surface-clip { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .chapter-title-line { overflow: visible; }
   .chapter-surface-clip { display: none !important; }
-  .motion-chapter :is(.chapter-title-line > span, .chapter-copy-drift, .package-index, .chapter-surface, .footer-letter, .footer-letter-ink, .process-number, .process h4, .process li > p) { transform: none !important; transition: none; }
+  .motion-chapter :is(.chapter-title-line > span, .chapter-copy-drift, .package-index, .chapter-surface, .footer-letter, .footer-letter-ink, .process-number, .process h3, .process li > p) { transform: none !important; transition: none; }
 }
 
 /*
@@ -122,12 +122,10 @@ html[data-large-text] .chapter-surface-clip { display: none !important; }
  */
 .motion-chapter .footer-word { container-type: inline-size; }
 @supports (container-type: inline-size) {
+  /* Owner, 28/11/2026: the wordmark runs the full width of the shell, unless the screen is too short. */
   .motion-chapter .footer-word > .footer-letters {
     flex-shrink: 0;
-    font-size: min(calc(100cqw / 3.84), 370px);
-  }
-  @media (max-width: 767px) {
-    .motion-chapter .footer-word > .footer-letters { font-size: min(calc(100cqw / 3.6), 370px); }
+    font-size: min(calc(100cqw / 2.75), 51svh);
   }
   html[data-large-text] .motion-chapter .footer-word > .footer-letters { font-size: calc(100cqw / 7.7); }
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import type { MotionValue } from 'framer-motion';
+import type { ReactNode } from 'react';
 import { useMotionMode } from './useMotionMode';
 import { useLargeText } from './useLargeText';
 import { scrollPageTo } from './scrollEngine';
@@ -42,6 +43,7 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
 }) {
   const member = memberById(service.memberId);
   const repository = service.repository;
+  const picture = service.image ?? repository.print;
   const total = STOP_COUNT;
   const start = index / total;
   const end = (index + 1) / total;
@@ -78,15 +80,15 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
   return (
     <motion.article className="service-panel" data-side={service.side} data-stop={index} data-active={active}
       aria-labelledby={`service-${service.id}`} style={desktop ? { opacity, x: 0 } : story ? { zIndex } : undefined}>
-      <motion.div className="service-panel-media"
+      <motion.div className="service-panel-media" data-photo={service.image ? service.id : undefined}
         style={desktop ? { x: mediaX, scale: mediaScale } : story ? { x: storyX, y: storyY, scale: storyScale, rotate: storyRotate, opacity: storyOpacity } : undefined}>
-        <img src={repository.print.src} alt={repository.print.alt} width={repository.print.width} height={repository.print.height} loading="lazy" decoding="async" draggable={false} />
+        <img src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} loading="lazy" decoding="async" draggable={false} />
       </motion.div>
       <div className="service-panel-copy-mask">
         <motion.div className="service-panel-body" style={desktop ? { x: textX, y: textY, opacity: textOpacity } : story ? { y: copyY, opacity: copyOpacity } : undefined}>
           <h3 id={`service-${service.id}`} className="service-panel-kicker">{service.kicker}</h3>
           <p className="service-panel-phrase">{service.phrase}</p>
-          <p className="service-panel-signature">{member.name}</p>
+          <p className="service-panel-signature"><img src={member.portrait.src} alt="" width={44} height={44} loading="lazy" decoding="async" />{member.name}</p>
           {service.scope && <p className="service-panel-scope">{service.scope.text}{service.scope.link && <>
             {' '}<a className="text-link service-panel-scope-link" href={service.scope.link.href}>{service.scope.link.label}<Arrow /></a>
           </>}</p>}
@@ -105,7 +107,7 @@ function ServiceClosing({ progress, enhanced, active }: { progress: MotionValue<
   return (
     <motion.div className="service-panels-closing" data-stop={CLOSING} data-active={active} style={enhanced ? { opacity } : undefined}>
       <p className="service-panels-closing-phrase">{servicesClosing}</p>
-      <a className="text-link service-panels-closing-link" href="#trabalho">Ver projetos<Arrow /></a>
+      <a className="text-link service-panels-closing-link" href="#trabalho">Por que sob medida<Arrow /></a>
     </motion.div>
   );
 }
@@ -118,7 +120,10 @@ function ServiceProgress({ progress, active }: { progress: MotionValue<number>; 
   </div>;
 }
 
-export function ServicePanels() {
+/** `heading` is the chapter's heading (page.tsx). It sits inside the viewport in every stage so the phone
+ *  stage holds title, capture and words on one screen; the node never remounts, because MotionChapter
+ *  splits its lines in place. */
+export function ServicePanels({ heading }: { heading: ReactNode }) {
   const section = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const mode = useMotionMode();
@@ -181,7 +186,7 @@ export function ServicePanels() {
     let frame = 0;
     const measure = () => {
       frame = 0;
-      const overflowing = [...root.querySelectorAll<HTMLElement>('.service-panels-viewport > .service-panel')].some(panel => {
+      const overflowing = [...root.querySelectorAll<HTMLElement>('.service-panels-layers > .service-panel')].some(panel => {
         const media = panel.querySelector<HTMLElement>('.service-panel-media');
         const mask = panel.querySelector<HTMLElement>('.service-panel-copy-mask');
         if (!media || !mask) return false;
@@ -193,7 +198,7 @@ export function ServicePanels() {
     const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
     measure();
     const observer = new ResizeObserver(schedule);
-    root.querySelectorAll('.service-panels-viewport > .service-panel, .service-panel-body').forEach(node => observer.observe(node));
+    root.querySelectorAll('.service-panels-layers > .service-panel, .service-panel-body').forEach(node => observer.observe(node));
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, [stage]);
   // A new width is a new composition: the phone stage gets another try.
@@ -239,10 +244,15 @@ export function ServicePanels() {
     <div ref={section} className="service-panels" data-enhanced={enhanced} data-stage={stage}>
       <div ref={track} className="service-panels-track">
         <div className="service-panels-viewport">
-          {services.map((service, index) => (
-            <ServicePanelItem key={service.id} service={service} index={index} progress={scrollYProgress} storyProgress={storyProgress} stage={stage} active={active === index} />
-          ))}
-          {!story && <ServiceClosing progress={scrollYProgress} enhanced={enhanced} active={active === CLOSING} />}
+          {heading}
+          <div className="service-panels-layers">
+            {services.map((service, index) => (
+              <ServicePanelItem key={service.id} service={service} index={index} progress={scrollYProgress} storyProgress={storyProgress} stage={stage} active={active === index} />
+            ))}
+            {/* Owner, 28/11/2026: the row of service names under the desktop stage is out.
+            {enhanced && <ol className="service-index" aria-hidden="true">{services.map((service, index) => <li key={service.id} data-active={active === index}>{service.kicker}</li>)}</ol>} */}
+            {!story && <ServiceClosing progress={scrollYProgress} enhanced={enhanced} active={active === CLOSING} />}
+          </div>
           {story && <ServiceProgress progress={storyProgress} active={active} />}
         </div>
       </div>

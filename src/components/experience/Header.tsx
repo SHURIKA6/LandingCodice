@@ -14,7 +14,7 @@ const navigation = landing.navigation;
 const menuLinks = [...landing.navigation, landing.menuContact];
 const navigationLabel = 'Navegação principal';
 
-export function Header({ contactHref }: { contactHref: string }) {
+export function Header() {
   const menu = useRef<HTMLDetailsElement>(null);
   const mode = useMotionMode();
   const largeText = useLargeText();
@@ -135,7 +135,9 @@ export function Header({ contactHref }: { contactHref: string }) {
   }, [mode]);
   return <header className="site-header" data-motion-mode={mode}><a className="brand-type" href="#inicio" aria-label="Codice — início" translate="no">codice<span className="brand-dot" aria-hidden="true" /></a>
     <nav className="header-nav" aria-label={navigationLabel}>{navigation.map(link => <a key={link.href} href={link.href}><span className="header-label-mask"><span className="header-label-roll"><span>{link.label}</span><span aria-hidden="true">{link.label}</span></span></span></a>)}</nav>
-    <div className="header-actions"><a className="header-cta" href={contactHref} target="_blank" rel="noopener noreferrer">Vamos conversar <Arrow direction="external" /><span className="sr-only"> pelo WhatsApp de Fernando (abre em outra aba)</span></a>
+    <div className="header-actions">
+      {/* Owner, 28/11/2026: WhatsApp stays only in #contato and in the floating button.
+      <a className="header-cta" href={landing.contactHref} target="_blank" rel="noopener noreferrer">Vamos conversar <Arrow direction="external" /><span className="sr-only"> pelo WhatsApp de Fernando (abre em outra aba)</span></a> */}
       <details ref={menu} className="nav-menu"><summary aria-label="Menu de navegação"><span className="menu-strokes" aria-hidden="true"><i /><i /></span></summary>
         <nav aria-label={navigationLabel} data-lenis-prevent onClick={event => { if ((event.target as HTMLElement).closest('a') && menu.current) menu.current.open = false; }}><span className="menu-panel-surface" aria-hidden="true" />{menuLinks.map(link => <a key={link.href} href={link.href}><span className="menu-label-clip"><span className="menu-label">{link.label}</span></span><Arrow /></a>)}<p>{landing.menuNote}</p></nav>
       </details>

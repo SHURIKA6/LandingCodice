@@ -3,6 +3,8 @@
 .service-panels-track { position: relative; }
 
 .service-panels-viewport { position: relative; }
+/* The layers only exist as a box on the two pinned stages. */
+.service-panels-layers { display: contents; }
 
 /* Flow layout (default, phones, tablets, reduced motion, enlarged text, no-JS). */
 .service-panel {
@@ -25,6 +27,9 @@
   border: 1px solid var(--line);
   box-shadow: 0 20px 45px #1420330d;
 }
+.service-panel-media[data-photo] img { transform: none; object-position: top; }
+/* The Corretor's headline sits on the capture's left edge: a narrower frame crops its right side. */
+.service-panel-media[data-photo="software"] img { object-position: left top; }
 .service-panel-media img {
   width: 100%;
   height: 100%;
@@ -64,7 +69,8 @@
   color: var(--ink);
   margin-top: .25rem;
 }
-.service-panel-signature::before { content: ''; display: inline-block; width: 1.5rem; height: 1px; background: var(--blue); vertical-align: middle; margin-right: .6rem; transform: translateY(-.15em); }
+.service-panel-signature { display: inline-flex; align-items: center; gap: .7rem; }
+.service-panel-signature img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
 .service-panel-scope { font-size: 15px; line-height: 1.55; color: var(--ink); max-width: 46ch; }
 .service-panel-scope-link { font-size: 14px; min-height: 0; margin-left: .25rem; }
 .service-panel-repo { font-size: 13px; }
@@ -107,32 +113,42 @@
   position: sticky;
   top: var(--site-header-height, 80px);
   height: calc(100svh - var(--site-header-height, 80px));
-  display: grid;
-  place-items: center;
   overflow: hidden;
 }
+.service-panels[data-enhanced="true"] .service-panels-layers { display: block; position: relative; height: 100%; }
+/* Owner, 28/11/2026: each desktop stop is the capture and its words, whole on one screen. The chapter
+   heading leaves the screen and stays for assistive technology (it names the section). */
+.service-panels[data-enhanced="true"] .section-heading {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
 
+/* Capture and words share one middle line; their outer edges are the section shell's. */
 .service-panels[data-enhanced="true"] .service-panel {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  grid-template-rows: minmax(0, 1fr);
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
-  padding: 0 clamp(2rem, 6vw, 6rem);
+  padding: 0;
   border: 0;
   will-change: transform, opacity;
 }
-.service-panels[data-enhanced="true"] .service-panel[data-side="right"] { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-.service-panels[data-enhanced="true"] .service-panel[data-side="right"] .service-panel-media { order: 2; }
-.service-panels[data-enhanced="true"] .service-panel[data-side="right"] .service-panel-body { order: 1; text-align: right; justify-items: end; }
-.service-panels[data-enhanced="true"] .service-panel[data-side="right"] .service-panel-phrase { margin-left: auto; }
+.service-panels[data-enhanced="true"] .service-panel[data-side="right"] { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+.service-panels[data-enhanced="true"] .service-panel[data-side="right"] .service-panel-media { order: 2; justify-self: end; }
+.service-panels[data-enhanced="true"] .service-panel[data-side="right"] .service-panel-body { order: 1; }
 
+/* The height left under the header, less the air around it (and the floating button), sets the width. */
 .service-panels[data-enhanced="true"] .service-panel-media {
-  width: 100%;
-  max-height: 68vh;
-  justify-self: center;
+  width: min(100%, calc((100svh - var(--site-header-height, 80px) - 176px) * 1.6));
+  justify-self: start;
+  padding: 12px;
+  background: #fff;
 }
+.service-panels[data-enhanced="true"] .service-panel-kicker { font-size: clamp(30px, 2.8vw, 42px); }
+.service-panels[data-enhanced="true"] .service-panel-phrase { font-size: clamp(19px, 1.5vw, 22px); }
+.service-panels[data-enhanced="true"] .service-panel-scope { padding-top: .9rem; margin-top: .4rem; border-top: 1px solid var(--line); }
 
 .service-panels[data-enhanced="true"] .service-panels-closing {
   position: absolute;
@@ -155,42 +171,74 @@
   top: var(--site-header-height, 72px);
   height: calc(100svh - var(--site-header-height, 72px));
   overflow: clip;
+  display: flex;
+  flex-direction: column;
+}
+/* Owner, 28/11/2026: "aproveitasse tudo numa tela só". Heading, capture, words and stepper share the
+   screen; the capture takes whatever height the words leave. */
+.service-panels[data-stage="story"] .section-heading { flex: none; display: block; margin: 0; padding-top: 12px; }
+.service-panels[data-stage="story"] .section-heading > p { display: none; }
+.service-panels[data-stage="story"] .section-heading h2 { font-size: clamp(26px, min(7.6vw, 4.4svh), 44px); }
+.service-panels[data-stage="story"] .service-panels-layers {
+  display: block;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 12px 0 calc(72px + env(safe-area-inset-bottom));
 }
 .service-panels[data-stage="story"] .service-panel {
   position: absolute;
-  inset: 16px 0 44px;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  justify-content: center;
+  gap: clamp(10px, 2svh, 20px);
   padding: 0;
   border: 0;
 }
-.service-panels[data-stage="story"] .service-panels-viewport > .service-panel:not([data-active="true"]) { pointer-events: none; }
-/* The capture sits at the top like a portrait, taller than the list's 16:10 (the same repository
-   area: tabs, name, files and About). */
+.service-panels[data-stage="story"] .service-panels-layers > .service-panel:not([data-active="true"]) { pointer-events: none; }
 .service-panels[data-stage="story"] .service-panel-media {
-  flex: none;
-  align-self: center;
-  width: min(100%, 36svh, 420px);
-  aspect-ratio: 4 / 3;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 104px;
+  /* Up to nearly square: the frame shows a cropped, legible part of the capture and takes the screen. */
+  max-height: min(88vw - 16px, 540px);
+  aspect-ratio: auto;
   will-change: transform, opacity;
 }
-.service-panels[data-stage="story"] .service-panel-media img { transform: scale(1.1); transform-origin: 50% 100%; }
-/* The words sit at the foot, above the stepper, in a mask that hugs them: like the names, the
-   outgoing words leave downward and the incoming ones arrive from above, each clipped by its own mask. */
+/* Owner, 28/11/2026 (design review): a phone frame shows a legible part of each capture, not the whole page
+   shrunk: the repository's name, files and README; the Corretor's headline; Roger's services. */
+.service-panels[data-stage="story"] .service-panel-media img { position: absolute; inset: 0; object-position: left top; transform: scale(1.7); transform-origin: 32% 39%; }
+.service-panels[data-stage="story"] .service-panel[data-stop="3"] .service-panel-media img { transform-origin: 32% 75%; }
+.service-panels[data-stage="story"] .service-panel-media[data-photo="software"] img { transform: scale(1.2); transform-origin: left top; }
+.service-panels[data-stage="story"] .service-panel-media[data-photo="site"] img { object-position: center top; transform: none; }
+/* The words sit under the capture, in a mask that hugs them: like the names, the outgoing words leave
+   downward and the incoming ones arrive from above, each clipped by its own mask. */
 .service-panels[data-stage="story"] .service-panel-copy-mask {
   display: block;
   flex: none;
-  margin-top: auto;
   overflow: clip;
 }
-.service-panels[data-stage="story"] .service-panel-body { gap: 10px; align-content: start; }
-.service-panels[data-stage="story"] .service-panel-kicker { font-size: clamp(28px, min(9.4vw, 5svh), 42px); }
-.service-panels[data-stage="story"] .service-panel-phrase { color: var(--ink); font-size: clamp(24px, min(8vw, 4.2svh), 36px); max-width: 22ch; }
+.service-panels[data-stage="story"] .service-panel-body {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "kicker kicker" "phrase phrase" "scope scope" "signature repo";
+  gap: 6px 12px;
+  align-content: start;
+  align-items: center;
+}
+.service-panels[data-stage="story"] .service-panel-kicker { grid-area: kicker; font-size: clamp(26px, min(8vw, 3.7svh), 36px); color: #a4b2ff; }
+.service-panels[data-stage="story"] .service-panel-phrase { grid-area: phrase; font-size: clamp(20px, min(6.4vw, 2.9svh), 28px); font-weight: 500; line-height: 1.25; max-width: 28ch; color: var(--paper); }
+.service-panels[data-stage="story"] .service-panel-scope { grid-area: scope; font-size: clamp(13px, 1.7svh, 15px); line-height: 1.45; }
+.service-panels[data-stage="story"] .service-panel-signature { grid-area: signature; font-size: 15px; margin: 0; gap: .5rem; }
+.service-panels[data-stage="story"] .service-panel-signature img { width: 32px; height: 32px; }
+.service-panels[data-stage="story"] .service-panel-repo { grid-area: repo; justify-self: end; gap: 8px; }
+/* The stepper shares the foot of the screen with the floating button, which keeps the right corner. */
 .service-panels[data-stage="story"] .service-progress {
   display: block;
   position: absolute;
-  inset: auto 0 max(14px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 68px;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 19px);
   padding-block: 4px;
 }
 .service-progress-track { height: 2px; background: var(--line); overflow: hidden; }
@@ -198,12 +246,27 @@
 .service-progress-stops { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; }
 .service-progress-stops > span { width: 7px; height: 7px; border: 1px solid var(--line); background: var(--paper); border-radius: 50%; transition: background 200ms, border-color 200ms; }
 .service-progress-stops > span[data-reached="true"] { background: var(--blue); border-color: var(--blue); }
-.service-panels[data-stage="story"] > .service-panels-closing { padding: 3rem 0 1rem; }
+.service-panels[data-stage="story"] > .service-panels-closing { padding: 2rem 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .service-panels:is([data-enhanced="true"], [data-stage="story"]) .service-panels-track { height: auto; }
-  .service-panels:is([data-enhanced="true"], [data-stage="story"]) .service-panels-viewport { position: static; height: auto; overflow: visible; }
+  .service-panels:is([data-enhanced="true"], [data-stage="story"]) .service-panels-viewport { position: static; height: auto; overflow: visible; display: block; }
+  .service-panels:is([data-enhanced="true"], [data-stage="story"]) .service-panels-layers { display: contents; }
   .service-panels:is([data-enhanced="true"], [data-stage="story"]) .service-panel { position: static; }
   .service-panels[data-enhanced="true"] .service-panels-closing { position: static; }
   .service-progress-stops > span { transition: none; }
 }
+
+/* Owner, 28/11/2026: the stage on the dark field, with heavier type. */
+.service-panels .service-panel { border-color: #ffffff1f; }
+.service-panel-media { background: #1c2a42; border-color: #ffffff1f; box-shadow: 0 24px 60px #0006; }
+.service-panels[data-enhanced="true"] .service-panel-media { background: #1c2a42; }
+.service-panel-kicker { color: var(--paper); font-weight: 700; }
+.service-panel-phrase { color: #aab6cc; font-weight: 600; }
+.service-panel-signature { color: var(--paper); font-weight: 600; }
+.service-panel-scope { color: #d7deea; }
+.service-panels .text-link { color: var(--paper); }
+.service-panels a:focus-visible { outline: 2px solid #a4b2ff; outline-offset: 4px; }
+.service-panels-closing-phrase { color: var(--paper); }
+.service-panels[data-enhanced="true"] .service-panel-scope { border-top-color: #ffffff26; }
+@media (max-width: 639px) { .service-panel-phrase { color: var(--paper); } }

@@ -1,0 +1,172 @@
+{
+  "titulo": "Ajustes de layout e CTAs da landing Codice — revisão do dono em 28/11/2026",
+  "data": "2026-11-28",
+  "contexto": {
+    "projeto": "Landing da Codice (Next.js App Router + React + TypeScript + Tailwind + Lenis + Framer Motion)",
+    "ler_antes": ["AGENTS.md", "PRODUCT.md", "DESIGN.md", "src/app/page.tsx", "src/app/globals.css"],
+    "estado_do_checkout": "Branch main com alterações locais não commitadas em globals.css, page.tsx, ServicePanels.tsx, mobile-chapters.css, service-panels.css, landing.ts e services.ts. Partir delas; não descartar nada.",
+    "observacao": "A seção de projetos (#trabalho com Corretor/Roger) está comentada em page.tsx desde 28/11. Nos prints, a seção que o dono chama de 'projetos' no desktop é #servico ('Quatro soluções para o seu negócio.')."
+  },
+  "objetivo_geral": "Cada seção cabe numa tela, sem espaço morto e sem mostrar o começo da seção seguinte. Fica um único contato pelo WhatsApp no fechamento (#contato), mais um botão flutuante que acompanha a página inteira. A escultura da abertura ganha mais movimento.",
+  "tarefas": [
+    {
+      "id": 1,
+      "plataforma": "mobile",
+      "secao": "#inicio (abertura)",
+      "pedido_original": "quero que a logo tenha mais movimento, e esse botao que leva ao wa suma, pois tera somente um unico no footer e um flutuante que acompanhara o tempo todo",
+      "acoes": [
+        "Dar mais movimento à escultura azul (OpeningSculpture / HeroSculpture / hero-sculpture.css): por exemplo, flutuação e rotação leves contínuas, somadas ao parallax ligado à rolagem e, onde houver, ao toque ou à inclinação. O pedido do dono prevalece sobre 'não acrescentar loops ambiente' (bloco de 21/10) apenas para a escultura.",
+        "Remover da abertura o botão 'Vamos conversar no WhatsApp'. O link 'Ver soluções' → #servico continua.",
+        "Movimento reduzido: a escultura fica parada. Pausar a animação com a aba oculta."
+      ]
+    },
+    {
+      "id": 2,
+      "plataforma": "mobile",
+      "secao": "#servico (palco mobile-story)",
+      "pedido_original": "gostaria que aproveitasse tudo numa tela so, está quebrando, tlgd? tem muito espaço sem uso",
+      "acoes": [
+        "Em cada parada do palco, título da seção, captura e texto do serviço (nome, frase, assinatura, escopo, link) cabem juntos numa tela de 360×640 a 430×932, sem o nome do próximo serviço aparecendo cortado no pé.",
+        "Reduzir o espaço vazio entre o título, a captura e o texto. Se for preciso, compactar ou ocultar o subtítulo 'Tudo combinado por escrito antes de começar.' no palco.",
+        "Manter a mecânica de 06/11 (getMobileStoryFrame, stepper e foco pelo teclado) e a volta à lista em mobile-flow e em texto ampliado."
+      ]
+    },
+    {
+      "id": 3,
+      "plataforma": "mobile",
+      "secao": "#trabalho.why-section ('Por que ter um site ou sistema sob medida?')",
+      "pedido_original": "Aqui tbm, eu gostaria que mostrasse essa seção inteira sem precisar rolar para mostrar ela",
+      "acoes": [
+        "A seção inteira (eyebrow, H2, subtítulo e os 4 itens) cabe em 100svh num celular de 390×844, abaixo do header.",
+        "Reduzir o tamanho do H2, os espaçamentos entre os itens e os filetes. Considerar textos de apoio mais curtos ou só os títulos com uma linha de apoio, sem mudar o sentido."
+      ]
+    },
+    {
+      "id": 4,
+      "plataforma": "mobile",
+      "secao": "#pacote",
+      "pedido_original": "remova o botao de wa",
+      "acoes": [
+        "Remover o botão 'Conversar sobre meu site' (offer.href) da página. offer.href continua em offer.ts para as superfícies de máquina.",
+        "Confirmar com o dono se o link 'Conversar sobre um sistema' (também WhatsApp) sai junto. Pela regra de um único CTA no footer mais o flutuante, a expectativa é que saia."
+      ]
+    },
+    {
+      "id": 5,
+      "plataforma": "mobile",
+      "secao": "#contato (fechamento / footer)",
+      "pedido_original": "essas linhas finais estao ocupando muito espaço vertical, mas eu gostei do footer ocupando a tela toda",
+      "acoes": [
+        "Manter o fechamento com altura de tela inteira.",
+        "Compactar o colophon ('De volta ao início', 'Perguntas frequentes', 'Documentação e API', endereço e ©). Exemplos: links em linha ou em 2 colunas, menos padding vertical, endereço e © na mesma linha.",
+        "O espaço liberado vai para o título, o CTA e a palavra 'codice'."
+      ]
+    },
+    {
+      "id": 6,
+      "plataforma": "desktop",
+      "secao": "#servico (palco desktop)",
+      "pedido_original": "Quero essa seção de projetos mostrando a tela toda sem precisar rolar para mostrar tudo, se necessario remova o titulo dela e aquelas palavras embaixo ali, alinhe",
+      "acoes": [
+        "Em cada parada, a captura e o texto do serviço aparecem inteiros numa tela de 1920×1080 e 1366×768, abaixo do header de 80 px.",
+        "Se for necessário, remover visualmente o H2 'Quatro soluções para o seu negócio.' e o subtítulo 'Tudo combinado por escrito antes de começar.' O H2 continua acessível (sr-only) para manter aria-labelledby e a hierarquia de títulos.",
+        "Alinhar captura e texto: centralizados na mesma altura e com as bordas alinhadas ao section-shell. Corrigir o texto, que hoje fica solto e baixo à direita."
+      ]
+    },
+    {
+      "id": 7,
+      "plataforma": "desktop",
+      "secao": "#trabalho.why-section",
+      "pedido_original": "ta sobrando muito espaço sem uso e tem muita cara de ia",
+      "acoes": [
+        "Eliminar o vão entre o H2 e o subtítulo, que hoje fica isolado na borda direita.",
+        "Trocar a grade 2×2 genérica (filete, título em negrito e texto cinza) por uma composição mais editorial e própria da identidade Codice (ver DESIGN.md), por exemplo títulos maiores à esquerda e apoio ao lado, ou uma lista numerada que conversa com os índices da página.",
+        "A seção inteira cabe numa tela de 1366×768."
+      ]
+    },
+    {
+      "id": 8,
+      "plataforma": "desktop",
+      "secao": "#pacote",
+      "pedido_original": "ao meu ver pode remover essa parte.... sla",
+      "acoes": [
+        "DECISÃO PENDENTE: o dono está em dúvida e não ficou claro se 'essa parte' é a seção #pacote inteira ou só o bloco 'O que vai com o seu site'. Perguntar antes de agir.",
+        "Se a remoção for confirmada, comentar o bloco em page.tsx com uma nota datada, como foi feito com 'Os combinados', sem apagar. offer.ts e as superfícies para máquinas não mudam. Ajustar links do menu ou de âncoras que apontem para #pacote."
+      ]
+    },
+    {
+      "id": 9,
+      "plataforma": "desktop",
+      "secao": ".process ('Da primeira conversa ao site no ar.')",
+      "pedido_original": "entramos numa tela mas ja esta aparecendo outra....",
+      "acoes": [
+        "O bloco de processo ocupa a tela, sem que o eyebrow e o H2 do FAQ apareçam no pé ao chegar nele.",
+        "Remover ou corrigir os restos de contorno/passagem de capítulo que aparecem soltos entre o processo e o FAQ (curva à esquerda e lasca azul no meio, em torno de y=790 no print de 1920×1080)."
+      ]
+    },
+    {
+      "id": 10,
+      "plataforma": "desktop",
+      "secao": "#faq",
+      "pedido_original": "mesma coisa no FAQ",
+      "acoes": [
+        "O FAQ ocupa a tela inteira, sem a borda azul do fechamento aparecendo no pé. Isso vale com todas as perguntas fechadas, e a página continua funcionando quando uma pergunta é aberta.",
+        "Reduzir a altura do H2 e o espaçamento das linhas, se necessário, para caber em 1366×768."
+      ]
+    },
+    {
+      "id": 11,
+      "plataforma": "mobile",
+      "secao": "#contato (footer)",
+      "pedido_original": "o footer está quebrado no mobile",
+      "acoes": [
+        "Corrigir as quebras do footer em 360, 390 e 430 px: o endereço quebra deixando 'MT' sozinho, o © fica desalinhado e o eyebrow 'Pessoas. Ideias. Trabalho.' quebra em duas linhas.",
+        "A palavra 'codice' não pode vazar nem ser cortada. Fazer junto com a tarefa 5."
+      ]
+    }
+  ],
+  "novo_componente": {
+    "nome": "Botão flutuante de WhatsApp",
+    "requisitos": [
+      "Fixo no canto inferior direito, visível em toda a página (desktop e mobile), respeitando env(safe-area-inset-*).",
+      "Usar landing.contactHref (mensagem neutra única), com target=_blank, rel=noopener noreferrer e rótulo acessível 'Conversar no WhatsApp (abre em outra aba)'.",
+      "Não cobrir o stepper do palco de serviços, os controles do menu móvel nem o CTA do fechamento. Ajustar a posição ou ocultar enquanto o menu móvel estiver aberto.",
+      "Ter foco visível, área de toque ≥ 44 px e cores da identidade (#2f4bff / #f7f9fc). Entrada discreta, sem pulsar em loop. Com movimento reduzido, sem animação.",
+      "Funcionar sem JavaScript, como um link estático."
+    ]
+  },
+  "regra_de_ctas": {
+    "manter": ["CTA 'Vamos conversar no WhatsApp' em #contato", "Botão flutuante novo"],
+    "remover": ["Botão WhatsApp da abertura", "Botão 'Conversar sobre meu site' em #pacote"],
+    "confirmar_com_o_dono": [
+      "'Vamos conversar' no header (também abre o WhatsApp de Fernando): sai ou fica?",
+      "Link 'Conversar sobre um sistema' em #pacote",
+      "Entradas WhatsApp do menu móvel, se houver"
+    ]
+  },
+  "restricoes": [
+    "Não mudar conteúdo comercial, pessoas, fotos, contatos de siteContent.founders, oferta ou superfícies para máquinas (/about, /docs, llms.txt, MCP, OpenAPI, /api).",
+    "Preservar movimento reduzido, ausência de JavaScript, texto ampliado (voltar ao fluxo), foco visível e o fallback HTML.",
+    "Remover de preferência comentando com nota datada em page.tsx (padrão do repositório), salvo instrução de apagar.",
+    "Registrar as decisões num bloco datado de 28/11/2026 no AGENTS.md, no mesmo estilo dos blocos de 06/11.",
+    "Não salvar resultados de QA, capturas ou logs no repositório. Informar só no chat; arquivos temporários ficam fora do repo.",
+    "Não fazer commit nem push sem pedido explícito (push em main publica na Vercel)."
+  ],
+  "verificacao": {
+    "comandos": [
+      "npm run typecheck",
+      "npm run build",
+      "node --experimental-strip-types --test scripts/portrait-motion.test.mjs",
+      "node --experimental-strip-types --test scripts/mobile-portrait-motion.test.mjs"
+    ],
+    "viewports": ["360×640", "390×844", "430×932", "1366×768", "1440×900", "1920×1080"],
+    "checar": [
+      "Cada seção ajustada cabe numa tela, sem a seção seguinte aparecendo no pé.",
+      "Só restam os CTAs de WhatsApp permitidos e o flutuante não cobre nada.",
+      "A escultura se move, e fica parada com prefers-reduced-motion.",
+      "O footer mobile fica sem quebras e com altura de tela cheia.",
+      "Teclado, toque, sem JavaScript e texto ampliado continuam funcionando."
+    ],
+    "servidor": "npm run dev -- --background (http://localhost:4321/)"
+  }
+}

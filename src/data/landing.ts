@@ -9,13 +9,19 @@ export const landing = {
   founders: siteContent.founders,
   project: siteContent.projects.find(project => project.id === 'corretor')!,
   contactMessage,
+  whyCustom: [
+    { title: 'Feito do seu jeito de trabalhar.', text: 'O site e o sistema seguem o seu processo. Você não precisa se adaptar a uma ferramenta pronta.' },
+    { title: 'Só o que você usa.', text: 'Sem pagar mensalidade de plataforma por recursos que ficam parados.' },
+    { title: 'Conversa direta com quem constrói.', text: 'Você fala com a pessoa que escreve o código, sem intermediário.' },
+    { title: 'Cresce junto com o negócio.', text: 'O site de hoje pode ganhar um sistema amanhã, sobre a mesma base.' },
+  ],
   /** The general conversation starts with Fernando; the package button keeps `siteOffer.href`. */
   contactHref: whatsappUrl(siteContent.founders[0].whatsappNumber, contactMessage),
   /** One list, in page order, feeds the header links and the mobile menu. */
   navigation: [
     { href: '#a-gente', label: 'A gente' },
     { href: '#servico', label: 'Soluções' },
-    { href: '#trabalho', label: 'Os projetos' },
+    { href: '#trabalho', label: 'Por que sob medida' },
     { href: '#pacote', label: 'Começar' },
   ],
   /** The mobile menu also reaches the closing chapter. */

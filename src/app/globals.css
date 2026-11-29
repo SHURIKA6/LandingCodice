@@ -112,7 +112,15 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 }
 
 /* The services chapter opens with the same air as the chapters after it. */
-.services-section{padding-top:104px}
+.services-section{padding-top:104px;padding-bottom:40px;background:var(--ink);color:var(--paper)}
+.services-section .section-heading h2,.services-section .section-heading p{color:var(--paper)}
+.services-section .eyebrow{color:#aab6cc}
+/* Four reasons, not four steps: each is one running statement, its title in ink and the support after it. */
+.why-list{list-style:none;padding:0;margin:0;display:grid;gap:clamp(16px,3.6svh,44px)}
+.why-list li{font-size:clamp(18px,1.5vw,22px);line-height:1.45;color:var(--quiet);text-wrap:pretty}
+.why-list h3{display:inline;font:600 1em/1.34 var(--display);letter-spacing:-.025em;color:var(--ink)}
+.why-list p{display:inline;margin-left:.3em}
+.contact-cta{margin-top:48px;background:var(--paper);color:var(--ink)}
 /* The actual interfaces take over the frame after the portraits. */
 .work-section{background:var(--mist);padding-block:104px 112px;position:relative;z-index:2}
 .section-heading{position:relative;margin-bottom:80px;display:grid;grid-template-columns:1.2fr 1fr;column-gap:80px;align-items:end}
@@ -167,30 +175,35 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 
 /* A clear commercial chapter follows the portfolio. */
 .package-section{padding-block:110px}
-.package-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;border-top:1px solid var(--line);padding-top:44px}
+.package-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:96px;border-top:1px solid var(--line);padding-top:44px}
 .package-summary{position:sticky;top:120px;align-self:start}
-.package-heading>.eyebrow{margin-bottom:26px}
-.package-heading h2{font-size:clamp(42px,4.4vw,68px);line-height:1.06;letter-spacing:-.045em;font-weight:500}
+.package-kicker{font-size:16px;color:var(--quiet);margin-bottom:18px}
+.package-heading h2{font-size:clamp(38px,3.6vw,56px);line-height:1.06;letter-spacing:-.045em;font-weight:500}
 .package-heading>p:last-child{font-size:17px;line-height:1.65;margin-top:22px;max-width:40ch}
 .package-gloss{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);display:grid;gap:10px}
-.package-label{font:500 clamp(22px,2vw,30px)/1.2 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.package-label{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--quiet);max-width:44ch}
 .payment{font-size:12px;color:var(--quiet);line-height:1.8;max-width:40ch}
 .package-summary>.button{margin-top:32px}
-.package-more{margin-top:28px;max-width:44ch;display:grid;justify-items:start;gap:4px}
+.package-more{margin-top:24px;max-width:44ch;font-size:15px;line-height:1.6;color:var(--ink)}
+.package-more .text-link{min-height:0;display:inline}
+.package-example{margin:0;border:1px solid var(--line);background:var(--paper);padding:10px;box-shadow:0 20px 45px #1420330d}
+.package-example img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.package-example figcaption{font-size:12px;color:var(--quiet);padding:10px 2px 0}
+.package-details h3{margin-top:48px}
 .package-more>p{font-size:15px;line-height:1.6;color:var(--ink)}
 .package-details h3{font-size:25px;font-weight:500;letter-spacing:-.035em}
-.package-details>ul{list-style:none;padding:0;margin:28px 0 36px;display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
-.package-details>ul>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6;max-width:56ch}
+.package-details>ul{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+.package-details>ul>li{font-size:16px;line-height:1.55}
 .package-index{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--blue);margin:0;font-variant-numeric:tabular-nums}
 .package-conditions{background:var(--mist);border-radius:6px;padding:22px 26px 26px}
 .package-conditions h4{font-size:16px;font-weight:600;letter-spacing:-.02em}
 .package-conditions p{font-size:13px;color:var(--quiet);line-height:1.7;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .process{margin-top:100px;border-top:1px solid var(--line);padding-top:40px}
-.process>h3{font-size:clamp(36px,4vw,58px);font-weight:500;margin-top:18px}
+.process>h2{font-size:clamp(36px,4vw,58px);font-weight:500;margin-top:18px}
 .process ol{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;list-style:none;margin:48px 0 0;padding:0}
 .process li{border-top:1px solid var(--line);padding-top:18px}
 .process-number{font-size:11px;letter-spacing:.08em;color:var(--blue);display:block;margin-bottom:28px}
-.process h4{font-size:21px;line-height:1.15;letter-spacing:-.035em;font-weight:500;margin-bottom:14px}
+.process h3{font-size:21px;line-height:1.15;letter-spacing:-.035em;font-weight:500;margin-bottom:14px}
 .process li p{font-size:14px;color:var(--quiet)}
 /* The rule spans the shell; only the text keeps its measure. */
 .authorial-note{border-top:1px solid var(--line);padding-top:24px;padding-right:max(0px,calc(100% - 105ch));margin-top:64px;font-size:12px;color:var(--quiet)}
@@ -252,8 +265,8 @@ main.section-shell>p:first-child{margin-bottom:24px}
   /* One column on the phone: the words, then the capture, in both cases. */
   .case,.corretor-case{grid-template-columns:minmax(0,1fr);padding-top:48px;gap:34px}.case+.case{margin-top:64px}.corretor-case>:is(.case-copy,.project-stage){grid-column:auto;grid-row:auto}
   .case-copy h3{font-size:clamp(46px,11vw,68px)}.case-copy-text>.case-description{font-size:16px}.case-copy-text>.project-status{margin-block:20px}
-  .package-grid{grid-template-columns:1fr;gap:44px;padding-top:30px}.package-summary{position:static}.package-heading>.eyebrow{margin-bottom:18px}.package-heading h2{font-size:clamp(40px,9.2vw,64px)}.package-heading>p:last-child{font-size:16px;margin-top:16px}.package-gloss{margin-top:30px;padding-top:18px}.package-label{font-size:22px}.payment{font-size:12px}.package-summary>.button{margin-top:26px}.package-more{margin-top:24px}.package-details h3{font-size:24px}.package-details>ul{grid-template-columns:minmax(0,1fr);gap:0;margin:22px 0 24px;border-top:1px solid var(--line)}.package-details>ul>li{grid-template-columns:36px minmax(0,1fr);padding:14px 0;font-size:14px}.package-conditions{padding:18px 20px 20px}.package-conditions h4{font-size:15px}.package-conditions p{font-size:13px}
-  .process{margin-top:60px;padding-top:30px}.process>h3{font-size:32px}.process ol{grid-template-columns:1fr;gap:28px;margin-top:32px}.process li{display:grid;grid-template-columns:26px 1fr;gap:8px 16px}.process-number{grid-row:1/3;margin:3px 0 0}.process h4{font-size:22px;margin:0}.process li p{grid-column:2;font-size:14px}.authorial-note{margin-top:40px;font-size:11px}
+  .package-grid{grid-template-columns:1fr;gap:44px;padding-top:30px}.package-summary{position:static}.package-heading h2{font-size:clamp(40px,9.2vw,64px)}.package-heading>p:last-child{font-size:16px;margin-top:16px}.package-label{font-size:14px}.payment{font-size:12px}.package-summary>.button{margin-top:26px}.package-more{margin-top:24px}.package-details h3{font-size:24px}.package-details>ul{grid-template-columns:1fr;gap:8px}.package-details>ul>li{font-size:15px}.package-details h3{margin-top:32px}.package-conditions{padding:18px 20px 20px}.package-conditions h4{font-size:15px}.package-conditions p{font-size:13px}
+  .process{margin-top:60px;padding-top:30px}.process>h2{font-size:32px}.process ol{grid-template-columns:1fr;gap:28px;margin-top:32px}.process li{display:grid;grid-template-columns:26px 1fr;gap:8px 16px}.process-number{grid-row:1/3;margin:3px 0 0}.process h3{font-size:22px;margin:0}.process li p{grid-column:2;font-size:14px}.authorial-note{margin-top:40px;font-size:11px}
   .contact-section{padding-top:56px}.contact-heading>.eyebrow{max-width:26ch}.contact-heading h2{font-size:clamp(52px,11.8vw,84px);margin-top:24px}.contact-heading>p:last-child{font-size:16px;margin-top:26px}.founders{grid-template-columns:1fr;gap:36px;margin-top:44px}.founder h3{font-size:30px}.founder-contact{font-size:18px}.footer-word{font-size:25vw;margin-top:64px;gap:10px}.colophon{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;padding-block:20px;font-size:10px}.colophon>a{grid-column:1/-1}.colophon small{text-align:right;font-size:10px}
 }
 @media(max-width:374px){.header-cta{font-size:11px;gap:8px}.header-actions{gap:10px}.brand-type{font-size:29px}.person-name{font-size:64px}.contact-heading h2{font-size:49px}}
@@ -284,6 +297,7 @@ main.section-shell>p:first-child{margin-bottom:24px}
 .portrait-progress-names>span[data-active=true]{color:var(--blue)}
 .motion-chapter{position:relative;background:var(--paper)}
 .work-section.motion-chapter{background:var(--mist)}
+.services-section.motion-chapter{background:var(--ink)}
 .contact-section.motion-chapter{background:var(--blue)}
 .scroll-frame{min-width:0}
 .scroll-frame-surface{transform-origin:center center}
@@ -307,3 +321,170 @@ main.section-shell>p:first-child{margin-bottom:24px}
 @media(max-width:767px){.person-name>span{overflow:visible;padding:0;margin:0}.person-name>span>span{display:inline}}
 @keyframes name-arrive{from{transform:translate3d(12px,110%,0) skewY(3deg)}to{transform:translate3d(0,0,0) skewY(0)}}
 @media(prefers-reduced-motion:reduce){.motion-chapter{border-radius:0!important}.person-copy,.scene-parallax{transform:none!important}}
+
+/* Owner, 28/11/2026: "uma seção, uma tela". Each chapter is at least one screen tall, starts under the
+   fixed header and leaves the next one below the fold, and its content is composed to use that screen. Only
+   min-height: enlarged text and an open answer grow the section instead of being clipped. */
+:root{--header:var(--site-header-height,80px)}
+#servico,#trabalho,#pacote,#faq,#contato{scroll-margin-top:0}
+/* The header holds only the brand and the links on desktop; the links close on the shell's right edge. */
+@media(min-width:1025px){.header-actions{display:none}.header-nav{margin-inline:auto 0}}
+
+.services-section{padding-top:calc(var(--header) + 24px)}
+.services-section:has(.service-panels[data-stage=story]){padding-block:0 24px}
+.services-section:has(.service-panels[data-enhanced=true]){padding-block:0}
+/* Blue on the ink field falls under 3:1; the light blue of the system keeps the accent readable. */
+.services-section .section-heading em{color:#a4b2ff}
+
+.why-section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--header) + clamp(16px,3svh,48px)) clamp(20px,3svh,48px)}
+.why-section .section-heading{grid-template-columns:1fr;gap:clamp(12px,2.4svh,28px);margin-bottom:clamp(20px,4svh,48px)}
+.why-section .section-heading h2{font-size:clamp(34px,3.2vw,52px);text-wrap:balance}
+.why-section .section-heading>p:last-child:not(.eyebrow){justify-self:start;max-width:36ch;padding:0}
+@media(min-width:1024px){
+  .why-section>.section-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,6vw,112px);align-items:center}
+  .why-section .section-heading{margin:0}
+}
+
+.package-section{padding-block:0}
+.package-grid{min-height:100svh;align-content:center;align-items:center;border-top:0;padding-block:calc(var(--header) + 24px) 32px}
+/* The progress rule over the grid would double the header's own progress line. */
+.package-section.motion-chapter[data-choreography=true] .package-grid::before{display:none}
+.package-summary{position:static;align-self:center}
+.package-heading h2{font-size:clamp(34px,3.2vw,52px)}
+.package-label{margin-top:clamp(16px,3svh,32px);color:var(--ink)}
+.package-more{color:var(--quiet)}
+.package-example img{max-height:34svh}
+.package-details h3{margin-top:clamp(18px,4svh,48px)}
+
+/* The process is a real sequence: large figures carry the order and the screen. */
+.process{margin-top:0;border-top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--header) + 24px) 32px}
+.process>h2{margin-top:0}
+.process .authorial-note{margin-top:clamp(24px,6svh,64px)}
+@media(min-width:1024px){
+  .process>h2{font-size:clamp(34px,3.2vw,52px)}
+  .process ol{margin-top:clamp(32px,6svh,64px)}
+  .process-number{font:500 clamp(26px,2.4vw,36px)/1 var(--display);letter-spacing:-.02em;margin-bottom:16px}
+  .process h3{font-size:20px}
+  .process li p{font-size:15px}
+}
+
+.faq-section{min-height:100svh;padding-block:calc(var(--header) + clamp(16px,5svh,80px)) clamp(24px,4svh,64px)}
+.faq-item summary{min-height:clamp(60px,7.4svh,72px);padding-block:12px;font-size:20px}
+@media(min-width:1024px){
+  /* Heading beside the questions; top-aligned, so opening an answer never moves the heading. */
+  .faq-section>.section-shell{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(48px,6vw,96px);align-items:start}
+  .faq-section .section-heading{grid-template-columns:1fr;gap:24px;margin:0}
+  .faq-section .section-heading h2{font-size:clamp(34px,3.2vw,52px)}
+  .faq-section .section-heading>p:last-child:not(.eyebrow){justify-self:start}
+}
+
+/* The closing fills the screen: words and action on top, the full-width wordmark and colophon at the foot. */
+.contact-section{min-height:100svh;display:flex;flex-direction:column;padding-top:calc(var(--header) + clamp(16px,3svh,64px))}
+.contact-section>.section-shell{flex:1;display:flex;flex-direction:column}
+.contact-heading h2{margin-top:0}
+.contact-cta{align-self:flex-start;margin-top:clamp(20px,4svh,48px)}
+.contact-cta:is(:hover,:focus-visible){color:white}
+.contact-cta.button-primary:focus-visible{outline-color:white}
+.footer-word{margin-top:auto;padding-top:clamp(12px,2svh,64px)}
+.colophon{margin-top:clamp(12px,2svh,42px);padding-block:clamp(8px,1.6svh,28px);padding-right:56px}
+@media(min-width:1024px){
+  .contact-section>.section-shell{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto;column-gap:64px}
+  .contact-heading{grid-area:1/1;align-self:center}
+  .contact-heading h2{font-size:clamp(44px,min(4.8vw,8.4svh),72px)}
+  .contact-heading>p:last-child{margin-top:clamp(14px,2.4svh,32px)}
+  .contact-cta{grid-area:1/2;align-self:center;margin:0}
+  .footer-word{grid-area:2/1/3/-1;font-size:min(18vw,240px,26svh)}
+  .contact-section.motion-chapter .footer-word>.footer-letters{font-size:min(18vw,240px,26svh)}
+  .colophon{grid-area:3/1/4/-1}
+}
+@media(min-width:1024px) and (max-height:820px){
+  .contact-section{padding-top:calc(var(--header) + 16px)}
+  .footer-word{padding-top:4px}
+  .colophon{margin-top:8px;padding-block:6px}
+}
+
+@media(max-width:767px){
+  :root{--header:var(--site-header-height,72px)}
+  /* The text screens keep a free strip at their foot for the floating button. */
+  .why-section,.faq-section{padding-block:calc(var(--header) + clamp(12px,2.8svh,36px)) 68px}
+  .why-section .section-heading{margin-bottom:clamp(16px,3svh,32px)}
+  .why-section .section-heading h2{font-size:clamp(28px,min(8.2vw,5svh),48px)}
+  .why-section .section-heading>p:last-child:not(.eyebrow){font-size:15px;line-height:1.45}
+  .why-list{gap:clamp(10px,2.2svh,24px)}
+  .why-list li{font-size:clamp(16px,min(4.8vw,2.35svh),21px);line-height:1.38}
+
+  /* Words, then the example capture, then the list, ruled so each item reads on its own. */
+  .package-grid{gap:clamp(14px,2.2svh,24px);padding-block:calc(var(--header) + clamp(14px,2.4svh,28px)) 20px}
+  .package-heading h2{font-size:clamp(32px,min(10vw,5svh),48px)}
+  .package-heading>p:last-child{font-size:clamp(15px,1.9svh,17px);line-height:1.45;margin-top:10px}
+  .package-label{margin-top:10px;padding-top:0;border-top:0;font-size:14px;line-height:1.45}
+  .package-more{margin-top:6px;font-size:13px;line-height:1.45}
+  .package-example{padding:6px}
+  .package-example img{height:clamp(88px,12svh,150px);aspect-ratio:auto}
+  .package-example figcaption{padding-top:6px}
+  .package-details h3{font-size:20px;margin-top:clamp(14px,2.2svh,24px)}
+  .package-details>ul{gap:0;margin-top:8px}
+  .package-details>ul>li{font-size:14px;line-height:1.35;padding-block:clamp(4px,.7svh,8px);border-top:1px solid var(--line)}
+
+  .process{margin-top:0;padding-block:calc(var(--header) + 16px) 68px}
+  .process>h2{font-size:clamp(30px,min(9vw,4.6svh),44px)}
+  .process ol{gap:clamp(14px,2.6svh,28px);margin-top:clamp(18px,3svh,32px)}
+  .process-number{font-size:13px}
+  .process .authorial-note{margin-top:clamp(18px,3svh,40px);padding-top:14px;font-size:12px}
+
+  .faq-section .section-heading{gap:12px;margin-bottom:clamp(16px,3svh,36px)}
+  .faq-section .section-heading h2{font-size:clamp(32px,min(10vw,5.4svh),52px)}
+  .faq-section .section-heading>p:last-child:not(.eyebrow){font-size:15px;line-height:1.45}
+  .faq-item summary{min-height:clamp(52px,8.4svh,80px);padding-block:8px;gap:16px;font-size:clamp(16px,2.35svh,20px)}
+
+  /* The closing on a phone: a poster. Large words, the action, the wordmark; no empty strip. The address
+     and © sit beside the floating button instead of above it. */
+  .contact-section{padding-top:calc(var(--header) + clamp(18px,3.6svh,40px))}
+  .contact-heading h2{font-size:clamp(52px,min(18.4vw,10.2svh),92px);line-height:.98}
+  .contact-heading>p:last-child{font-size:clamp(16px,2.5svh,23px);line-height:1.5;margin-top:clamp(16px,2.8svh,32px)}
+  .contact-cta{align-self:stretch;gap:12px;min-height:clamp(54px,7.6svh,68px);font-size:16px;margin-top:auto}
+  .contact-heading{margin-bottom:20px}
+  .footer-word{margin-top:auto;padding-top:20px;font-size:33vw}
+  .colophon{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;margin-top:clamp(10px,1.8svh,20px);padding:2px 0 max(14px,env(safe-area-inset-bottom));font-size:12px}
+  /* Three links on one row: the arrows give up their room. */
+  .colophon>a{min-height:44px}
+  .colophon>a svg{display:none}
+  .colophon>p,.colophon small{flex:0 0 calc(100% - 64px);font-size:12px;line-height:1.6;text-align:left}
+  .colophon>p>span{white-space:nowrap}
+}
+@media(max-width:767px) and (max-height:720px){
+  .why-section .section-heading>p:last-child:not(.eyebrow),.faq-section .section-heading>p:last-child:not(.eyebrow){display:none}
+  .contact-section{padding-top:calc(var(--header) + 14px)}
+  .contact-heading h2{font-size:48px}
+  .contact-heading>p:last-child{font-size:14px;line-height:1.45;margin-top:12px}
+  .contact-heading{margin-bottom:12px}
+  .footer-word{padding-top:10px}
+  /* Short phones: the process and the package give up air, never type under 12 px. */
+  .process{padding-block:calc(var(--header) + 10px) 60px}
+  .process>h2{font-size:26px}
+  .process ol{gap:8px;margin-top:14px}
+  .process ol[data-process-motion=true]{padding-left:14px}
+  .process li{grid-template-columns:22px 1fr;gap:3px 8px}
+  .process h3{font-size:17px}
+  .process li p{font-size:12.5px;line-height:1.4}
+  .process .authorial-note{margin-top:10px;padding-top:8px;line-height:1.35}
+  .package-grid{gap:12px;padding-block:calc(var(--header) + 12px) 16px}
+  .package-example{display:none}
+  .package-details h3{margin-top:0}
+}
+
+/* Owner, 28/11/2026 ("as seções no desktop estão ridiculamente grandes"): one restrained desktop scale.
+   A narrower measure for every chapter and the header, and display type that stops growing early. */
+@media(min-width:1201px){
+  .section-shell{max-width:1200px}
+  .site-header,.nav-menu nav{padding-inline:max(56px,calc((100% - 1200px) / 2))}
+}
+@media(min-width:1024px){
+  .opening .opening-title{font-size:clamp(56px,min(6.2vw,11.4svh),96px)}
+  .opening .opening-lede{font-size:18px}
+  .opening .opening-sculpture{width:min(100%,340px,calc(100svh - var(--o-header) - 160px))}
+  .people-hero .person-name{font-size:clamp(56px,5.4vw,84px)}
+  .services-section .section-heading h2{font-size:clamp(34px,3.2vw,52px)}
+  /* The closed questions sit in the middle of the screen; a fixed padding, so opening one moves nothing above it. */
+  .faq-section{padding-block:calc(var(--header) + max(24px,(100svh - var(--header) - 434px) / 2)) 24px}
+}

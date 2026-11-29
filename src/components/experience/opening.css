@@ -32,6 +32,7 @@
 .opening-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 
 /* ---------- The visual: the sculpture now ---------- */
+.opening-sculpture, .opening-mark { position: relative; }
 .opening-sculpture { width: 160px; aspect-ratio: 1; }
 .opening-sculpture .hero-sculpture, .opening-mark .hero-sculpture { width: 100%; height: 100%; }
 @media (max-width: 1023px) and (max-height: 700px) { .opening-sculpture { width: 112px; } }
@@ -144,5 +145,5 @@ html[data-large-text] .opening-line > span { white-space: normal; }
   .opening :is(.opening-sculpture, .opening-mark) .hero-sculpture-entry { animation: sculpture-arrive .85s cubic-bezier(.16, 1, .3, 1) 1.15s backwards; }
   /* A visitor who starts using the page does not wait for the sequence. The attribute is
      permanent: toggling it back with :focus-within would restart every entrance animation. */
-  .opening[data-interacted="true"], .opening[data-interacted="true"] * { animation: none !important; }
+  .opening[data-interacted="true"], .opening[data-interacted="true"] :not(.hero-sculpture-float) { animation: none !important; }
 }

@@ -22,6 +22,7 @@
   }
   .chapter-surface { position: absolute; inset: 0; background: var(--paper); }
   .work-section .chapter-surface { background: var(--mist); }
+  .services-section .chapter-surface { background: var(--ink); }
   .contact-section .chapter-surface { background: var(--blue); }
   .motion-chapter .footer-word > .footer-letters {
     display: inline-flex; font: inherit; letter-spacing: inherit; margin-block: -.1em; margin-inline: -.09em; gap: 0; overflow: clip; padding-block: .1em; padding-inline: .09em;
@@ -37,10 +38,10 @@
     opacity: calc(.45 + var(--step-progress, 0) * .55);
     transform: translateY(calc((1 - var(--step-progress, 0)) * 22px));
   }
-  .process ol[data-process-motion=true] :is(h4, li > p) { transform: translateY(calc((1 - var(--step-progress, 0)) * 24px)); }
+  .process ol[data-process-motion=true] :is(li h3, li > p) { transform: translateY(calc((1 - var(--step-progress, 0)) * 24px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header :is(.header-cta, .nav-menu summary, .nav-menu nav a, .menu-strokes i),
   .motion-chapter :is(.button, .founder-contact, .text-link) { transition: none; scale: 1; }
-  .menu-label, .menu-panel-surface, .footer-letter, .process :is(h4, li > p, .process-number) { animation: none !important; transform: none !important; }
+  .menu-label, .menu-panel-surface, .footer-letter, .process :is(li h3, li > p, .process-number) { animation: none !important; transform: none !important; }
 }

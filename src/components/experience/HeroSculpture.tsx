@@ -22,10 +22,12 @@ export function HeroSculpture({ mode, scrollY, pointerX, pointerY, priority = fa
   const pointerRotate = useTransform(pointerX, [-11, 11], [-5, 5]);
   return <div className="hero-sculpture" aria-hidden="true" data-motion-mode={mode}>
     <motion.div className="hero-sculpture-parallax" style={mode === 'static' ? undefined : { x, y, rotate, scale }}>
-      <motion.div className="hero-sculpture-pointer" style={mode === 'desktop' ? { x: pointerX, y: pointerY, rotate: pointerRotate } : undefined}>
+      <motion.div className="hero-sculpture-pointer" style={mode === 'static' ? undefined : { x: pointerX, y: pointerY, rotate: pointerRotate }}>
         <div className="hero-sculpture-entry">
-          <img src="/brand/codice-sculpture-blue.webp" alt="" width="800" height="800" loading="eager" decoding="async" draggable="false"
-            fetchPriority={priority ? 'high' : undefined} />
+          <div className="hero-sculpture-float">
+            <img src="/brand/codice-sculpture-blue.webp" alt="" width="800" height="800" loading="eager" decoding="async" draggable="false"
+              fetchPriority={priority ? 'high' : undefined} />
+          </div>
         </div>
       </motion.div>
     </motion.div>

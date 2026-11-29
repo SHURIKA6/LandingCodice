@@ -134,6 +134,7 @@ export function MotionChapter({ children, className, id, labelledBy }: {
     const steps = process ? Array.from(process.querySelectorAll<HTMLElement>(':scope > li')) : [];
     process?.setAttribute('data-process-motion', 'true');
     process?.setAttribute('data-process-axis', mobile ? 'vertical' : 'horizontal');
+    const processScreen = process?.closest<HTMLElement>('.process');
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -171,7 +172,6 @@ export function MotionChapter({ children, className, id, labelledBy }: {
       const viewport = window.innerHeight;
       // Read every relevant rect before performing any style write.
       const bounds = new Map(Array.from(visible, target => [target, target.getBoundingClientRect()] as const));
-      const stepBounds = process && visible.has(process) ? steps.map(step => step.getBoundingClientRect()) : [];
       const inclusionTops = inclusions && visible.has(inclusions) ? inclusionItems.map(item => item.offsetTop) : [];
       if (offer && bounds.has(offer)) write(offer, '--offer-progress', clamp((viewport * .92 - bounds.get(offer)!.top) / (viewport * .4)));
       if (inclusions && bounds.has(inclusions)) inclusionItems.forEach((item, index) => {
@@ -179,11 +179,11 @@ export function MotionChapter({ children, className, id, labelledBy }: {
       });
       if (process && bounds.has(process)) {
         const rect = bounds.get(process)!;
-        const progress = clamp((viewport * .72 - rect.top) / Math.max(1, mobile ? rect.height : Math.max(rect.height, viewport * .4)));
+        // The process is one screen (28/11/2026): the four steps follow it and are complete as it settles.
+        const top = processScreen ? processScreen.getBoundingClientRect().top : rect.top;
+        const progress = clamp((viewport * .7 - top) / (viewport * .6));
         write(process, '--process-progress', progress);
-        steps.forEach((step, index) => write(step, '--step-progress', mobile
-          ? clamp((viewport * .72 - stepBounds[index].top) / Math.max(80, stepBounds[index].height * .8))
-          : clamp(progress * steps.length - index)));
+        steps.forEach((step, index) => write(step, '--step-progress', clamp(progress * steps.length - index)));
       }
       if (word && bounds.has(word)) {
         const rect = bounds.get(word)!;

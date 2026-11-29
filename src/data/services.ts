@@ -42,6 +42,8 @@ export interface ServicePanel {
   readonly phrase: string;
   readonly repository: ServiceRepository;
   readonly scope?: ServiceScope;
+  /** A real project capture shown instead of the repository print (owner, 28/11/2026). */
+  readonly image?: { readonly src: string; readonly alt: string; readonly width: number; readonly height: number };
 }
 
 export const services = [
@@ -72,8 +74,8 @@ export const services = [
     phrase: 'Software do tamanho do seu processo. Nem um clique a mais.',
     scope: {
       text: 'Como o Corretor: site e sistema imobiliário com catálogo e área de gestão.',
-      link: { label: 'Ver o sistema no trabalho real', href: '#trabalho' },
     },
+    image: { src: '/media/corretor-poster.webp', alt: 'Página pública do Corretor, com catálogo de imóveis e filtros de busca.', width: 1440, height: 900 },
     repository: {
       owner: 'Edu4rdo-Gobatto',
       repo: 'Cattle-counter',
@@ -93,9 +95,10 @@ export const services = [
     side: 'left',
     kicker: 'Site profissional',
     phrase: 'Seu trabalho é bom. O site só precisa mostrar isso.',
+    image: { src: '/media/roger-shot.png', alt: 'Página de serviços do site Roger Estética Automotiva, projeto demonstrativo.', width: 1440, height: 900 },
     scope: {
       text: 'Uma página com até seis seções, adaptada ao celular e ao computador.',
-      link: { label: 'Ver o pacote', href: '#pacote' },
+      link: { label: 'Como começar', href: '#pacote' },
     },
     repository: {
       owner: 'vict0r-rafael',
