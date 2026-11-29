@@ -14,6 +14,15 @@ Compatibilidade de imagem: requisições ao antigo endereço público `/media/co
 
 Conforme o plano aprovado, usar o checkout atual em `main`, sem nova branch/worktree. O fechamento inicial foi local; em 01/11/2026, o usuário pediu **“faça commit e push”**, autorizando registrar e enviar esta entrega para `origin/main`. Essa autorização substitui o limite inicial de não versionar esta alteração; o pedido de versionamento de 21/10 abaixo pertence à entrega daquela data. Verificar metadados por smoke HTTP e navegador, além dos checks aplicáveis, informando resultados somente no chat. Preservar os assets originais, a experiência e todo o histórico documental.
 
+## 28/11/2026 — Estilos em Tailwind
+
+Pedido do dono: **“o tailwind nao ta sendo usado”**, com migração por subagentes. Refatoração sem mudança visual. Layout, espaçamento, tipografia e cor de header, botão flutuante, abertura, pessoas, “por que”, processo, FAQ, contato, rodapé, subpáginas e 404 passaram para utilitários nos componentes.
+
+- Tokens em `@theme` (`globals.css`): cores do sistema, `font-heading`, `font-text`, `--spacing: 4px`; `hover:` vale também no toque. Estilos de elemento em `@layer base`; `.section-shell`, `.eyebrow`, `.button`, `.text-link`, `.brand-type` e as setas em `@layer components`.
+- Estilo novo entra como utilitário. CSS fora de camada vence qualquer utilitário: usar só para estados de movimento, `data-*`, keyframes e seletores que utilitários não expressam bem.
+- Continuam em CSS os palcos e a coreografia (incluindo `service-panels.css`, `mobile-hero.css`, `chapter-choreography.css`, `interaction-motion.css`) e as regras dos blocos comentados.
+- Os nomes de classe antigos permanecem nos elementos: scripts, testes e o CSS restante dependem deles.
+
 ## 28/11/2026 — Uma seção, uma tela; um contato no fim e um botão flutuante
 
 Revisão do dono registrada em `prompt_ajustes_layout_2026-11-28.json`, seguida de **“tem algumas alterações que ficaram um lixo”** (avaliadas contra as skills globais de design: antislop, frontend-design, Impeccable e UI/UX Pro Max) e de **“vamos corrigir elas, e o footer no mobile tem muito espaço livre”**. Decisões: o bloco do pacote ficou num primeiro momento e saiu no mesmo dia (**“vamos remover essa parte msm”**); saem o “Vamos conversar” do header e o link “Conversar sobre um sistema”; no desktop saem da tela o título, o subtítulo e a fileira de nomes dos serviços. Este bloco prevalece sobre os anteriores no que trata.

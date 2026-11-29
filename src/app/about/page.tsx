@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main id="conteudo" className="section-shell">
+    <main id="conteudo" className="section-shell pt-8 pb-16 [&>p:first-child]:mb-6">
       <p><a className="text-link" href="/">Voltar para o início</a></p>
       <h1>Sobre a Codice</h1>
       <p>

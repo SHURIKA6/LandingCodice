@@ -1,7 +1,6 @@
 /* Only the decorative item moves. Its slot and every action stay stable. The sculpture is the
-   opening's visual until the team photo arrives; opening.css sizes it and sequences its arrival. */
-.hero-sculpture-parallax, .hero-sculpture-pointer, .hero-sculpture-entry, .hero-sculpture-float { width: 100%; height: 100%; }
-.hero-sculpture-entry img { width: 100%; height: 100%; object-fit: contain; }
+   opening's visual until the team photo arrives; its sizing (w-full h-full) is in HeroSculpture.tsx and
+   OpeningSculpture's slot in Opening.tsx, and opening.css sequences its arrival. */
 /* Owner, 28/11/2026: "quero que a logo tenha mais movimento". A continuous float and turn on its own
    layer, the one loop on the page. It starts and returns at rest, stops while the tab is hidden, and
    does not exist with reduced motion or enlarged text. */
@@ -17,13 +16,10 @@
   html[data-large-text] .hero-sculpture-float { animation: none; }
   .opening:has(.sculpture-pause input:checked) .hero-sculpture-float { animation-play-state: paused; }
 }
-/* The loop's own control: quiet, at the sculpture's lower corner, with a 44 px target. */
-.sculpture-pause { position: absolute; right: -8px; bottom: -4px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--quiet); cursor: pointer; }
-.sculpture-pause:hover { color: var(--ink); background: var(--mist); }
+/* The loop's own control: its box, colours and hover are utilities in Opening.tsx; the focus ring
+   stays here because it depends on :has(). */
 .sculpture-pause:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
-.sculpture-pause-icon { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
 .sculpture-pause input:checked + .sculpture-pause-icon { width: 0; height: 0; border-block: 7px solid transparent; border-inline: 11px solid transparent; border-inline-width: 11px 0; border-left-color: currentColor; }
-@media (prefers-reduced-motion: reduce) { .sculpture-pause { display: none; } }
 html[data-large-text] .sculpture-pause { display: none; }
 @keyframes sculpture-arrive {
   from { opacity: .6; transform: scale(.9) rotate(-8deg); }

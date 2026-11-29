@@ -1,30 +1,8 @@
 /* Owner, 28/11/2026: the floating WhatsApp button. Under the header (z 50), above the chapters. The
    thin light edge keeps it legible on the paper, ink and blue grounds alike. */
-.whatsapp-float {
-  position: fixed;
-  z-index: 40;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--blue);
-  color: var(--paper);
-  border: 1px solid rgb(247 249 252 / .55);
-  box-shadow: 0 4px 12px rgb(20 32 51 / .2);
-  transition: background .2s;
-}
-.whatsapp-float:hover { background: #203bd8; }
-.whatsapp-float:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper), 0 0 0 9px var(--paper); }
+/* Layout, colour and focus live in the component's utilities (WhatsAppFloat.tsx). */
 /* The open menu is a sheet over the page: the button steps aside (no script needed). */
 body:has(.nav-menu[open]) .whatsapp-float { display: none; }
-@media (max-width: 767px) {
-  .whatsapp-float { width: 48px; height: 48px; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
-  .whatsapp-float svg { width: 25px; height: 25px; }
-}
-@media (forced-colors: active) { .whatsapp-float { border: 1px solid LinkText; } }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes whatsapp-arrive { from { opacity: 0; transform: translateY(16px) scale(.9); } }
   .whatsapp-float { animation: whatsapp-arrive .5s cubic-bezier(.16, 1, .3, 1) .6s backwards; }

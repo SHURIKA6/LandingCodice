@@ -17,11 +17,11 @@ import './mobile-hero.css';
 const portraits = teamMembers.map(member => member.portrait.src);
 
 function PortraitProgress({ progress, active }: { progress: MotionValue<number>; active: number }) {
-  return <div className="portrait-progress" aria-hidden="true">
-    <div className="portrait-progress-rail"><div className="portrait-progress-track"><motion.span style={{ scaleX: progress }} /></div>
+  return <div className="portrait-progress mb-5 w-[260px] max-w-[30%]" aria-hidden="true">
+    <div className="portrait-progress-rail"><div className="portrait-progress-track h-0.5 overflow-hidden bg-line [&>span]:block [&>span]:h-full [&>span]:origin-left [&>span]:bg-blue"><motion.span style={{ scaleX: progress }} /></div>
       <div className="portrait-progress-stops">{teamMembers.map((member, index) => <span key={member.id} data-reached={active >= index} data-active={active === index} />)}</div>
     </div>
-    <div className="portrait-progress-caption"><div className="portrait-progress-names">{teamMembers.map((member, index) => <span key={member.id} data-active={active === index}>{member.firstName}</span>)}</div>
+    <div className="portrait-progress-caption"><div className="portrait-progress-names mt-2 flex justify-between gap-3 text-[10px] tracking-[.015em] text-quiet">{teamMembers.map((member, index) => <span key={member.id} data-active={active === index}>{member.firstName}</span>)}</div>
       <span className="portrait-counter"><span className="portrait-counter-mask"><span className="portrait-counter-roll" style={{ transform: `translateY(-${active * 100}%)` }}>{teamMembers.map((member, index) => <span key={member.id}>{String(index + 1).padStart(2, '0')}</span>)}</span></span><span> / {String(teamMembers.length).padStart(2, '0')}</span></span>
     </div>
   </div>;
@@ -177,17 +177,17 @@ export function Hero() {
     return () => { current = false; };
   }, [enhanced, sceneError]);
 
-  return <section ref={hero} className="people-hero" id="a-gente" aria-label="A gente"
+  return <section ref={hero} className="people-hero relative pt-[80px] [--person-kicker-size:14px]" id="a-gente" aria-label="A gente"
     data-mode={enhanced ? 'scroll' : mode} data-motion-mode={mode} data-renderer={enhanced && ready ? 'three' : 'html'}>
-    <div ref={stage} className="hero-sticky section-shell">
+    <div ref={stage} className="hero-sticky section-shell pt-[34px] pb-6">
       <div ref={story} className="people-story"><div className="people-stage">
-        <div className="people-viewport"><div className="people-list">
+        <div className="people-viewport relative"><div className="people-list">
           {teamMembers.map((member, index) => <PersonCard key={member.id} member={member} index={index} active={active === index} mode={mode} progress={mobileProgress} onReady={portraitReady} onError={portraitError} />)}
         </div>
-          {enhanced && Scene && <div className="scene-container"><div className="scene-parallax"><Scene portraits={portraits} progress={desktopProgress} pointerX={pointer.x} pointerY={pointer.y} onReady={sceneReady} onError={sceneError} /></div></div>}
+          {enhanced && Scene && <div className="scene-container pointer-events-none absolute top-1/2 right-0 aspect-square w-[min(39.5%,460px)] [transform:translateY(-50%)]"><div className="scene-parallax h-full w-full"><Scene portraits={portraits} progress={desktopProgress} pointerX={pointer.x} pointerY={pointer.y} onReady={sceneReady} onError={sceneError} /></div></div>}
         </div>
         {(enhanced || mode === 'mobile-story') && <PortraitProgress progress={progress} active={active} />}
-        <div className="hero-bottom"><a className="hero-project-link" href="#servico">Conheça o que fazemos <motion.span className="hero-project-arrow" aria-hidden="true" style={mode === 'static' ? undefined : { y: projectArrowY }}><Arrow direction="down" /></motion.span></a></div>
+        <div className="hero-bottom flex items-center justify-between gap-6 border-t border-t-line pt-5"><a className="hero-project-link inline-flex min-h-11 items-center gap-8 text-[14px] font-semibold hover:text-blue [&_svg]:size-[22px]" href="#servico">Conheça o que fazemos <motion.span className="hero-project-arrow" aria-hidden="true" style={mode === 'static' ? undefined : { y: projectArrowY }}><Arrow direction="down" /></motion.span></a></div>
       </div></div>
     </div>
   </section>;

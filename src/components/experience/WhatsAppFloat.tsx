@@ -6,7 +6,7 @@ import './whatsapp-float.css';
  * the closing's. A plain server-rendered link, so it works without script.
  */
 export function WhatsAppFloat() {
-  return <a className="whatsapp-float" href={landing.contactHref} target="_blank" rel="noopener noreferrer"
+  return <a className="whatsapp-float fixed z-[40] right-[max(16px,env(safe-area-inset-right))] bottom-[max(16px,env(safe-area-inset-bottom))] grid h-[52px] w-[52px] place-items-center rounded-[50%] bg-blue text-paper border border-[rgb(247_249_252_/_.55)] [box-shadow:0_4px_12px_rgb(20_32_51_/_.2)] [transition:background_.2s] hover:bg-blue-hover focus-visible:[outline:3px_solid_var(--ink)] focus-visible:outline-offset-[3px] focus-visible:[box-shadow:0_0_0_3px_var(--paper),0_0_0_9px_var(--paper)] forced-colors:[border:1px_solid_LinkText] max-md:h-12 max-md:w-12 max-md:right-[max(12px,env(safe-area-inset-right))] max-md:bottom-[max(12px,env(safe-area-inset-bottom))] max-md:[&_svg]:h-[25px] max-md:[&_svg]:w-[25px]" href={landing.contactHref} target="_blank" rel="noopener noreferrer"
     aria-label="Conversar no WhatsApp (abre em outra aba)">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
       <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />

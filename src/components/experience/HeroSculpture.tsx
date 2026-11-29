@@ -20,12 +20,12 @@ export function HeroSculpture({ mode, scrollY, pointerX, pointerY, priority = fa
   const rotate = useTransform(scrollY, [0, 240, 580], [0, 18, -12]);
   const scale = useTransform(scrollY, [0, 240, 580], [1, 1.06, .94]);
   const pointerRotate = useTransform(pointerX, [-11, 11], [-5, 5]);
-  return <div className="hero-sculpture" aria-hidden="true" data-motion-mode={mode}>
-    <motion.div className="hero-sculpture-parallax" style={mode === 'static' ? undefined : { x, y, rotate, scale }}>
-      <motion.div className="hero-sculpture-pointer" style={mode === 'static' ? undefined : { x: pointerX, y: pointerY, rotate: pointerRotate }}>
-        <div className="hero-sculpture-entry">
-          <div className="hero-sculpture-float">
-            <img src="/brand/codice-sculpture-blue.webp" alt="" width="800" height="800" loading="eager" decoding="async" draggable="false"
+  return <div className="hero-sculpture h-full w-full" aria-hidden="true" data-motion-mode={mode}>
+    <motion.div className="hero-sculpture-parallax h-full w-full" style={mode === 'static' ? undefined : { x, y, rotate, scale }}>
+      <motion.div className="hero-sculpture-pointer h-full w-full" style={mode === 'static' ? undefined : { x: pointerX, y: pointerY, rotate: pointerRotate }}>
+        <div className="hero-sculpture-entry h-full w-full">
+          <div className="hero-sculpture-float h-full w-full">
+            <img className="h-full w-full object-contain" src="/brand/codice-sculpture-blue.webp" alt="" width="800" height="800" loading="eager" decoding="async" draggable="false"
               fetchPriority={priority ? 'high' : undefined} />
           </div>
         </div>

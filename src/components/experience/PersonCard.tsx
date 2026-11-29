@@ -35,13 +35,13 @@ export function PersonCard({ member, index, active, mode, progress, onReady, onE
   }, [index, onReady]);
   const story = mode === 'mobile-story';
   const flow = mode === 'mobile-flow';
-  return <motion.article ref={ref} className="person-card" data-active={active} aria-labelledby={`person-${member.id}`} style={story ? { zIndex } : undefined}>
-    <div className="person-copy-mask"><motion.div className="person-copy" style={story ? { y: nameY, opacity: nameOpacity } : flow ? { y: flowNameY } : undefined}>
-      <p className="person-kicker">Prazer,</p>
-      <h2 className="person-name" id={`person-${member.id}`} aria-label={member.name}><span><span>{member.firstName}</span></span>{' '}<span><span>{member.lastName}<i aria-hidden="true">.</i></span></span></h2>
-      <p className="person-signature">{member.signature}</p>
+  return <motion.article ref={ref} className="person-card grid grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] items-center gap-14 min-h-[570px] py-[38px]" data-active={active} aria-labelledby={`person-${member.id}`} style={story ? { zIndex } : undefined}>
+    <div className="person-copy-mask"><motion.div className="person-copy relative z-3"style={story ? { y: nameY, opacity: nameOpacity } : flow ? { y: flowNameY } : undefined}>
+      <p className="person-kicker mb-[22px] max-w-[410px] text-[length:var(--person-kicker-size)] text-quiet">Prazer,</p>
+      <h2 className="person-name font-medium text-[length:clamp(70px,7.5vw,124px)] leading-[.9] tracking-[-.065em]" id={`person-${member.id}`} aria-label={member.name}><span><span>{member.firstName}</span></span>{' '}<span><span>{member.lastName}<i aria-hidden="true">.</i></span></span></h2>
+      <p className="person-signature mt-7 text-[14px] text-quiet">{member.signature}</p>
     </motion.div></div>
-    <motion.figure className="person-portrait" style={story ? { x, y, scale, rotate, opacity } : flow ? { y: flowY, scale: flowScale, rotate: flowRotate } : undefined}>
+    <motion.figure className="person-portrait relative w-[min(100%,460px)] [justify-self:end] max-lg:w-full max-lg:max-w-[400px] before:absolute before:inset-[14px_-14px_-14px_14px] before:z-[-1] before:bg-mist before:content-[''] [&_img]:aspect-square [&_img]:w-full [&_img]:bg-mist [&_img]:object-cover [&_img]:[object-position:50%_50%]"style={story ? { x, y, scale, rotate, opacity } : flow ? { y: flowY, scale: flowScale, rotate: flowRotate } : undefined}>
       {/* The mobile story waits for every photo to decode, so all four load from the server HTML on;
           only the opening visual asks for high priority, and the later portraits yield to it. */}
       <img ref={image} src={member.portrait.src} alt={member.portrait.alt} width={member.portrait.width} height={member.portrait.height}
