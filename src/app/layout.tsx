@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { landing } from '../data/landing';
+import { sharingImage } from '../data/metadata';
 import { SmoothExperience } from '../components/experience/SmoothExperience';
 import './globals.css';
 
@@ -8,16 +9,8 @@ const displayFont = localFont({ src: '../../public/fonts/study/bricolage-grotesq
 const bodyFont = localFont({ src: '../../public/fonts/source-sans-3-latin-wght-normal.woff2', variable: '--font-body', weight: '200 900', display: 'swap' });
 
 const siteUrl = process.env.SITE_URL || 'https://landing-codice.vercel.app';
-const sharingImage = {
-  url: '/media/codice-share-v1.png',
-  width: 1200,
-  height: 630,
-  type: 'image/png',
-  alt: 'Codice — sites e sistemas sob medida, com escultura azul de dois Cs entrelaçados.',
-};
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: '/' },
   title: { default: landing.title, template: '%s — Codice' },
   description: landing.description,
   authors: [{ name: 'Codice' }],
@@ -30,7 +23,6 @@ export const metadata: Metadata = {
   },
   keywords: ['Codice', 'Codice web design', 'programadores', 'programador', 'devs', 'desenvolvedores', 'programação', 'desenvolvimento de sites', 'desenvolvimento de sistemas', 'estúdio de web design', 'sites profissionais', 'site de uma página', 'sites e sistemas sob medida', 'software personalizado', 'consultoria em tecnologia', 'assistência técnica', 'manutenção de computadores', 'manutenção de notebooks', 'conserto de computadores', 'conserto de notebooks', 'manutenção de redes', 'assistência de redes', 'Sinop', 'Mato Grosso', 'programadores em Mato Grosso', 'criação de sites Mato Grosso'],
   icons: { icon: '/brand-people.svg' },
-  robots: { index: true, follow: true },
   openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Codice', title: landing.title, description: landing.description, url: siteUrl, images: [sharingImage] },
   twitter: { card: 'summary_large_image', title: landing.title, description: landing.description, images: [sharingImage] },
 };

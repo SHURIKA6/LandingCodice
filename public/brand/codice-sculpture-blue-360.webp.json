@@ -1,0 +1,23 @@
+{
+  "createdAtUtc": "2026-11-29T02:35:42Z",
+  "source": {
+    "path": "public/brand/codice-sculpture-blue.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1431514,
+    "sha256": "4d3f2b2ac352c296423ed12f189afc350beb15fe0cafce2b206656fb54478a10"
+  },
+  "derivative": {
+    "path": "public/brand/codice-sculpture-blue-360.webp",
+    "width": 360,
+    "height": 360,
+    "bytes": 32868,
+    "sha256": "8e11dd49dad4ae362041a17a83debe4da1a812ed2d27d3e3b692f502f5498c99"
+  },
+  "transformations": [
+    "Lanczos resize to 360x360",
+    "WebP quality 90, compression level 6, preset picture (FFmpeg libwebp)",
+    "no crop, retouching or AI"
+  ],
+  "originalBytesPreserved": true
+}

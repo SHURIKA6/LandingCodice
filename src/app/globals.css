@@ -86,10 +86,11 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 .person-name>span{display:block}
 .person-name i{font-style:normal;color:var(--blue)}
 /* Square crops in CSS only; the files keep their bytes. Jose Vitor's portrait is taller than wide. */
-.person-portrait img[src$="/jose-vitor.jpg"]{object-position:50% 20%}
+.person-portrait img[src$="/jose-vitor-web.webp"]{object-position:50% 20%}
 .portrait-canvas{display:block;width:100%;height:100%;opacity:0}
 .people-hero[data-renderer=three] .portrait-canvas{opacity:1}
-.people-hero[data-renderer=three] .person-portrait img{visibility:hidden}
+/* Transparent, not hidden: the canvas is decorative, so these images keep their alt text for screen readers. */
+.people-hero[data-renderer=three] .person-portrait img{opacity:0}
 .people-hero[data-renderer=three] .person-portrait::before{display:none}
 @media (min-width:1024px){
   .people-hero[data-mode=scroll]{height:calc(300svh + 80px)}

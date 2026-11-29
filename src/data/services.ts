@@ -55,7 +55,7 @@ export const services = [
     phrase: 'Confusão se resolve conversando.',
     // Owner, 28/11/2026: Roger comes back to this chapter, in this frame, instead of the repository print.
     // It is a demonstration project for a proposal that was not contracted.
-    image: { src: '/media/roger-shot.png', alt: 'Página de serviços do site Roger Estética Automotiva, projeto demonstrativo.', width: 1440, height: 900 },
+    image: { src: '/media/roger-shot.webp', alt: 'Página de serviços do site Roger Estética Automotiva, projeto demonstrativo.', width: 1440, height: 900 },
     repository: {
       owner: 'SHURIKA6',
       repo: 'minimal-api-dio',
@@ -133,7 +133,7 @@ export const services = [
       url: 'https://github.com/JoseVitor-net/NetPulse',
       captureType: 'github-repo-page',
       print: {
-        src: '/services/panel-assistencia--netpulse.png',
+        src: '/services/panel-assistencia--netpulse.webp',
         alt: 'Repositório NetPulse de JoseVitor-net no GitHub',
         width: 1600,
         height: 1000,

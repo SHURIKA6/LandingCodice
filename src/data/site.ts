@@ -98,7 +98,7 @@ export const siteContent = {
         'Serviços, informações de atendimento e contato reunidos em uma presença própria para o negócio.',
       features: ['Serviços e galeria', 'Contato e localização'],
       image: {
-        src: '/media/roger-shot.png',
+        src: '/media/roger-shot.webp',
         alt: 'Página de serviços do site Roger Estética Automotiva.',
       },
       // Both answered 200 on 05/11/2026.

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { subpageMetadata } from '../../data/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = subpageMetadata({
   title: 'Privacidade — Codice',
   description: 'Política de privacidade da Codice: como tratamos dados de contato e informações enviadas pelos visitantes.',
-  alternates: { canonical: '/privacy' },
-};
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   return (

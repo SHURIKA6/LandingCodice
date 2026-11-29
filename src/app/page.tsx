@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import type { Metadata } from 'next';
 import { landing } from '../data/landing';
 import { siteOffer as offer } from '../data/offer';
 import { siteContent } from '../data/site';
@@ -14,6 +15,9 @@ import { ScrollFrame } from '../components/experience/ScrollFrame';
 import { WhatsAppFloat } from '../components/experience/WhatsAppFloat';
 import { Reveal } from '../components/experience/Reveal';
 import { revealItem } from '../components/experience/revealItem';
+
+/** The home canonical lives here, not in the layout, so the 404 page does not claim the home address. */
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 /** Each line of a revealed title is one step of the cascade. */
 const line = (index: number) => ({ style: { '--i': index } as CSSProperties });

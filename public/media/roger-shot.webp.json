@@ -1,0 +1,22 @@
+{
+  "createdAtUtc": "2026-11-29T02:35:42Z",
+  "source": {
+    "path": "public/media/roger-shot.png",
+    "width": 1440,
+    "height": 900,
+    "bytes": 575840,
+    "sha256": "0605dce478c13d164898ed3964b636a7919320777597ce30286013c757bf8974"
+  },
+  "derivative": {
+    "path": "public/media/roger-shot.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 74838,
+    "sha256": "69f665643ea18f6e2843eaed17df37c323832b11da7d74150d11abd3fe85ea56"
+  },
+  "transformations": [
+    "WebP quality 90, compression level 6, preset picture (FFmpeg libwebp)",
+    "no crop, retouching or AI"
+  ],
+  "originalBytesPreserved": true
+}

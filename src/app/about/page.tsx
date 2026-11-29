@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { subpageMetadata } from '../../data/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = subpageMetadata({
   title: 'Sobre a Codice — programadores e web design em Mato Grosso',
   description: 'Sobre a Codice, estúdio de programação e web design em Sinop, MT, atendendo todo o Mato Grosso: quem faz parte do time, o pacote de entrada e o que tem orçamento separado.',
-  alternates: { canonical: '/about' },
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (

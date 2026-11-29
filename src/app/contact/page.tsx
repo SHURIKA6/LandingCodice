@@ -1,12 +1,13 @@
 import { landing } from '../../data/landing';
 import { siteContent, whatsappUrl } from '../../data/site';
 import type { Metadata } from 'next';
+import { subpageMetadata } from '../../data/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = subpageMetadata({
   title: 'Contato — Codice',
   description: 'Fale com a Codice, programadores em Mato Grosso, pelo WhatsApp. Contatos diretos de Fernando, Eduardo, Victor e Jose Vitor.',
-  alternates: { canonical: '/contact' },
-};
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

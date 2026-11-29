@@ -1,0 +1,22 @@
+{
+  "createdAtUtc": "2026-11-29T02:35:42Z",
+  "source": {
+    "path": "public/team/victor.png",
+    "width": 640,
+    "height": 641,
+    "bytes": 290717,
+    "sha256": "1f1f7cc04f1697b83cd47a66fc6bfbd2dd83e54d5a13dcd4d9cca544344c7a31"
+  },
+  "derivative": {
+    "path": "public/team/victor-web.webp",
+    "width": 640,
+    "height": 641,
+    "bytes": 24548,
+    "sha256": "a65ea6f07f082c2fd3c7348227fdde265d5fab14e441bc71678e464bee43768a"
+  },
+  "transformations": [
+    "WebP quality 90, compression level 6, preset picture (FFmpeg libwebp)",
+    "no crop, retouching or AI"
+  ],
+  "originalBytesPreserved": true
+}

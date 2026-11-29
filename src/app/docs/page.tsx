@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import { subpageMetadata } from '../../data/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = subpageMetadata({
   title: 'Codice Docs — Documentação e recursos para desenvolvedores',
   description: 'Recursos técnicos da Codice: API versionada, manifest MCP, sitemap, OpenAPI e guia para agentes.',
   keywords: ['Codice', 'Codice docs', 'API', 'OpenAPI', 'MCP', 'developers'],
-  alternates: { canonical: '/docs' },
-};
+  path: '/docs',
+});
 
 export default function DocsPage() {
   return (

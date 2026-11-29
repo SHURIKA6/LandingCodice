@@ -1,0 +1,23 @@
+{
+  "createdAtUtc": "2026-11-29T02:35:42Z",
+  "source": {
+    "path": "public/team/jose-vitor.jpg",
+    "width": 1122,
+    "height": 1402,
+    "bytes": 77060,
+    "sha256": "c2bb4d812d134ec033997564a6db6e56c30a4fdacf6d4150f65f616be161d789"
+  },
+  "derivative": {
+    "path": "public/team/jose-vitor-web.webp",
+    "width": 920,
+    "height": 1150,
+    "bytes": 55774,
+    "sha256": "9b1874caca1c6163081c2923ad00998e7b97aa9bcd681e47c62ef3636657b5ab"
+  },
+  "transformations": [
+    "Lanczos resize to 920x1150",
+    "WebP quality 90, compression level 6, preset picture (FFmpeg libwebp)",
+    "no crop, retouching or AI"
+  ],
+  "originalBytesPreserved": true
+}

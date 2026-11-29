@@ -1,0 +1,22 @@
+{
+  "createdAtUtc": "2026-11-29T02:35:42Z",
+  "source": {
+    "path": "public/services/panel-assistencia--netpulse.png",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 93234,
+    "sha256": "a00f77a2eab5cb3a637170fe778e6f43b1279c88e1b4f559834e9abedbf6bd89"
+  },
+  "derivative": {
+    "path": "public/services/panel-assistencia--netpulse.webp",
+    "width": 1600,
+    "height": 1000,
+    "bytes": 41388,
+    "sha256": "2ec9b5ec3b5d176ebdf183841bdf7ba294292cb4c38c76a83083b2ec8075e22d"
+  },
+  "transformations": [
+    "lossless WebP, method 6 (ImageMagick); pixels identical to the source",
+    "no resize, crop, retouching or AI"
+  ],
+  "originalBytesPreserved": true
+}

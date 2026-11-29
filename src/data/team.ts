@@ -46,7 +46,7 @@ export const teamMembers = [
     lastName: 'Rafael',
     signature: 'Experiência e Sistemas',
     portrait: {
-      src: '/team/victor.png',
+      src: '/team/victor-web.webp',
       alt: 'Retrato de Victor Rafael',
       width: 640,
       height: 641,
@@ -59,10 +59,10 @@ export const teamMembers = [
     lastName: 'Vitor',
     signature: 'Infra e Redes',
     portrait: {
-      src: '/team/jose-vitor.jpg',
+      src: '/team/jose-vitor-web.webp',
       alt: 'Retrato de Jose Vitor',
-      width: 1122,
-      height: 1402,
+      width: 920,
+      height: 1150,
     },
   },
 ] as const satisfies readonly TeamMember[];

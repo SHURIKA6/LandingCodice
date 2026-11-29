@@ -37,6 +37,12 @@ const config: NextConfig = {
     return [
       { source: '/estudo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       { source: '/api/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // Imagens públicas: sem nome versionado em todos os casos, por isso um dia de validade e
+      // revalidação em segundo plano, nunca `immutable`. Para trocar uma imagem na hora, mude o nome.
+      {
+        source: '/:folder(brand|team|media|services)/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
+      },
     ];
   },
 };
