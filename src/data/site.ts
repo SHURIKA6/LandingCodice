@@ -84,9 +84,9 @@ export const siteContent = {
         src: '/media/corretor-poster.webp',
         alt: 'Página pública do Corretor, com catálogo de imóveis e filtros de busca.',
       },
-      // 05/11/2026: the demo answered 404 (DEPLOYMENT_NOT_FOUND) and the repository 404. Both URLs stay
-      // here for when the owner restores them; set `publicLinks` back to true only after they answer again.
-      href: 'https://corretor-web-eta.vercel.app/',
+      // 05/11/2026: the demo answered 404 (DEPLOYMENT_NOT_FOUND) and the repository 404. 28/11/2026: the system is
+      // live at the client's own domain (owner). `publicLinks` stays false while the repository is not public.
+      href: 'https://www.lucasgobattoimoveis.com.br/',
       repositoryHref: 'https://github.com/Edu4rdo-Gobatto/Corretor-web',
       publicLinks: false,
     },

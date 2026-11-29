@@ -90,11 +90,14 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
           <p className="service-panel-phrase">{service.phrase}</p>
           <p className="service-panel-signature"><img src={member.portrait.src} alt="" width={44} height={44} loading="lazy" decoding="async" />{member.name}</p>
           {service.scope && <p className="service-panel-scope">{service.scope.text}{service.scope.link && <>
-            {' '}<a className="text-link service-panel-scope-link" href={service.scope.link.href}>{service.scope.link.label}<Arrow /></a>
+            {' '}{service.scope.link.href.startsWith('http')
+              ? <a className="text-link service-panel-scope-link" href={service.scope.link.href} target="_blank" rel="noopener noreferrer">{service.scope.link.label}<Arrow direction="external" /><span className="sr-only"> (abre em outra aba)</span></a>
+              : <a className="text-link service-panel-scope-link" href={service.scope.link.href}>{service.scope.link.label}<Arrow /></a>}
           </>}</p>}
+          {/* Owner, 28/11/2026: no GitHub links in the services chapter. The repository stays in services.ts.
           <a className="text-link service-panel-repo" href={repository.url} target="_blank" rel="noopener noreferrer">
             Ver no GitHub<Arrow direction="external" /><span className="sr-only"> o repositório {repository.repo} (abre em outra aba)</span>
-          </a>
+          </a> */}
         </motion.div>
       </div>
     </motion.article>

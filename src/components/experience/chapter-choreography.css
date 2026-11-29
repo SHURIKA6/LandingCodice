@@ -16,7 +16,11 @@ section.motion-chapter[data-choreography=true] > .chapter-surface-clip {
   background: var(--mist); clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
   transform: translate3d(calc(var(--chapter-entry, 1) * 108%), 0, 0);
 }
-.contact-section[data-choreography=true] .chapter-surface { background: var(--blue-hover, #203bd8); }
+/* The closing passage dissolves into the blue field: no straight foot, no cut along the slant. */
+.contact-section[data-choreography=true] .chapter-surface {
+  background: linear-gradient(to bottom, var(--blue-hover, #203bd8), transparent); clip-path: none;
+  mask-image: linear-gradient(100deg, #000 20%, rgb(0 0 0 / .72) 45%, rgb(0 0 0 / .35) 68%, rgb(0 0 0 / .1) 85%, transparent);
+}
 .motion-chapter[data-choreography=true] .chapter-seam {
   position: absolute; inset: 0 0 auto; height: 32px; background: var(--blue);
   clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
@@ -28,7 +32,11 @@ section.motion-chapter[data-choreography=true] > .chapter-surface-clip {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
   transform: translate3d(calc(-7% + var(--chapter-entry, 1) * 116%), 0, 0);
 }
-.contact-section[data-choreography=true] .chapter-seam { background: var(--paper); opacity: calc((1 - var(--chapter-entry, 1)) * .16); }
+.contact-section[data-choreography=true] .chapter-seam {
+  background: linear-gradient(to bottom, var(--paper), transparent); clip-path: none; filter: none;
+  mask-image: linear-gradient(100deg, #000 45%, transparent 96%);
+  opacity: calc((1 - var(--chapter-entry, 1)) * .16);
+}
 .motion-chapter[data-choreography=true] .package-grid { position: relative; border-top-color: transparent; }
 .motion-chapter[data-choreography=true] .package-grid::before {
   content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--blue);

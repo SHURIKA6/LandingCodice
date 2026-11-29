@@ -12,8 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [
         `${siteUrl}/media/codice-share-v1.png`,
-        `${siteUrl}/media/corretor-poster.webp`,
+        `${siteUrl}/media/corretor-site.webp`,
         `${siteUrl}/media/nexfort-shot.webp`,
+        `${siteUrl}/media/roger-shot.png`,
       ],
     },
     ...['/about', '/contact', '/privacy', '/docs', '/developers'].map(path => ({

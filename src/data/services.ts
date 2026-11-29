@@ -53,6 +53,9 @@ export const services = [
     side: 'left',
     kicker: 'Consultoria',
     phrase: 'Confusão se resolve conversando.',
+    // Owner, 28/11/2026: Roger comes back to this chapter, in this frame, instead of the repository print.
+    // It is a demonstration project for a proposal that was not contracted.
+    image: { src: '/media/roger-shot.png', alt: 'Página de serviços do site Roger Estética Automotiva, projeto demonstrativo.', width: 1440, height: 900 },
     repository: {
       owner: 'SHURIKA6',
       repo: 'minimal-api-dio',
@@ -74,8 +77,10 @@ export const services = [
     phrase: 'Software do tamanho do seu processo. Nem um clique a mais.',
     scope: {
       text: 'Como o Corretor: site e sistema imobiliário com catálogo e área de gestão.',
+      // Owner, 28/11/2026: the Corretor is live for Imobiliária Lucas Gobatto.
+      link: { label: 'Ver o site', href: 'https://www.lucasgobattoimoveis.com.br/' },
     },
-    image: { src: '/media/corretor-poster.webp', alt: 'Página pública do Corretor, com catálogo de imóveis e filtros de busca.', width: 1440, height: 900 },
+    image: { src: '/media/corretor-site.webp', alt: 'Página inicial do site da Imobiliária Lucas Gobatto, feito com o Corretor: imóveis em Juara-MT, com catálogo e filtros de busca.', width: 1440, height: 900 },
     repository: {
       owner: 'Edu4rdo-Gobatto',
       repo: 'Cattle-counter',

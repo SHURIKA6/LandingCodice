@@ -294,6 +294,13 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
   .people-hero{padding-top:0}
   .people-hero .hero-sticky{padding-top:0}
 }
+/* Owner, 28/11/2026 ("tem outros gaps no site"): on phones "por que", the process and the FAQ take the
+   height of their content instead of a full centred screen, which left 180–260 px of empty band at each seam.
+   The header clearance moves from the padding to the anchor's scroll margin. The closing keeps its full screen. */
+@media (max-width:767px){
+  #trabalho,#pacote .process,#faq{min-height:0;padding-top:48px;padding-bottom:48px}
+  html :is(#trabalho,#pacote,#faq){scroll-margin-top:var(--header)}
+}
 @media (max-width:374px){
   .header-cta{font-size:11px;gap:8px}
   .person-name{font-size:64px}

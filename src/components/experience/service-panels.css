@@ -212,6 +212,8 @@
 .service-panels[data-stage="story"] .service-panel[data-stop="3"] .service-panel-media img { transform-origin: 32% 75%; }
 .service-panels[data-stage="story"] .service-panel-media[data-photo="software"] img { transform: scale(1.2); transform-origin: left top; }
 .service-panels[data-stage="story"] .service-panel-media[data-photo="site"] img { transform: scale(1.15); transform-origin: left top; }
+/* Roger's heading and service list are centred in the capture. */
+.service-panels[data-stage="story"] .service-panel-media[data-photo="consultoria"] img { object-position: 50% top; transform: scale(1.1); transform-origin: 50% 20%; }
 /* The words sit under the capture, in a mask that hugs them: like the names, the outgoing words leave
    downward and the incoming ones arrive from above, each clipped by its own mask. */
 .service-panels[data-stage="story"] .service-panel-copy-mask {
