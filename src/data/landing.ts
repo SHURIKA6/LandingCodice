@@ -19,10 +19,10 @@ export const landing = {
   contactHref: whatsappUrl(siteContent.founders[0].whatsappNumber, contactMessage),
   /** One list, in page order, feeds the header links and the mobile menu. */
   navigation: [
-    { href: '#a-gente', label: 'A gente' },
     { href: '#servico', label: 'Soluções' },
     { href: '#trabalho', label: 'Por que sob medida' },
     { href: '#pacote', label: 'Começar' },
+    { href: '#a-gente', label: 'A gente' },
   ],
   /** The mobile menu also reaches the closing chapter. */
   menuContact: { href: '#contato', label: 'Contato' },

@@ -11,15 +11,15 @@ import './opening.css';
 /** Place of an element in the opening's entrance cascade (globals.css, "Entrances"). */
 const step = (index: number) => ({ '--i': index }) as CSSProperties;
 
-/** First screen (#inicio), rebuilt on 05/11/2026 as one composed block: the eyebrow, the headline, one
- *  sentence naming what Codice does and where, beside a single visual.
- *  The visual is the owner's team photo once `openingPhoto` is set, and the
- *  blue sculpture until then. The HTML is complete without script; the motion is the words' finite
- *  entrance, the sculpture's arrival, float, scroll arc and pointer layers, and the photo's travel inside its
- *  stable frame.
- *  Since 28/11/2026 the words enter as one cascade (`.hero-line`, `.hero-fade`), in CSS alone.
- *  The visual comes first in the DOM (it sits above the words on phones); every control follows in
- *  reading order.
+/** First screen (#inicio): the value proposal (30/11/2026) — what Codice does and
+ *  proposes to clients — beside a single visual. The team stage (#a-gente) now
+ *  closes the page before the footer. The visual is the owner's team photo once
+ *  `openingPhoto` is set, and the blue sculpture until then. The HTML is complete
+ *  without script; the motion is the words' finite entrance, the sculpture's
+ *  arrival, float, scroll arc and pointer layers, and the photo's travel inside
+ *  its stable frame. Since 28/11/2026 the words enter as one cascade
+ *  (`.hero-line`, `.hero-fade`), in CSS alone. The visual comes first in the DOM
+ *  (it sits above the words on phones); every control follows in reading order.
  */
 export function Opening() {
   const photo = openingVisual(openingPhoto);
@@ -48,7 +48,10 @@ export function Opening() {
             <span className="opening-line hero-line block whitespace-nowrap data-[accent=true]:text-blue" data-accent={index === content.headline.length - 1} style={step(index + 1)}>{line}</span>{' '}
           </span>)}
         </h1>
-        <p style={step(content.headline.length + 1)} className="opening-lede hero-fade mt-5 max-w-[40ch] text-[17px] leading-[1.5] text-pretty text-ink md:text-[19px] lg:mt-6 lg:max-w-[46ch] lg:text-[18px]">{content.lede}</p>
+        <p style={step(content.headline.length + 1)} className="opening-lede hero-fade mt-5 max-w-[46ch] text-[17px] leading-[1.5] text-pretty text-ink md:text-[19px] lg:mt-6 lg:max-w-[52ch] lg:text-[18px]">{content.lede}</p>
+        <ul style={step(content.headline.length + 2)} className="opening-pillars hero-fade mt-6 grid w-full grid-cols-2 gap-x-6 gap-y-4 border-t border-t-line pt-4 lg:mt-7 lg:max-w-[52ch] lg:grid-cols-2" aria-label="O que a Codice entrega">
+          {content.pillars.map(pillar => <li key={pillar.title} className="min-w-0"><p className="font-heading text-[14px] font-semibold leading-[1.25] tracking-[-.02em] text-ink">{pillar.title}</p><p className="mt-1 text-[12.5px] leading-[1.45] text-quiet">{pillar.text}</p></li>)}
+        </ul>
       </OpeningCopyMotion>
     </div>
   </section>;

@@ -7,7 +7,7 @@ import { useMotionMode } from './useMotionMode';
 import { useLargeText } from './useLargeText';
 
 /**
- * Scroll-linked handoff for the opening copy (#inicio -> #a-gente).
+ * Scroll-linked handoff for the opening copy (#inicio -> #servico).
  * Purpose (continuity): the words drift up and fade as the sculpture arcs away,
  * so the first scroll reads as leaving the opening, not as content chasing it.
  * Transform + opacity only; static / reduced-motion / enlarged-text keep plain HTML.

@@ -1,3 +1,13 @@
+## 30/11/2026 — Equipe antes do footer e abertura com proposta (prompt_reordenar_equipe_e_abertura_2026-11-30.json)
+
+Pedido do dono executado sem commit/push: o visitante entende primeiro o que a empresa faz e propõe; a equipe (#a-gente) fecha a página logo antes do footer (#contato). Sem recolocar nada removido em 30/11/2026 (pausa, “Ver soluções”, stepper, “Conheça o que fazemos”) e com só 2 WhatsApps (flutuante + CTA).
+
+- **Ordem (`page.tsx`):** `<Opening />` → `#servico` → `#trabalho` → `#pacote` → `#faq` → `<Hero />` → `#contato`. DOM confirmado via smoke (início 18982 < servico 22953 < trabalho 28567 < pacote 31358 < faq 36898 < equipe 44573 < contato 49736).
+- **Navegação (`landing.ts`):** `Soluções → Por que sob medida → Começar → A gente` (+ `Contato` no mobile). Header e menu seguem a nova leitura.
+- **Abertura (`opening.ts`, `Opening.tsx`):** eyebrow “Soluções digitais e tecnologia sob medida”; H1 “Sites, sistemas / e tecnologia / para crescer.” (acento na última linha); lede encorpada (improviso → presença, sistemas, suporte em MT, sem números falsos); faixa `opening-pillars` com 4 itens (`Sites profissionais`, `Sistemas sob medida`, `Consultoria técnica`, `Suporte e redes`) em grid 2 col, borda superior, dentro de 100svh no desktop. Escultura, cascata CSS e sem-CTA mantidos.
+- **Costuras:** `#inicio` (paper) → `#servico` (ink) corte direto, sem CSS novo; `#faq` → `#a-gente` (paper/paper) com respiro existente (FAQ pb + Hero pt-80 desktop / pt-0 mobile); `#a-gente` → `#contato` (paper/blue) reaproveita o degradê do fechamento. `IntersectionObserver` do Three.js (400px) continua válido no fim da página. Comentário `OpeningCopyMotion` atualizado para `#inicio → #servico`.
+- **Verificação 30/11:** `typecheck` ok, `build` ok, 57/57 testes ok. Smoke: nova ordem, nav na ordem, textos da proposta presentes, removidos ausentes. Resultados só no chat, sem artefatos em `docs/`.
+
 ## 30/11/2026 — Limpeza de UI, performance, arquitetura e refino (prompt_melhorias_2026-11-30.json)
 
 Pedido do dono executado sem commit/push (push em `main` publica em produção): remover pausa da logo, link “Ver soluções”, stepper/barra da equipe e link “Conheça o que fazemos”; melhorar LCP/JS inicial; limpar código morto/duplicado; refinar UX, SEO e consistência, sem quebrar acessibilidade, fallback sem JS, movimento reduzido ou texto ampliado.
