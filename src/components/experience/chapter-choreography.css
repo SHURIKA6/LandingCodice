@@ -33,7 +33,9 @@ section.work-section.why-section.motion-chapter {
 }
 section.why-section.motion-chapter > .chapter-surface-clip { display: none !important; }
 /* Owner, 28/11/2026: the process and the questions share the paper ground, so nothing is painted between them. */
+section.proposal-section.motion-chapter,
 section.faq-section.motion-chapter { border-radius: 0 !important; }
+section.proposal-section.motion-chapter > .chapter-surface-clip,
 section.faq-section.motion-chapter > .chapter-surface-clip { display: none !important; }
 /* The closing passage dissolves into the blue field: no straight foot, no cut along the slant. */
 .contact-section[data-choreography=true] .chapter-surface {

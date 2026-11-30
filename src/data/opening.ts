@@ -10,13 +10,7 @@ import { landing } from './landing';
 export const openingContent = {
   eyebrow: 'Soluções digitais e tecnologia sob medida',
   headline: ['Sites, sistemas', 'e tecnologia', 'para crescer.'],
-  lede: 'Tiramos a operação do improviso: presença digital profissional para atrair clientes, sistemas sob medida para organizar o trabalho e suporte para manter computadores e redes funcionando em todo o Mato Grosso.',
-  pillars: [
-    { title: 'Sites profissionais', text: 'Presença clara para atrair clientes.' },
-    { title: 'Sistemas sob medida', text: 'Organização do jeito do negócio.' },
-    { title: 'Consultoria técnica', text: 'Decisões sem improviso.' },
-    { title: 'Suporte e redes', text: 'Estrutura funcionando.' },
-  ],
+  lede: 'Desenvolvimento sob medida, consultoria técnica e suporte de computadores e redes para negócios em todo o Mato Grosso.',
   cta: { label: 'Vamos conversar no WhatsApp', href: landing.contactHref },
 } as const;
 

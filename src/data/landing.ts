@@ -15,6 +15,33 @@ export const landing = {
     { title: 'Conversa direta com quem constrói.', text: 'Você fala com a pessoa que escreve o código, sem intermediário.' },
     { title: 'Cresce junto com o negócio.', text: 'O site de hoje pode ganhar um sistema amanhã, sobre a mesma base.' },
   ],
+  proposal: {
+    eyebrow: 'O que fazemos',
+    headline: ['Tecnologia', 'organizada para o', 'seu negócio'],
+    headlineAccent: 'crescer.',
+    lede: 'Tiramos a operação do improviso, colocamos sua empresa com presença profissional na internet e construímos sistemas que acompanham a rotina real do seu time — não o contrário.',
+    callout: 'Processo solto e site genérico travam o crescimento.',
+    topics: [
+      {
+        title: 'Presença digital que gera confiança',
+        text: 'Sites rápidos, claros e sob medida para apresentar seus serviços e facilitar o contato.',
+      },
+      {
+        title: 'Sistemas feitos para a sua rotina',
+        text: 'Ferramentas pensadas para organizar atendimentos, catálogos e operação sem cliques sobrando.',
+      },
+      {
+        title: 'Consultoria e estrutura funcionando',
+        text: 'Apoio técnico direto para decisões de tecnologia e manutenção de computadores e redes.',
+      },
+    ],
+    link: { label: 'Conhecer nossas soluções', href: '#servico' },
+    aside: [
+      { label: 'Atuação', value: 'Sinop e todo o Mato Grosso' },
+      { label: 'Atendimento', value: 'Direto com quem desenvolve' },
+      { label: 'Escopo', value: 'Combinado por escrito antes de começar' },
+    ],
+  },
   /** The general conversation starts with Fernando; the package button keeps `siteOffer.href`. */
   contactHref: whatsappUrl(siteContent.founders[0].whatsappNumber, contactMessage),
   /** One list, in page order, feeds the header links and the mobile menu. */

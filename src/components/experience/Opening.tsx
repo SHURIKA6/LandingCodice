@@ -49,9 +49,6 @@ export function Opening() {
           </span>)}
         </h1>
         <p style={step(content.headline.length + 1)} className="opening-lede hero-fade mt-5 max-w-[46ch] text-[17px] leading-[1.5] text-pretty text-ink md:text-[19px] lg:mt-6 lg:max-w-[52ch] lg:text-[18px]">{content.lede}</p>
-        <ul style={step(content.headline.length + 2)} className="opening-pillars hero-fade mt-6 grid w-full grid-cols-2 gap-x-6 gap-y-4 border-t border-t-line pt-4 lg:mt-7 lg:max-w-[52ch] lg:grid-cols-2" aria-label="O que a Codice entrega">
-          {content.pillars.map(pillar => <li key={pillar.title} className="min-w-0"><p className="font-heading text-[14px] font-semibold leading-[1.25] tracking-[-.02em] text-ink">{pillar.title}</p><p className="mt-1 text-[12.5px] leading-[1.45] text-quiet">{pillar.text}</p></li>)}
-        </ul>
       </OpeningCopyMotion>
     </div>
   </section>;
