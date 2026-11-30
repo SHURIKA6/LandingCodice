@@ -17,10 +17,9 @@ export const landing = {
   ],
   proposal: {
     eyebrow: 'O que fazemos',
-    headline: ['Tecnologia', 'organizada para o', 'seu negócio'],
+    headline: 'Tecnologia organizada para o seu negócio',
     headlineAccent: 'crescer.',
     lede: 'Tiramos a operação do improviso, colocamos sua empresa com presença profissional na internet e construímos sistemas que acompanham a rotina real do seu time — não o contrário.',
-    callout: 'Processo solto e site genérico travam o crescimento.',
     topics: [
       {
         title: 'Presença digital que gera confiança',
@@ -35,7 +34,6 @@ export const landing = {
         text: 'Apoio técnico direto para decisões de tecnologia e manutenção de computadores e redes.',
       },
     ],
-    link: { label: 'Conhecer nossas soluções', href: '#servico' },
     aside: [
       { label: 'Atuação', value: 'Sinop e todo o Mato Grosso' },
       { label: 'Atendimento', value: 'Direto com quem desenvolve' },

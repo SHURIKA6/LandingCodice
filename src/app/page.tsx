@@ -118,32 +118,30 @@ export default function Home() {
     <Header />
     <main id="conteudo" tabIndex={-1}>
       <Opening />
-      <MotionChapter className="proposal-section min-h-[100svh] flex flex-col justify-center pt-[calc(var(--header)+clamp(24px,4svh,56px))] pb-[clamp(48px,6svh,88px)] max-md:min-h-0 max-md:py-12" id="proposta" labelledBy="proposta-title"><div className="section-shell lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-x-[clamp(48px,6vw,112px)] lg:items-center">
-        <Reveal from="left" className="proposal-copy max-w-[560px]">
+      <MotionChapter className="proposal-section min-h-[100svh] flex flex-col justify-center pt-[calc(var(--header)+clamp(24px,4svh,56px))] pb-[clamp(48px,6svh,88px)] max-md:min-h-0 max-md:py-12" id="proposta" labelledBy="proposta-title"><div className="section-shell">
+        <Reveal from="left" className="proposal-heading w-full">
           <p className="eyebrow text-quiet mb-4" {...revealItem(0)}>{landing.proposal.eyebrow}</p>
-          <h2 id="proposta-title" data-reveal-title="" className="font-heading font-medium text-[length:clamp(38px,4.4vw,64px)] leading-[1.02] tracking-[-.045em] text-ink max-md:text-[length:clamp(34px,9.6vw,48px)]">
-            {landing.proposal.headline.map((part, index) => <span key={part} className="reveal-line" {...line(index)}>{index === landing.proposal.headline.length - 1 ? <>{part} <em>{landing.proposal.headlineAccent}</em></> : part}</span>)}
+          <h2 id="proposta-title" data-reveal-title="" className="w-full font-heading font-medium text-[length:clamp(36px,4.2vw,60px)] leading-[1.04] tracking-[-.045em] text-ink max-md:text-[length:clamp(32px,9vw,46px)]">
+            <span className="reveal-line" {...line(0)}>{landing.proposal.headline} <em>{landing.proposal.headlineAccent}</em></span>
           </h2>
-          <p {...revealItem(3)} className="mt-6 max-w-[46ch] text-[17px] leading-[1.6] text-quiet text-pretty max-md:mt-5 max-md:text-[16px]">{landing.proposal.lede}</p>
-          <p {...revealItem(4)} className="mt-8 font-heading font-medium text-[length:clamp(22px,2.1vw,28px)] leading-[1.2] tracking-[-.03em] text-ink max-md:mt-6 max-md:text-[21px]">{landing.proposal.callout}</p>
-          <ul className="mt-6 m-0 p-0 [list-style:none] border-t-2 border-t-ink">
-            {landing.proposal.topics.map((topic, index) => <li key={topic.title} {...revealItem(index + 5)} className="border-b border-b-line py-5 max-md:py-4">
-              <h3 className="font-heading font-semibold text-[16px] leading-[1.3] tracking-[-.02em] text-ink">{topic.title}</h3>
-              <p className="mt-1.5 text-[15px] leading-[1.55] text-quiet max-w-[48ch]">{topic.text}</p>
+          <p {...revealItem(2)} className="mt-5 w-full text-[18px] leading-[1.55] text-quiet max-md:mt-4 max-md:text-[16px]">{landing.proposal.lede}</p>
+        </Reveal>
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-x-[clamp(48px,6vw,112px)] lg:items-start">
+          <Reveal as="ol" from="left" className="m-0 p-0 [list-style:none] border-t-2 border-t-ink">
+            {landing.proposal.topics.map((topic, index) => <li key={topic.title} {...revealItem(index)} className="border-b border-b-line py-5 max-md:py-4">
+              <h3 className="font-heading font-semibold text-[17px] leading-[1.3] tracking-[-.02em] text-ink">{topic.title}</h3>
+              <p className="mt-1.5 text-[15px] leading-[1.55] text-quiet">{topic.text}</p>
             </li>)}
-          </ul>
-          <div {...revealItem(8)} className="mt-7">
-            <a className="text-link text-ink" href={landing.proposal.link.href}>{landing.proposal.link.label}<Arrow /></a>
-          </div>
-        </Reveal>
-        <Reveal from="right" className="proposal-aside mt-12 lg:mt-0 lg:justify-self-end lg:w-full lg:max-w-[380px]">
-          <dl className="m-0 border-t border-t-line">
-            {landing.proposal.aside.map((item, index) => <div key={item.label} {...revealItem(index)} className="border-b border-b-line py-6 max-md:py-4">
-              <dt className="eyebrow text-blue">{item.label}</dt>
-              <dd className="m-0 mt-2 font-heading font-medium text-[length:clamp(20px,1.8vw,24px)] leading-[1.25] tracking-[-.03em] text-ink">{item.value}</dd>
-            </div>)}
-          </dl>
-        </Reveal>
+          </Reveal>
+          <Reveal from="right" className="proposal-aside w-full">
+            <dl className="m-0 border-t-2 border-t-ink">
+              {landing.proposal.aside.map((item, index) => <div key={item.label} {...revealItem(index)} className="border-b border-b-line py-5 max-md:py-4">
+                <dt className="eyebrow text-blue">{item.label}</dt>
+                <dd className="m-0 mt-1.5 font-heading font-medium text-[length:clamp(19px,1.7vw,22px)] leading-[1.25] tracking-[-.03em] text-ink">{item.value}</dd>
+              </div>)}
+            </dl>
+          </Reveal>
+        </div>
       </div></MotionChapter>
       <MotionChapter className="services-section" id="servico" labelledBy="servico-title"><div className="section-shell">
         {/* Owner, 28/11/2026 (design review): no small labels above the chapter headings ("O que a gente faz", "Sob
