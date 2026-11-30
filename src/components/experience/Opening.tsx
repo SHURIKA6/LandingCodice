@@ -28,7 +28,7 @@ export function Opening() {
 
   return <section id="inicio" className="opening relative isolate flex min-h-[100svh] flex-col overflow-clip bg-paper pt-[var(--o-header)] text-ink" aria-labelledby="hero-title" data-visual={photo ? 'photo' : 'sculpture'}>
     <OpeningAnchor />
-    <div className="opening-stage section-shell flex flex-1 flex-col justify-center gap-6 pt-5 pb-4 md:pb-10 lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:pt-8 lg:pb-12 lg:[column-gap:clamp(48px,6vw,120px)]">
+    <div className="opening-stage section-shell flex flex-1 flex-col justify-center gap-6 pt-5 pb-4 max-md:pb-16 md:pb-10 lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:pt-8 lg:pb-12 lg:[column-gap:clamp(48px,6vw,120px)]">
       <div className="opening-visual min-w-0 lg:col-start-2 lg:row-start-1 lg:grid lg:place-items-center lg:self-stretch">
         {photo
           ? <div className="opening-photo-frame relative mx-[calc(50%-50vw)] h-[clamp(160px,calc(100svh-560px),45svh)] w-[100vw] overflow-clip bg-mist lg:mx-0 lg:h-[min(calc(100svh-var(--o-header)-80px),860px)] lg:w-full">
@@ -42,13 +42,13 @@ export function Opening() {
 
       <OpeningCopyMotion>
         {photo && <div className="opening-mark relative order-1 mt-7 aspect-[1] w-32 max-lg:self-center lg:order-[-1] lg:mt-0 lg:mb-5 lg:w-[clamp(128px,12svh,176px)]"><OpeningSculpture /></div>}
-        <p className="eyebrow opening-eyebrow hero-fade text-[12px]" style={step(0)}>{content.eyebrow}</p>
-        <h1 id="hero-title" className="opening-title flex flex-col mt-3.5 font-medium leading-[.94] tracking-[-.055em] text-[length:clamp(52px,min(17.4vw,20svh),96px)] md:text-[length:clamp(88px,min(15.6vw,18svh),168px)] lg:text-[length:clamp(56px,min(6.2vw,11.4svh),96px)]">
+        <p className="eyebrow opening-eyebrow hero-fade text-[12px] max-md:text-[11px]" style={step(0)}>{content.eyebrow}</p>
+        <h1 id="hero-title" className="opening-title flex flex-col mt-3.5 font-medium leading-[.96] tracking-[-.05em] text-[length:clamp(34px,min(11.4vw,12.5svh),64px)] md:text-[length:clamp(60px,min(10.6vw,13svh),104px)] lg:text-[length:clamp(52px,min(5.8vw,11svh),86px)]">
           {content.headline.map((line, index) => <span key={line}>
-            <span className="opening-line hero-line block whitespace-nowrap data-[accent=true]:text-blue" data-accent={index === content.headline.length - 1} style={step(index + 1)}>{line}</span>{' '}
+            <span className="opening-line hero-line block sm:whitespace-nowrap data-[accent=true]:text-blue" data-accent={index === content.headline.length - 1} style={step(index + 1)}>{line}</span>{' '}
           </span>)}
         </h1>
-        <p style={step(content.headline.length + 1)} className="opening-lede hero-fade mt-5 max-w-[46ch] text-[17px] leading-[1.5] text-pretty text-ink md:text-[19px] lg:mt-6 lg:max-w-[52ch] lg:text-[18px]">{content.lede}</p>
+        <p style={step(content.headline.length + 1)} className="opening-lede hero-fade mt-5 max-w-[46ch] text-[16px] leading-[1.5] text-pretty text-ink md:text-[19px] lg:mt-6 lg:max-w-[52ch] lg:text-[18px]">{content.lede}</p>
       </OpeningCopyMotion>
     </div>
   </section>;

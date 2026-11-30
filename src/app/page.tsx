@@ -118,15 +118,14 @@ export default function Home() {
     <Header />
     <main id="conteudo" tabIndex={-1}>
       <Opening />
-      <MotionChapter className="proposal-section min-h-[100svh] flex flex-col justify-center pt-[calc(var(--header)+clamp(24px,4svh,56px))] pb-[clamp(48px,6svh,88px)] max-md:min-h-0 max-md:py-12" id="proposta" labelledBy="proposta-title"><div className="section-shell">
+      <MotionChapter className="proposal-section min-h-[100svh] flex flex-col justify-center pt-[calc(var(--header)+clamp(24px,4svh,56px))] pb-[clamp(48px,6svh,88px)] max-md:min-h-0 max-md:pt-12 max-md:pb-16" id="proposta" labelledBy="proposta-title"><div className="section-shell">
         <Reveal from="left" className="proposal-heading w-full">
-          <p className="eyebrow text-quiet mb-4" {...revealItem(0)}>{landing.proposal.eyebrow}</p>
-          <h2 id="proposta-title" data-reveal-title="" className="w-full font-heading font-medium text-[length:clamp(36px,4.2vw,60px)] leading-[1.04] tracking-[-.045em] text-ink max-md:text-[length:clamp(32px,9vw,46px)]">
+          <h2 id="proposta-title" data-reveal-title="" className="w-full font-heading font-medium text-[length:clamp(48px,5.6vw,84px)] leading-[1.02] tracking-[-.045em] text-ink [text-wrap:balance] max-md:text-[length:clamp(34px,9.2vw,48px)] max-md:leading-[1.06]">
             <span className="reveal-line" {...line(0)}>{landing.proposal.headline} <em>{landing.proposal.headlineAccent}</em></span>
           </h2>
-          <p {...revealItem(2)} className="mt-5 w-full text-[18px] leading-[1.55] text-quiet max-md:mt-4 max-md:text-[16px]">{landing.proposal.lede}</p>
+          <p {...revealItem(1)} className="mt-5 w-full text-[18px] leading-[1.55] text-quiet max-md:mt-4 max-md:text-[16px] max-md:leading-[1.5]">{landing.proposal.lede}</p>
         </Reveal>
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-x-[clamp(48px,6vw,112px)] lg:items-start">
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-x-[clamp(48px,6vw,112px)] lg:items-start">
           <Reveal as="ol" from="left" className="m-0 p-0 [list-style:none] border-t-2 border-t-ink">
             {landing.proposal.topics.map((topic, index) => <li key={topic.title} {...revealItem(index)} className="border-b border-b-line py-5 max-md:py-4">
               <h3 className="font-heading font-semibold text-[17px] leading-[1.3] tracking-[-.02em] text-ink">{topic.title}</h3>
