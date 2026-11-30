@@ -12,6 +12,9 @@ export function registerScrollEngine(instance: Lenis | undefined) {
  * older target. Without Lenis (reduced motion, hidden tab) the jump is instant.
  */
 export function scrollPageTo(top: number, { immediate = false }: { immediate?: boolean } = {}) {
-  if (engine) engine.scrollTo(top, { immediate, force: true });
-  else window.scrollTo({ top, behavior: 'instant' });
+  if (engine) {
+    // Lenis clamps to the height it last measured, which lags behind a stage that has just grown.
+    engine.resize();
+    engine.scrollTo(top, { immediate, force: true });
+  } else window.scrollTo({ top, behavior: 'instant' });
 }

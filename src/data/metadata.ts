@@ -5,7 +5,7 @@ export const sharingImage = {
   width: 1200,
   height: 630,
   type: 'image/png',
-  alt: 'Codice — sites e sistemas sob medida, com escultura azul de dois Cs entrelaçados.',
+  alt: 'Codice: sites e sistemas sob medida, com escultura azul de dois Cs entrelaçados.',
 };
 
 /**

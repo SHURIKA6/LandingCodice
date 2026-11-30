@@ -88,7 +88,7 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
         <m.div className="service-panel-body" style={desktop ? { x: textX, y: textY, opacity: textOpacity } : story ? { y: copyY, opacity: copyOpacity } : undefined}>
           <h3 id={`service-${service.id}`} className="service-panel-kicker">{service.kicker}</h3>
           <p className="service-panel-phrase">{service.phrase}</p>
-          <p className="service-panel-signature"><img src={member.portrait.src} alt="" width={44} height={44} loading="lazy" decoding="async" />{member.name}</p>
+          <p className="service-panel-signature" translate="no"><img src={member.portrait.src} alt="" width={44} height={44} loading="lazy" decoding="async" />{member.name}</p>
           {service.scope && <p className="service-panel-scope">{service.scope.text}{service.scope.link && <>
             {' '}{service.scope.link.href.startsWith('http')
               ? <a className="text-link service-panel-scope-link" href={service.scope.link.href} target="_blank" rel="noopener noreferrer">{service.scope.link.label}<Arrow direction="external" /><span className="sr-only"> (abre em outra aba)</span></a>

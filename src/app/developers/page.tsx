@@ -1,45 +1,51 @@
 import type { Metadata } from 'next';
 import { subpageMetadata } from '../../data/metadata';
+import { Subpage, prose } from '../../components/Subpage';
+import { LinkRows } from '../../components/LinkRows';
 
 export const metadata: Metadata = subpageMetadata({
-  title: 'Codice Developers — API, OpenAPI e recursos para desenvolvedores',
+  title: 'Codice Developers: API, OpenAPI e recursos para desenvolvedores',
   description: 'API pública da Codice: endpoints versionados, especificação OpenAPI, manifest MCP, CLI e recursos para agentes.',
   keywords: ['Codice', 'Codice developers', 'Codice API', 'OpenAPI', 'MCP server', 'CLI'],
   path: '/developers',
 });
 
+const resources = [
+  { href: '/docs', name: 'docs', note: 'documentação e recursos técnicos' },
+  { href: '/openapi.json', name: 'openapi.json', note: 'especificação OpenAPI da API' },
+  { href: '/api', name: 'api', note: 'índice da API pública' },
+  { href: '/api/health', name: 'api/health', note: 'estado do serviço' },
+  { href: '/api/contacts', name: 'api/contacts', note: 'contatos públicos do estúdio' },
+  { href: '/.well-known/mcp', name: '.well-known/mcp', note: 'servidor MCP, handshake JSON-RPC' },
+  { href: '/.well-known/mcp.json', name: '.well-known/mcp.json', note: 'manifest MCP' },
+  { href: '/llms.txt', name: 'llms.txt', note: 'guia para agentes' },
+  { href: '/llms-full.txt', name: 'llms-full.txt', note: 'guia completo para agentes' },
+  { href: '/sitemap.xml', name: 'sitemap.xml', note: 'lista de URLs indexáveis' },
+];
+
 export default function DevelopersPage() {
   return (
-    <main id="conteudo" className="section-shell pt-8 pb-16 [&>p:first-child]:mb-6">
-      <p><a className="text-link" href="/">Voltar para o início</a></p>
-      <h1>API e recursos para desenvolvedores da Codice</h1>
-      <p>
-        Os recursos abaixo são públicos e legíveis por máquina, criados para que agentes e integrações acessem
-        informações do estúdio sem registro e sem autenticação.
-      </p>
-      <p>
-        A API é versionada: use <code>/api/v1</code> para um caminho estável; <code>/api</code> é o alias da
-        versão atual. Descontinuações são anunciadas com <code>Deprecation</code> e <code>Sunset</code>. Todos os
-        endpoints retornam <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code>,
-        <code>RateLimit-Reset</code> e, em 429, <code>Retry-After</code>.
-      </p>
-      <ul>
-        <li><a href="/docs">docs — documentação e recursos técnicos</a></li>
-        <li><a href="/openapi.json">openapi.json — especificação OpenAPI da API</a></li>
-        <li><a href="/api">api — índice da API pública</a></li>
-        <li><a href="/api/health">api/health — estado do serviço</a></li>
-        <li><a href="/api/contacts">api/contacts — contatos públicos do estúdio</a></li>
-        <li><a href="/.well-known/mcp">.well-known/mcp — servidor MCP, handshake JSON-RPC</a></li>
-        <li><a href="/.well-known/mcp.json">.well-known/mcp.json — manifest MCP</a></li>
-        <li><a href="/llms.txt">llms.txt — guia para agentes</a></li>
-        <li><a href="/llms-full.txt">llms-full.txt — guia completo para agentes</a></li>
-        <li><a href="/sitemap.xml">sitemap.xml — lista de URLs indexáveis</a></li>
-      </ul>
-      <p>
-        A API é somente leitura e não exige autenticação. /api/health informa o estado do serviço e /api/contacts
-        retorna os contatos públicos do estúdio. A especificação completa está em /openapi.json e o índice de
-        endpoints em /api.
-      </p>
-    </main>
+    <Subpage
+      title={<>API e recursos para <em>desenvolvedores</em> da Codice</>}
+      lead={<>Os recursos abaixo são públicos e legíveis por máquina, criados para que agentes e integrações acessem
+        informações do estúdio sem registro e sem autenticação.</>}
+    >
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-24 lg:[align-items:start]">
+        <div className={prose}>
+          <p>
+            A API é versionada: use <code translate="no">/api/v1</code> para um caminho estável; <code translate="no">/api</code> é o alias da
+            versão atual. Descontinuações são anunciadas com <code translate="no">Deprecation</code> e <code translate="no">Sunset</code>. Todos os
+            endpoints retornam <code translate="no">RateLimit-Limit</code>, <code translate="no">RateLimit-Remaining</code>,{' '}
+            <code translate="no">RateLimit-Reset</code> e, em 429, <code translate="no">Retry-After</code>.
+          </p>
+          <p>
+            A API é somente leitura e não exige autenticação. /api/health informa o estado do serviço e /api/contacts
+            retorna os contatos públicos do estúdio. A especificação completa está em /openapi.json e o índice de
+            endpoints em /api.
+          </p>
+        </div>
+        <LinkRows items={resources} />
+      </div>
+    </Subpage>
   );
 }

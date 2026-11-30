@@ -1,4 +1,4 @@
-# Codice — full agent guide
+# Codice: full agent guide
 
 > Codice is a programming and web design studio based in Sinop, Mato Grosso, Brazil, serving the whole state of Mato Grosso. Its devs and programmers build custom websites and systems, offer technology consulting, and maintain and repair PCs, notebooks and network equipment. The packaged offer is a professional one-page website with up to six sections; custom software, consulting and maintenance are quoted separately.
 
@@ -24,10 +24,10 @@
 
 ## Services
 
-1. Consultoria — talk through the confusion; quoted separately.
-2. Software personalizado — like the Corretor case (real estate website and system with catalog and management area); quoted separately.
-3. Site profissional — the packaged one-page website with up to six sections.
-4. Assistência técnica — maintenance and repair of computers and network equipment (PCs, notebooks, redes); quoted separately.
+1. Consultoria: talk through the confusion; quoted separately.
+2. Software personalizado: like the Corretor case (real estate website and system with catalog and management area); quoted separately.
+3. Site profissional: the packaged one-page website with up to six sections.
+4. Assistência técnica: maintenance and repair of computers and network equipment (PCs, notebooks, redes); quoted separately.
 
 ## FAQ (full answers, same as https://landing-codice.vercel.app/#faq)
 
@@ -51,13 +51,13 @@ Chame no WhatsApp e conte o que o seu negócio precisa. A conversa é assim: esc
 
 ## Projects
 
-- Corretor: real work — real estate website and system with a property catalog and a management area. Demo and repository links are hidden while they answer 404.
+- Corretor: real work, a real estate website and system with a property catalog and a management area. Demo and repository links are hidden while they answer 404.
 - Roger Estética Automotiva: demonstrative portfolio project for a proposal that was not hired; no commercial result claims.
 
 ## Contact
 
-- WhatsApp Fernando Riad: +55 (66) 99935-6646 — https://wa.me/5566999356646
-- WhatsApp Eduardo Gobatto: +55 (66) 8418-4488 — https://wa.me/556684184488
+- WhatsApp Fernando Riad: +55 (66) 99935-6646, https://wa.me/5566999356646
+- WhatsApp Eduardo Gobatto: +55 (66) 8418-4488, https://wa.me/556684184488
 - Location: Sinop, Mato Grosso, Brazil.
 
 ## Resources

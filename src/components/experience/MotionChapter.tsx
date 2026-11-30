@@ -11,15 +11,17 @@ const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 /** The section stays in document flow; only its painted field, process rule and final word follow the
  *  scroll. Titles and text blocks enter once through Reveal.tsx (28/11/2026). */
-export function MotionChapter({ children, className, id, labelledBy }: {
+export function MotionChapter({ children, className, id, labelledBy, settle = 'start' }: {
   children: ReactNode;
   className: string;
   id: string;
-  labelledBy: string;
+  labelledBy?: string;
+  /** 'end' is for a last chapter shorter than the screen: its top never reaches the usual mark. */
+  settle?: 'start' | 'end';
 }) {
   const section = useRef<HTMLElement>(null);
   const mode = useMotionMode();
-  const { scrollYProgress, scrollY } = useScroll({ target: section, offset: ['start end', 'start 20%'] });
+  const { scrollYProgress, scrollY } = useScroll({ target: section, offset: ['start end', settle === 'end' ? 'end end' : 'start 20%'] });
   const radius = useTransform(scrollYProgress, [0, 1], [64, 0]);
 
   useEffect(() => {

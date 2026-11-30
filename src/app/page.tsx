@@ -9,9 +9,10 @@ import { Opening } from '../components/experience/Opening';
 import { ServicePanels } from '../components/experience/ServicePanels';
 import { Arrow } from '../components/experience/Arrow';
 import { MotionChapter } from '../components/experience/MotionChapter';
-import { FooterWord } from '../components/experience/FooterWord';
 import { WhatsAppFloat } from '../components/experience/WhatsAppFloat';
 import { Reveal } from '../components/experience/Reveal';
+import { ClosingFoot } from '../components/experience/ClosingFoot';
+import { HashArrival } from '../components/experience/HashArrival';
 import { revealItem } from '../components/experience/revealItem';
 
 /** The home canonical lives here, not in the layout, so the 404 page does not claim the home address. */
@@ -170,14 +171,14 @@ export default function Home() {
       </div></MotionChapter>
       <Hero />
       <MotionChapter className="contact-section text-white overflow-visible min-h-[100svh] flex flex-col pt-[calc(var(--header)+clamp(16px,3svh,64px))] lg:[@media(max-height:820px)]:pt-[calc(var(--header)+16px)] max-md:pt-[calc(var(--header)+clamp(18px,3.6svh,40px))] max-md:[@media(max-height:720px)]:pt-[calc(var(--header)+14px)]" id="contato" labelledBy="contact-title"><div className="section-shell flex-1 flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[1fr_auto_auto] lg:gap-x-16">
-        <Reveal from="left" className="contact-heading max-md:mb-5 max-md:[@media(max-height:720px)]:mb-3 lg:[grid-area:1/1] lg:self-center"><h2 id="contact-title" data-reveal-title="" className="relative mt-0 max-w-[1100px] font-medium text-[90px] lg:text-[length:clamp(44px,min(4.8vw,8.4svh),72px)] max-md:text-[length:clamp(52px,min(18.4vw,10.2svh),92px)] max-md:leading-[.98] max-md:[@media(max-height:720px)]:text-[48px]"><span className="reveal-line" {...line(0)}>Vamos fazer</span>{' '}<span className="reveal-line" {...line(1)}><em>acontecer?</em></span></h2><p {...revealItem(2)} className="text-[17px] text-blue-pale mt-8 max-w-[58ch] lg:mt-[clamp(14px,2.4svh,32px)] max-md:text-[length:clamp(16px,2.5svh,23px)] max-md:leading-[1.5] max-md:mt-[clamp(16px,2.8svh,32px)] max-md:[@media(max-height:720px)]:text-[14px] max-md:[@media(max-height:720px)]:leading-[1.45] max-md:[@media(max-height:720px)]:mt-3">Somos Fernando, Eduardo, Victor e Jose Vitor, da Codice, em Sinop.<br />Conte o que o seu negócio precisa.</p></Reveal>
+        <Reveal from="left" className="contact-heading max-md:mb-5 max-md:[@media(max-height:720px)]:mb-3 lg:[grid-area:1/1] lg:self-center"><h2 id="contact-title" data-reveal-title="" className="relative mt-0 max-w-[1100px] font-medium text-[90px] lg:text-[length:clamp(44px,min(4.8vw,8.4svh),72px)] max-md:text-[length:clamp(52px,min(18.4vw,10.2svh),92px)] max-md:leading-[.98] max-md:[@media(max-height:720px)]:text-[48px]"><span className="reveal-line" {...line(0)}>Vamos fazer</span>{' '}<span className="reveal-line" {...line(1)}><em>acontecer?</em></span></h2><p {...revealItem(2)} className="text-[17px] text-blue-pale mt-8 max-w-[58ch] lg:mt-[clamp(14px,2.4svh,32px)] max-md:text-[length:clamp(16px,2.5svh,23px)] max-md:leading-[1.5] max-md:mt-[clamp(16px,2.8svh,32px)] max-md:[@media(max-height:720px)]:text-[14px] max-md:[@media(max-height:720px)]:leading-[1.45] max-md:[@media(max-height:720px)]:mt-3">Somos Fernando, Eduardo, Victor e Jose&nbsp;Vitor, da Codice, em Sinop.<br />Conte o que o seu negócio precisa.</p></Reveal>
         {/* The wrapper enters and keeps the place in the layout; the button keeps its own hover transitions. On
             desktop the right-hand block waits two steps (globals.css), so the heading arrives before the button. */}
         <Reveal from="right" className="self-start mt-[clamp(20px,4svh,48px)] lg:m-0 lg:self-center lg:[grid-area:1/2] max-md:self-stretch max-md:mt-auto"><div className="flex" {...revealItem(1)}><a className="button button-primary contact-cta bg-paper hover:bg-blue-hover text-ink max-md:w-full max-md:gap-3 max-md:min-h-[clamp(54px,7.6svh,68px)] max-md:text-[16px]" href={landing.contactHref} target="_blank" rel="noopener noreferrer">Vamos conversar no WhatsApp<Arrow direction="external" /><span className="sr-only"> (abre em outra aba)</span></a></div></Reveal>
-        <FooterWord />
-        <footer className="colophon flex items-center justify-between gap-8 pr-14 min-[1360px]:pr-0 py-[clamp(8px,1.6svh,28px)] mt-[clamp(12px,2svh,42px)] border-t border-t-[#a4b2ff] text-[11px] lg:[grid-area:3/1/4/-1] lg:[@media(max-height:820px)]:mt-2 lg:[@media(max-height:820px)]:py-1.5 max-md:grid-cols-[1fr_1fr] max-md:flex-wrap max-md:gap-x-1.5 max-md:gap-y-0 max-md:mt-[clamp(10px,1.8svh,20px)] max-md:pt-0.5 max-md:pb-[max(14px,env(safe-area-inset-bottom))] max-md:pl-0 max-md:pr-0 max-md:text-[12px]"><a className="inline-flex items-center gap-4.5 min-h-11 max-md:[grid-column:1/-1]" href="#inicio">De volta ao início <Arrow direction="up" /></a><a className="inline-flex items-center gap-4.5 min-h-11 max-md:[grid-column:1/-1]" href="#faq">Perguntas frequentes <Arrow /></a><a className="inline-flex items-center gap-4.5 min-h-11 max-md:[grid-column:1/-1]" href="/docs">Documentação e API <Arrow /></a><p className="max-md:[flex:0_0_calc(100%-64px)] max-md:text-[12px] max-md:leading-[1.6] max-md:text-left"><span className="max-md:whitespace-nowrap">Sinop, Mato Grosso</span> <span className="max-md:whitespace-nowrap">— atendemos todo o MT</span></p><small className="text-[11px] max-md:[flex:0_0_calc(100%-64px)] max-md:text-[12px] max-md:leading-[1.6] max-md:text-left">© {new Date().getFullYear()} Codice</small></footer>
+        <ClosingFoot />
       </div></MotionChapter>
     </main>
     <WhatsAppFloat />
+    <HashArrival />
   </>;
 }

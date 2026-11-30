@@ -6,7 +6,7 @@ const siteUrl = process.env.SITE_URL || 'https://landing-codice.vercel.app';
 // Single source of truth (30/11/2026): contacts from site.ts, FAQ from faq.ts.
 // Public count stays as it was (2 in home/contact) until the owner decides.
 function contactLines(): string[] {
-  return siteContent.founders.slice(0, 2).map(founder => `- WhatsApp ${founder.name}: ${founder.phoneLabel} — https://wa.me/${founder.whatsappNumber}`);
+  return siteContent.founders.slice(0, 2).map(founder => `- WhatsApp ${founder.name}: ${founder.phoneLabel}, https://wa.me/${founder.whatsappNumber}`);
 }
 
 function faqLines(): string[] {
@@ -19,7 +19,7 @@ export function wantsMarkdown(accept: string | null): boolean {
 }
 
 export function homeMarkdown(): string {
-  return `# Codice — programação e web design em Mato Grosso
+  return `# Codice: programação e web design em Mato Grosso
 
 Codice is a programming and web design studio in Sinop, Mato Grosso, Brazil, serving the whole state: custom websites
 and systems built by its devs and programmers, technology consulting, and maintenance of PCs, notebooks and networks.
@@ -49,7 +49,7 @@ ${faqLines().join('\n')}
 ## Contact
 
 ${contactLines().join('\n')}
-- Base: Sinop, Mato Grosso, Brazil — serving all of Mato Grosso.
+- Base: Sinop, Mato Grosso, Brazil, serving all of Mato Grosso.
 
 ## Resources
 
@@ -89,12 +89,12 @@ export function pageMarkdown(pathname: string): string {
   if (clean === '/about') return `# About Codice\n\nCodice is a programming and web design studio in Sinop, Mato Grosso, Brazil, serving the whole state: custom websites and systems by its devs and programmers, consulting, and maintenance of PCs, notebooks and networks. The packaged offer is a one-page website; custom software, consulting and maintenance are quoted separately. Team: Fernando Riad, Eduardo Gobatto, Victor Rafael and Jose Vitor.\n\nHomepage: ${siteUrl}/\n`;
   if (clean === '/contact') {
     const lines = siteContent.founders.slice(0, 2).map(founder => `WhatsApp ${founder.name.split(' ')[0]}: https://wa.me/${founder.whatsappNumber}`);
-    return `# Contact Codice\n\n${lines.join('\n')}\nBase: Sinop, Mato Grosso — serving all of Mato Grosso.\n`;
+    return `# Contact Codice\n\n${lines.join('\n')}\nBase: Sinop, Mato Grosso, serving all of Mato Grosso.\n`;
   }
-  if (clean === '/privacy') return `# Privacy — Codice\n\nCodice uses the information you send voluntarily when contacting the team only for service and proposals. The site also uses Vercel Speed Insights to measure page speed: page address, performance metrics, device type, operating system, browser, network speed and country. According to Vercel, this data is not associated with a visitor or an IP address.\n`;
-  if (clean === '/docs') return `# Documentation — Codice\n\nResources: ${siteUrl}/llms.txt, ${siteUrl}/sitemap.xml, ${siteUrl}/.well-known/mcp, ${siteUrl}/openapi.json, ${siteUrl}/api, ${siteUrl}/developers.\n`;
+  if (clean === '/privacy') return `# Privacy | Codice\n\nCodice uses the information you send voluntarily when contacting the team only for service and proposals. The site also uses Vercel Speed Insights to measure page speed: page address, performance metrics, device type, operating system, browser, network speed and country. According to Vercel, this data is not associated with a visitor or an IP address.\n`;
+  if (clean === '/docs') return `# Documentation | Codice\n\nResources: ${siteUrl}/llms.txt, ${siteUrl}/sitemap.xml, ${siteUrl}/.well-known/mcp, ${siteUrl}/openapi.json, ${siteUrl}/api, ${siteUrl}/developers.\n`;
   if (clean === '/developers') {
-    return `# Developers — Codice
+    return `# Developers | Codice
 
 Public, read-only API without authentication.
 

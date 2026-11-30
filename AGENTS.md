@@ -1,3 +1,14 @@
+## 30/11/2026 — Pendências das subpáginas e correção do build
+
+Pedido do dono: **“faça ai os bgl”** (as três pendências abaixo) e o conserto do build quebrado no commit `dbdd6d5`. Depois, com **“continue, commits e pushs tbm”**, autorizou registrar e enviar para `origin/main` (publica em produção) a correção do build e o trabalho de 29 e 30/11.
+
+- **Build:** `proposal.topics` e `proposal.aside` estavam trocados em `landing.ts`; `topics` volta a ser título e texto, e `aside`, rótulo e valor.
+- **Travessões:** saíram dos textos do site, títulos, textos alternativos, Markdown para agentes e `llms*.txt` (viraram vírgula, ponto, dois-pontos ou `|` nos títulos). Texto novo segue a mesma regra. Comentários de código e os estudos congelados não mudaram.
+- **404:** usa a mesma moldura das subpáginas, sem o “Voltar para o início” repetido, com o botão “Voltar ao início” e as seções da home como caminhos.
+- **Telefone:** em `/contact`, o número é texto, que se seleciona e copia; ao lado ficam os links “WhatsApp” e “GitHub” (com o número dentro do link, arrastar para selecionar abria o WhatsApp).
+- **Revisão independente:** `HashArrival` ignora endereço malformado e não desfaz a rolagem feita antes de o script chegar; nas subpáginas, `scroll-padding-top` mantém o foco do teclado abaixo do header.
+- **Junção com o trabalho acima:** `ClosingFoot.tsx` usa `FooterWord.tsx`. Com a equipe no fim da home, abrir `/#contato` direto parava antes, porque o Lenis limitava o salto à altura antiga; `scrollPageTo` chama `resize()` antes de mover.
+
 ## 30/11/2026 — Equipe antes do footer e abertura com proposta (prompt_reordenar_equipe_e_abertura_2026-11-30.json)
 
 Pedido do dono executado sem commit/push: o visitante entende primeiro o que a empresa faz e propõe; a equipe (#a-gente) fecha a página logo antes do footer (#contato). Sem recolocar nada removido em 30/11/2026 (pausa, “Ver soluções”, stepper, “Conheça o que fazemos”) e com só 2 WhatsApps (flutuante + CTA).
@@ -44,6 +55,16 @@ O ajuste de recorte autorizado posteriormente com **“CLARO”** usa `/media/co
 Compatibilidade de imagem: requisições ao antigo endereço público `/media/codice-share-v2.png` são redirecionadas temporariamente para a v1. O arquivo original da composição central permanece intacto no repositório e no histórico. Essa regra não altera a URL da página nem os assets de portfólio.
 
 Conforme o plano aprovado, usar o checkout atual em `main`, sem nova branch/worktree. O fechamento inicial foi local; em 01/11/2026, o usuário pediu **“faça commit e push”**, autorizando registrar e enviar esta entrega para `origin/main`. Essa autorização substitui o limite inicial de não versionar esta alteração; o pedido de versionamento de 21/10 abaixo pertence à entrega daquela data. Verificar metadados por smoke HTTP e navegador, além dos checks aplicáveis, informando resultados somente no chat. Preservar os assets originais, a experiência e todo o histórico documental.
+
+## 29/11/2026 — Subpáginas de leitura e ajustes da revisão de interface
+
+Depois da revisão com a skill `web-design-guidelines` da Vercel, o dono autorizou aplicar o proposto com **“bora entt”**.
+
+- **Subpáginas com o visual do site**, depois do pedido **“agr aplique o visual do site nas subpastas usando minhas skills”** (lido como as cinco subpáginas; os estudos congelados não mudam). `/about`, `/contact`, `/developers`, `/docs` e `/privacy` usam `src/components/Subpage.tsx`: o cabeçalho da home (links levam às seções dela), título e primeiro parágrafo no campo escuro, conteúdo na folha arredondada, o fechamento azul com a palavra “codice” e o botão flutuante. Só o título e o primeiro parágrafo têm entrada; o texto de leitura fica parado. `/about` mostra os quatro retratos, `/contact` junta retrato e contatos (`TeamList.tsx`), e `/docs` e `/developers` listam os recursos em linhas com fios (`LinkRows.tsx`), com nome e descrição separados, sem o travessão entre eles. As demais palavras não mudaram. Sem rótulos acima dos títulos.
+- **Compartilhado com a home:** a palavra e o colofão vêm de `ClosingFoot.tsx`; `Header` ganhou `away`, e `MotionChapter`, `settle="end"` para um último capítulo mais baixo que a tela.
+- **Dois defeitos antigos da home, expostos pelos links novos:** no desktop, as letras animadas cobriam os links do colofão (agora em camada própria); abrir `/#trabalho` de outro endereço parava longe da seção, porque os palcos crescem depois da hidratação (`HashArrival.tsx` realinha por até 2,5 s ou até o primeiro toque, tecla ou roda; recarregar e voltar não mudam).
+- **Ajustes:** `touch-action: manipulation` em links, botões, `summary` e `label`; `translate="no"` nos nomes das pessoas, na marca do 404 e nos `<code>`; espaço não separável em “Jose Vitor” nos parágrafos; dois espaços que faltavam em `/docs` e `/developers`; o recuo do sublinhado de `.text-link` muda sem transição, como já acontecia dentro dos capítulos.
+- **Fora, de propósito:** a animação do menu, o carregamento imediato dos retratos, o FAQ na URL, `overscroll-behavior` na página e as regras de texto próprias do inglês (maiúsculas em títulos e números em algarismos).
 
 ## 29/11/2026 — Node fixo e Speed Insights
 

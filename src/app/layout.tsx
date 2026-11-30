@@ -12,7 +12,7 @@ const bodyFont = localFont({ src: '../../public/fonts/source-sans-3-latin-wght-n
 const siteUrl = process.env.SITE_URL || 'https://landing-codice.vercel.app';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: landing.title, template: '%s — Codice' },
+  title: { default: landing.title, template: '%s | Codice' },
   description: landing.description,
   authors: [{ name: 'Codice' }],
   creator: 'Codice',

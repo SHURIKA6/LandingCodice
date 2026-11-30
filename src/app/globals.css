@@ -48,6 +48,7 @@
   img{display:block;max-width:100%;height:auto}
   svg{flex-shrink:0}
   button,a,summary{-webkit-user-select:none;user-select:none}
+  a,button,summary,label{touch-action:manipulation}
   a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:6px}
   main:focus{outline:none}
 }
@@ -74,6 +75,8 @@
 }
 .founder-contact small{-webkit-user-select:text;user-select:text}
 section[id]{scroll-margin-top:100px}
+/* Reading pages: what the keyboard reaches going upwards stops below the fixed header. */
+html:has(.reading-page){scroll-padding-top:calc(var(--header) + 16px)}
 /* Solid by default. Only the top of the page, set by script, lets the opening show through. */
 html[data-hero-over="true"] .site-header{background:transparent;border-bottom-color:transparent}
 .header-cta{display:inline-flex;align-items:center;gap:26px;font-size:14px;font-weight:600;min-height:44px}

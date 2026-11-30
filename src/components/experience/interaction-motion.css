@@ -36,7 +36,7 @@
 .colophon > a:is(:hover, :focus-visible) > .arrow {
   translate: var(--arrow-nudge);
 }
-.text-link { transition: text-decoration-color 180ms, text-underline-offset 180ms; }
+.text-link { transition: text-decoration-color 180ms; }
 .text-link:is(:hover, :focus-visible) { text-underline-offset: 8px; }
 /* Focus resolves supporting feedback immediately, including CSS transitions
    created after the chapter's focusin handler has cancelled its WAAPI work. */
