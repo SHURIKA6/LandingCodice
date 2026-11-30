@@ -1,9 +1,11 @@
-const CONTACTS = [
-  { name: 'Fernando Riad', phone: '+55 (66) 99935-6646', whatsapp: 'https://wa.me/5566999356646', github: 'https://github.com/SHURIKA6' },
-  { name: 'Eduardo Gobatto', phone: '+55 (66) 8418-4488', whatsapp: 'https://wa.me/556684184488', github: 'https://github.com/Edu4rdo-Gobatto' },
-  { name: 'Victor Rafael', phone: '+55 (66) 9959-8519', whatsapp: 'https://wa.me/556699598519', github: 'https://github.com/vict0r-rafael' },
-  { name: 'Jose Vitor', phone: '+55 (66) 8106-3600', whatsapp: 'https://wa.me/556681063600', github: 'https://github.com/JoseVitor-net' },
-];
+import { siteContent } from '../data/site.ts';
+
+const CONTACTS = siteContent.founders.map(founder => ({
+  name: founder.name,
+  phone: founder.phoneLabel,
+  whatsapp: `https://wa.me/${founder.whatsappNumber}`,
+  github: founder.githubHref,
+}));
 
 const TOOLS = [
   {

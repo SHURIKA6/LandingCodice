@@ -2,7 +2,7 @@
 
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { m, useInView, useScroll, useTransform } from 'framer-motion';
 import { useMotionMode } from './useMotionMode';
 
 /**
@@ -19,7 +19,7 @@ export function OpeningBackdrop({ children }: { children: ReactNode }) {
   const y = useTransform(scrollYProgress, [0, 1], [0, mode === 'desktop' ? 48 : 24]);
   const moving = inView && (mode === 'desktop' || mode === 'mobile-flow');
 
-  return <motion.div ref={backdrop} className="opening-backdrop absolute inset-0" data-motion={moving} style={moving ? { y } : undefined}>
+  return <m.div ref={backdrop} className="opening-backdrop absolute inset-0" data-motion={moving} style={moving ? { y } : undefined}>
     {children}
-  </motion.div>;
+  </m.div>;
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { m, useScroll, useSpring } from 'framer-motion';
 import { landing } from '../../data/landing';
 import { Arrow } from './Arrow';
 import { useMotionMode } from './useMotionMode';
@@ -145,6 +145,6 @@ export function Header() {
         <nav className="fixed inset-x-0 top-[var(--site-header-height,80px)] max-h-[calc(100svh-var(--site-header-height,80px))] overflow-y-auto overscroll-contain border-b border-b-line bg-paper px-10 pt-3 pb-8 min-[1201px]:px-[max(56px,calc((100%-1200px)/2))] max-md:top-[var(--site-header-height,72px)] max-md:max-h-[calc(100svh-var(--site-header-height,72px))] max-md:px-5 [box-shadow:0_20px_60px_#14203316]" aria-label={navigationLabel} data-lenis-prevent onClick={event => { if ((event.target as HTMLElement).closest('a') && menu.current) menu.current.open = false; }}><span className="menu-panel-surface" aria-hidden="true" />{menuLinks.map(link => <a key={link.href} href={link.href} className={menuLinkClass}><span className="menu-label-clip"><span className="menu-label">{link.label}</span></span><Arrow /></a>)}<p className="mt-7 text-[13px] text-quiet">{landing.menuNote}</p></nav>
       </details>
     </div>
-    {showProgress && <motion.span className="header-progress" aria-hidden="true" style={{ scaleX: progress }} />}
+    {showProgress && <m.span className="header-progress" aria-hidden="true" style={{ scaleX: progress }} />}
   </header>;
 }

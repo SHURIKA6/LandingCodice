@@ -2,7 +2,7 @@
 
 import { Children, cloneElement, isValidElement, useRef } from 'react';
 import type { ReactNode } from 'react';
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { m, useInView, useScroll, useTransform } from 'framer-motion';
 import type { MotionStyle } from 'framer-motion';
 import { useMotionMode } from './useMotionMode';
 import { usePointerMotion } from './usePointerMotion';
@@ -39,12 +39,12 @@ export function ScrollFrame({ children, kind = 'project' }: { children: ReactNod
         : child))
     : children;
   return <div ref={frame} className="scroll-frame" data-kind={kind} data-scroll-motion={mode !== 'static'} data-motion-mode={mode} data-frame-visible={active}>
-    <motion.div className="scroll-frame-tilt" style={mode !== 'desktop' ? undefined : { rotateX: tiltX, rotateY: tiltY }}>
-    <motion.div className="scroll-frame-surface" style={mode === 'static' ? undefined : {
+    <m.div className="scroll-frame-tilt" style={mode !== 'desktop' ? undefined : { rotateX: tiltX, rotateY: tiltY }}>
+    <m.div className="scroll-frame-surface" style={mode === 'static' ? undefined : {
       x, y, scale, rotate, '--project-pan-y': panY, '--project-pan-scale': panScale, '--browser-bar-y': barY, willChange: active ? 'transform' : undefined,
     } as MotionStyle}>
       {media}
-    </motion.div>
-    </motion.div>
+    </m.div>
+    </m.div>
   </div>;
 }

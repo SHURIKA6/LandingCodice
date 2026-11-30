@@ -57,5 +57,4 @@ Proveniência registrada em `public/services/manifest.json` (schemaVersion 1), c
 
 ### Atualização da mídia de Victor (23/10/2026)
 
-A captura do painel "Site profissional" foi trocada de `treino` (GitHub Pages) para `Projeto-e-commerce` (página do repositório). Arquivo: `public/services/panel-site--projeto-e-commerce.png` (1600×1000, sha256 `cf5ce1c0ed8524fad4eaf976ea31b576a6e9a67a5e42b476a68da829cd35d6ba`). A captura anterior do `treino` foi removida; proveniência atualizada em `public/services/manifest.json`.<|end|><|start|>write to=assistant<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="path">
-docs/servicos-socios-2026-10-23/verification.md
+A captura do painel "Site profissional" foi trocada de `treino` (GitHub Pages) para `Projeto-e-commerce` (página do repositório). Arquivo: `public/services/panel-site--projeto-e-commerce.png` (1600×1000, sha256 `cf5ce1c0ed8524fad4eaf976ea31b576a6e9a67a5e42b476a68da829cd35d6ba`). A captura anterior do `treino` foi removida; proveniência atualizada em `public/services/manifest.json`.

@@ -2,9 +2,10 @@
 
 import { useEffect } from 'react';
 import Lenis from 'lenis';
-import { MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import { shouldCancelWhenHidden } from './motionVisibility';
 import { registerScrollEngine } from './scrollEngine';
+import { LargeTextManager } from './LargeTextManager';
 import 'lenis/dist/lenis.css';
 
 export function SmoothExperience({ children }: { children: React.ReactNode }) {
@@ -52,5 +53,5 @@ export function SmoothExperience({ children }: { children: React.ReactNode }) {
     document.addEventListener('visibilitychange', visibility);
     return () => { stop(); preference.removeEventListener('change', start); document.removeEventListener('visibilitychange', visibility); document.documentElement.removeAttribute('data-motion-paused'); };
   }, []);
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return <LazyMotion features={domAnimation} strict><MotionConfig reducedMotion="user"><LargeTextManager />{children}</MotionConfig></LazyMotion>;
 }

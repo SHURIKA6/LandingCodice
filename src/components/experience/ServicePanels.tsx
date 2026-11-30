@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
+import { m, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import type { MotionValue } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { useMotionMode } from './useMotionMode';
@@ -14,15 +14,13 @@ import { services, servicesClosing } from '../../data/services';
 import type { ServicePanel } from '../../data/services';
 import './service-panels.css';
 
-/** flow: the reading list (server HTML, reduced motion, enlarged text, landscape); desktop: the 500vh
- *  fade-through; story: phones in portrait, where the services change with the scroll the way the
+/** flow: the reading list (server HTML, reduced motion, enlarged text, landscape); desktop: the 400vh
+ *  crossfade; story: phones in portrait, where the services change with the scroll the way the
  *  portraits of #a-gente do (owner, 06/11/2026). */
 type Stage = 'flow' | 'desktop' | 'story';
 
 const STOP_COUNT = services.length + 1; // desktop: panels + closing stop
 const CLOSING = services.length;
-/** The phone stage replays the portraits' own transition (mobilePortraitMotion.ts): one hold per service. */
-const STORY_SHARED = services.length === teamMembers.length;
 
 /** The stop whose layer is the visible one at this stage progress (panels fade through, never overlap). */
 const stopAt = (progress: number) => Math.min(CLOSING, Math.max(0, Math.floor(progress * STOP_COUNT)));
@@ -47,8 +45,9 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
   const total = STOP_COUNT;
   const start = index / total;
   const end = (index + 1) / total;
-  const enterEnd = start + (end - start) * 0.26;
-  const exitStart = start + (end - start) * 0.74;
+  // Softer crossfade (30/11/2026): longer overlap shrinks the dark void between stops.
+  const enterEnd = start + (end - start) * 0.4;
+  const exitStart = start + (end - start) * 0.6;
   const dir = service.side === 'left' ? -1 : 1;
 
   const first = index === 0;
@@ -65,7 +64,8 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
   const textOpacity = useTransform(progress, [start, enterEnd, exitStart, end], [opacityIn, 1, 1, 0]);
 
   // Phones: the capture travels like a portrait, the words like a name inside its mask.
-  const pose = useTransform(storyProgress, value => getMobileStoryFrame(value).panels[index]);
+  // Resilient to any service count (30/11/2026): poses use services.length, not the team size.
+  const pose = useTransform(storyProgress, value => getMobileStoryFrame(value, services.length).panels[index]);
   const storyX = useTransform(pose, value => `${value.xPercent}%`);
   const storyY = useTransform(pose, value => `${value.yPercent}%`);
   const storyScale = useTransform(pose, value => value.scale);
@@ -78,14 +78,14 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
   const desktop = stage === 'desktop';
   const story = stage === 'story';
   return (
-    <motion.article className="service-panel" data-side={service.side} data-stop={index} data-active={active}
+    <m.article className="service-panel" data-side={service.side} data-stop={index} data-active={active}
       aria-labelledby={`service-${service.id}`} style={desktop ? { opacity, x: 0 } : story ? { zIndex } : undefined}>
-      <motion.div className="service-panel-media" data-photo={service.image ? service.id : undefined}
+      <m.div className="service-panel-media" data-photo={service.image ? service.id : undefined}
         style={desktop ? { x: mediaX, scale: mediaScale } : story ? { x: storyX, y: storyY, scale: storyScale, rotate: storyRotate, opacity: storyOpacity } : undefined}>
         <img src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} loading="lazy" decoding="async" draggable={false} />
-      </motion.div>
+      </m.div>
       <div className="service-panel-copy-mask">
-        <motion.div className="service-panel-body" style={desktop ? { x: textX, y: textY, opacity: textOpacity } : story ? { y: copyY, opacity: copyOpacity } : undefined}>
+        <m.div className="service-panel-body" style={desktop ? { x: textX, y: textY, opacity: textOpacity } : story ? { y: copyY, opacity: copyOpacity } : undefined}>
           <h3 id={`service-${service.id}`} className="service-panel-kicker">{service.kicker}</h3>
           <p className="service-panel-phrase">{service.phrase}</p>
           <p className="service-panel-signature"><img src={member.portrait.src} alt="" width={44} height={44} loading="lazy" decoding="async" />{member.name}</p>
@@ -98,9 +98,9 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
           <a className="text-link service-panel-repo" href={repository.url} target="_blank" rel="noopener noreferrer">
             Ver no GitHub<Arrow direction="external" /><span className="sr-only"> o repositório {repository.repo} (abre em outra aba)</span>
           </a> */}
-        </motion.div>
+        </m.div>
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -108,17 +108,17 @@ function ServiceClosing({ progress, enhanced, active }: { progress: MotionValue<
   const start = services.length / STOP_COUNT;
   const opacity = useTransform(progress, [start, start + 0.1, 1], [0, 1, 1]);
   return (
-    <motion.div className="service-panels-closing" data-stop={CLOSING} data-active={active} style={enhanced ? { opacity } : undefined}>
+    <m.div className="service-panels-closing" data-stop={CLOSING} data-active={active} style={enhanced ? { opacity } : undefined}>
       <p className="service-panels-closing-phrase">{servicesClosing}</p>
       <a className="text-link service-panels-closing-link" href="#trabalho">Por que sob medida<Arrow /></a>
-    </motion.div>
+    </m.div>
   );
 }
 
 /** The portraits' stepper, drawn for the services: one stop per service, filled by the scroll. */
 function ServiceProgress({ progress, active }: { progress: MotionValue<number>; active: number }) {
   return <div className="service-progress" aria-hidden="true">
-    <div className="service-progress-track"><motion.span style={{ scaleX: progress }} /></div>
+    <div className="service-progress-track"><m.span style={{ scaleX: progress }} /></div>
     <div className="service-progress-stops">{services.map((service, index) => <span key={service.id} data-reached={active >= index} />)}</div>
   </div>;
 }
@@ -134,9 +134,10 @@ export function ServicePanels({ heading }: { heading: ReactNode }) {
   const [header, setHeader] = useState(72);
   const [storyFits, setStoryFits] = useState(true);
   // Enlarged text needs the reading flow: a pinned stage would clip it.
+  // Resilient to any service count: the story stage no longer requires services === team.
   const stage: Stage = largeText ? 'flow'
     : mode === 'desktop' ? 'desktop'
-      : mode === 'mobile-story' && STORY_SHARED && storyFits ? 'story' : 'flow';
+      : mode === 'mobile-story' && storyFits ? 'story' : 'flow';
   const enhanced = stage === 'desktop';
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] });
   // Like the portraits: the phone stage starts when its track reaches the bottom of the header.
@@ -161,7 +162,7 @@ export function ServicePanels({ heading }: { heading: ReactNode }) {
   }, [release]);
   const syncStory = useCallback((value: number) => {
     if (stageRef.current !== 'story') return;
-    const stop = getMobileStoryFrame(value).activeIndex;
+    const stop = getMobileStoryFrame(value, services.length).activeIndex;
     setActive(stop); release(stop);
   }, [release]);
   useMotionValueEvent(scrollYProgress, 'change', syncDesktop);
@@ -230,7 +231,7 @@ export function ServicePanels({ heading }: { heading: ReactNode }) {
         const node = track.current;
         if (!node || stop >= services.length) return;
         const top = node.getBoundingClientRect().top + scrollY - header;
-        target = top + Math.max(0, node.offsetHeight - (innerHeight - header)) * mobileStoryStops()[stop];
+        target = top + Math.max(0, node.offsetHeight - (innerHeight - header)) * mobileStoryStops(services.length)[stop];
       } else {
         const top = root.getBoundingClientRect().top + scrollY;
         target = top + Math.max(0, root.offsetHeight - innerHeight) * restingProgress(stop);

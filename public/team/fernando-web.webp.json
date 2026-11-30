@@ -1,0 +1,22 @@
+{
+  "createdAtUtc": "2026-11-30T21:51:53Z",
+  "source": {
+    "path": "public/team/fernando.jpg",
+    "width": 460,
+    "height": 460,
+    "bytes": 22322,
+    "sha256": "2f6009e80cec8768c340907245ada145ae6f4f98fb5fe2ce1bf3c0684a006408"
+  },
+  "derivative": {
+    "path": "public/team/fernando-web.webp",
+    "width": 460,
+    "height": 460,
+    "bytes": 22160,
+    "sha256": "f90a49e20430a608932311046c85f2da40bb0c4fdb9ba6d92982c9549d884878"
+  },
+  "transformations": [
+    "WebP quality 90, compression level 6, preset picture (FFmpeg libwebp)",
+    "no crop, retouching or AI"
+  ],
+  "originalBytesPreserved": true
+}

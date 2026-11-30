@@ -2,30 +2,18 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ComponentType } from 'react';
-import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
-import type { MotionValue } from 'framer-motion';
+import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { teamMembers } from '../../data/team';
-import { Arrow } from './Arrow';
 import { PersonCard } from './PersonCard';
 import { mobileStoryStops, getMobileStoryFrame } from './mobilePortraitMotion';
 import { useMotionMode } from './useMotionMode';
 import type { MotionMode } from './useMotionMode';
+import { useLargeText } from './useLargeText';
 import type { PortraitSceneProps } from './PortraitScene';
 import { usePointerMotion } from './usePointerMotion';
 import './mobile-hero.css';
 
 const portraits = teamMembers.map(member => member.portrait.src);
-
-function PortraitProgress({ progress, active }: { progress: MotionValue<number>; active: number }) {
-  return <div className="portrait-progress mb-5 w-[260px] max-w-[30%]" aria-hidden="true">
-    <div className="portrait-progress-rail"><div className="portrait-progress-track h-0.5 overflow-hidden bg-line [&>span]:block [&>span]:h-full [&>span]:origin-left [&>span]:bg-blue"><motion.span style={{ scaleX: progress }} /></div>
-      <div className="portrait-progress-stops">{teamMembers.map((member, index) => <span key={member.id} data-reached={active >= index} data-active={active === index} />)}</div>
-    </div>
-    <div className="portrait-progress-caption"><div className="portrait-progress-names mt-2 flex justify-between gap-3 text-[10px] tracking-[.015em] text-quiet">{teamMembers.map((member, index) => <span key={member.id} data-active={active === index}>{member.firstName}</span>)}</div>
-      <span className="portrait-counter"><span className="portrait-counter-mask"><span className="portrait-counter-roll" style={{ transform: `translateY(-${active * 100}%)` }}>{teamMembers.map((member, index) => <span key={member.id}>{String(index + 1).padStart(2, '0')}</span>)}</span></span><span> / {String(teamMembers.length).padStart(2, '0')}</span></span>
-    </div>
-  </div>;
-}
 
 export function Hero() {
   const hero = useRef<HTMLElement>(null);
@@ -39,7 +27,7 @@ export function Hero() {
   const [photoFailed, setPhotoFailed] = useState(false);
   const [loaded, setLoaded] = useState<ReadonlySet<number>>(() => new Set());
   const [storyFits, setStoryFits] = useState(true);
-  const [textEnlarged, setTextEnlarged] = useState(false);
+  const textEnlarged = useLargeText();
   const baseMode = useMotionMode({ sceneFailed: failed });
   const mode = textEnlarged && baseMode === 'desktop' ? 'static'
     : baseMode === 'mobile-story' && (loaded.size < teamMembers.length || photoFailed || !storyFits) ? 'mobile-flow' : baseMode;
@@ -51,8 +39,6 @@ export function Hero() {
   const pointer = usePointerMotion(stage, enhanced);
   const { scrollYProgress: desktopProgress } = useScroll({ target: hero, offset: ['start start', 'end end'] });
   const { scrollYProgress: mobileProgress } = useScroll({ target: story, offset: [headerHeight === 80 ? 'start 80px' : 'start 72px', 'end end'] });
-  const progress = mode === 'mobile-story' ? mobileProgress : desktopProgress;
-  const projectArrowY = useTransform(progress, [0, 1], [0, 10]);
   const updateActive = useCallback((index: number) => {
     // Motion samples scroll on the next frame, after the native scroll listener.
     // Keep the reading anchor in sync with the person that actually settled.
@@ -84,37 +70,18 @@ export function Hero() {
     if (mode === 'mobile-story') updateActive(getMobileStoryFrame(value).activeIndex);
   });
 
+  // The global LargeTextManager owns data-large-text; here only decide whether the
+  // phone stage still fits (short viewports fall back to the reading flow).
   useLayoutEffect(() => {
     const root = hero.current;
     if (!root) return;
-    const measure = () => {
-      const kicker = root.querySelector<HTMLElement>('.person-kicker');
-      if (!kicker) return;
-      const style = getComputedStyle(kicker);
-      const authoredSize = parseFloat(style.getPropertyValue('--person-kicker-size'));
-      const largeText = parseFloat(style.fontSize) > authoredSize * 1.25;
-      document.documentElement.toggleAttribute('data-large-text', largeText);
-      setTextEnlarged(largeText);
-      setStoryFits(!largeText && root.clientWidth > 0 && innerHeight >= 560);
+    const updateFits = () => {
+      setStoryFits(!textEnlarged && root.clientWidth > 0 && innerHeight >= 560);
     };
-    // Text enlargement changes the observed name layout when flow is enabled.
-    // Measure outside observer delivery so WebKit can finish the current layout
-    // without reporting a resize loop. This schedules work only on resize.
-    let measureFrame = 0;
-    const scheduleMeasure = () => {
-      if (measureFrame) return;
-      measureFrame = requestAnimationFrame(() => { measureFrame = 0; measure(); });
-    };
-    const observer = new ResizeObserver(scheduleMeasure);
-    root.querySelectorAll('.person-kicker, .person-name').forEach(node => observer.observe(node));
-    window.addEventListener('resize', scheduleMeasure, { passive: true });
-    measure();
-    return () => {
-      observer.disconnect(); cancelAnimationFrame(measureFrame);
-      window.removeEventListener('resize', scheduleMeasure);
-      document.documentElement.removeAttribute('data-large-text');
-    };
-  }, [mode]);
+    updateFits();
+    window.addEventListener('resize', updateFits, { passive: true });
+    return () => window.removeEventListener('resize', updateFits);
+  }, [mode, textEnlarged]);
   useEffect(() => {
     const header = document.querySelector('.site-header');
     const resize = () => {
@@ -172,9 +139,20 @@ export function Hero() {
   const sceneError = useCallback(() => { setReady(false); setFailed(true); }, []);
   useEffect(() => {
     if (!enhanced) return;
+    const root = hero.current;
+    if (!root) return;
     let current = true;
-    import('./PortraitScene').then(module => { if (current) setScene(() => module.default); }).catch(() => { if (current) sceneError(); });
-    return () => { current = false; };
+    const load = () => {
+      import('./PortraitScene').then(module => { if (current) setScene(() => module.default); }).catch(() => { if (current) sceneError(); });
+    };
+    // Three.js (~150KB gzip) only travels the network when the visitor nears #a-gente,
+    // instead of competing with the opening's LCP on hydration.
+    if (!('IntersectionObserver' in window)) { load(); return () => { current = false; }; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { load(); observer.disconnect(); }
+    }, { rootMargin: '400px 0px' });
+    observer.observe(root);
+    return () => { current = false; observer.disconnect(); };
   }, [enhanced, sceneError]);
 
   return <section ref={hero} className="people-hero relative pt-[80px] [--person-kicker-size:14px]" id="a-gente" aria-label="A gente"
@@ -186,8 +164,6 @@ export function Hero() {
         </div>
           {enhanced && Scene && <div className="scene-container pointer-events-none absolute top-1/2 right-0 aspect-square w-[min(39.5%,460px)] [transform:translateY(-50%)]"><div className="scene-parallax h-full w-full"><Scene portraits={portraits} progress={desktopProgress} pointerX={pointer.x} pointerY={pointer.y} onReady={sceneReady} onError={sceneError} /></div></div>}
         </div>
-        {(enhanced || mode === 'mobile-story') && <PortraitProgress progress={progress} active={active} />}
-        <div className="hero-bottom flex items-center justify-between gap-6 border-t border-t-line pt-5"><a className="hero-project-link inline-flex min-h-11 items-center gap-8 text-[14px] font-semibold hover:text-blue [&_svg]:size-[22px]" href="#servico">Conheça o que fazemos <motion.span className="hero-project-arrow" aria-hidden="true" style={mode === 'static' ? undefined : { y: projectArrowY }}><Arrow direction="down" /></motion.span></a></div>
       </div></div>
     </div>
   </section>;

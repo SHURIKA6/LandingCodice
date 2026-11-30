@@ -1,0 +1,22 @@
+{
+  "createdAtUtc": "2026-11-30T21:51:53Z",
+  "source": {
+    "path": "public/team/eduardo.jpg",
+    "width": 460,
+    "height": 460,
+    "bytes": 18468,
+    "sha256": "84e3fbd2301240c668f1fcfe6d6cafb303de2547fbff8b7618d8ca4fcf2bbb03"
+  },
+  "derivative": {
+    "path": "public/team/eduardo-web.webp",
+    "width": 460,
+    "height": 460,
+    "bytes": 17792,
+    "sha256": "4f9120fa73778b33a61e6701df6b2db5b6982e1aa8272eb5be21df562a0f87a0"
+  },
+  "transformations": [
+    "WebP quality 90, compression level 6, preset picture (FFmpeg libwebp)",
+    "no crop, retouching or AI"
+  ],
+  "originalBytesPreserved": true
+}

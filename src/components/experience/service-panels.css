@@ -107,7 +107,7 @@
 }
 
 /* Enhanced (desktop, pinned) layout. */
-.service-panels[data-enhanced="true"] .service-panels-track { height: 500vh; }
+.service-panels[data-enhanced="true"] .service-panels-track { height: 400vh; }
 
 .service-panels[data-enhanced="true"] .service-panels-viewport {
   position: sticky;

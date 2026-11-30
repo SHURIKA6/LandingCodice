@@ -11,16 +11,10 @@
   75% { transform: translate3d(-3%, 5%, 0) rotate(-9deg) scale(.97); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-sculpture-float { animation: sculpture-float 7s ease-in-out 1.6s infinite; }
+  .hero-sculpture-float { animation: sculpture-float 7s ease-in-out 1.2s infinite; }
   html[data-motion-paused] .hero-sculpture-float { animation-play-state: paused; }
   html[data-large-text] .hero-sculpture-float { animation: none; }
-  .opening:has(.sculpture-pause input:checked) .hero-sculpture-float { animation-play-state: paused; }
 }
-/* The loop's own control: its box, colours and hover are utilities in Opening.tsx; the focus ring
-   stays here because it depends on :has(). */
-.sculpture-pause:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
-.sculpture-pause input:checked + .sculpture-pause-icon { width: 0; height: 0; border-block: 7px solid transparent; border-inline: 11px solid transparent; border-inline-width: 11px 0; border-left-color: currentColor; }
-html[data-large-text] .sculpture-pause { display: none; }
 /* Owner, 28/11/2026: the silver C comes from the left, the blue C from the right, and they join
    ("Longa, de fora da área"; then "quero eles saindo das bordas"). The two letters are layers cut from
    the artwork (HeroSculpture.tsx); each has a gap where the other passed in front of it, visible in

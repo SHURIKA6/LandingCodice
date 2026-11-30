@@ -1,0 +1,301 @@
+{
+  "titulo": "Limpeza de UI, performance, arquitetura e refino — Landing Codice (30/11/2026)",
+  "data": "2026-11-30",
+  "contexto": {
+    "projeto": "Landing da Codice (Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4 + Lenis + Framer Motion + Three.js)",
+    "ler_antes": [
+      "AGENTS.md",
+      "PRODUCT.md",
+      "DESIGN.md",
+      "src/app/page.tsx",
+      "src/app/globals.css"
+    ],
+    "observacao": "Seguir estritamente os contratos vigentes em AGENTS.md. Antes de alterar qualquer interface, consultar também as skills globais de design se disponíveis."
+  },
+  "objetivo_geral": "Executar a limpeza visual solicitada pelo dono na abertura (#inicio) e na seção da equipe (#a-gente), melhorar performance real (LCP e JS inicial), remover código morto/duplicado e refinar UX, SEO e consistência de dados sem quebrar acessibilidade, fallback sem JS ou movimento reduzido.",
+  "tarefas": [
+    {
+      "id": 1,
+      "categoria": "limpeza_ui",
+      "secao": "#inicio (abertura)",
+      "titulo": "Remover botão de pausar a animação da logo",
+      "pedido_original": "Aquele que para a animação do logo, não deve existir.",
+      "arquivos": [
+        "src/components/experience/Opening.tsx",
+        "src/components/experience/hero-sculpture.css"
+      ],
+      "acoes": [
+        "Remover o componente SculpturePause e suas renderizações em Opening.tsx.",
+        "Remover as regras CSS .sculpture-pause e .opening:has(.sculpture-pause input:checked) em hero-sculpture.css.",
+        "Manter intacta a pausa automática via prefers-reduced-motion: reduce, html[data-large-text] e html[data-motion-paused] (aba oculta)."
+      ]
+    },
+    {
+      "id": 2,
+      "categoria": "limpeza_ui",
+      "secao": "#inicio (abertura)",
+      "titulo": "Remover link 'Ver soluções'",
+      "pedido_original": "O campo de texto/link: \"Ver soluções\";",
+      "arquivos": [
+        "src/components/experience/Opening.tsx",
+        "src/data/opening.ts"
+      ],
+      "acoes": [
+        "Remover o bloco .opening-actions (e o link 'Ver soluções') de Opening.tsx.",
+        "Remover a propriedade secondary não utilizada em src/data/opening.ts.",
+        "Conferir o alinhamento vertical da coluna de texto na abertura em desktop e mobile após a remoção."
+      ]
+    },
+    {
+      "id": 3,
+      "categoria": "limpeza_ui",
+      "secao": "#a-gente (equipe)",
+      "titulo": "Remover barra de progresso / stepper da equipe",
+      "pedido_original": "A scroll bar da equipe;",
+      "arquivos": [
+        "src/components/experience/Hero.tsx",
+        "src/app/globals.css",
+        "src/components/experience/mobile-hero.css"
+      ],
+      "acoes": [
+        "Remover o componente PortraitProgress e sua renderização em Hero.tsx.",
+        "Remover as regras CSS órfãs .portrait-progress* em globals.css e mobile-hero.css.",
+        "Garantir que a troca dos 4 sócios pelo scroll (desktop Three.js e mobile-story) continue funcionando normalmente."
+      ]
+    },
+    {
+      "id": 4,
+      "categoria": "limpeza_ui",
+      "secao": "#a-gente (equipe)",
+      "titulo": "Remover botão/link 'Conheça o que fazemos'",
+      "pedido_original": "E o botão/link \"Conheça o que fazemos\";",
+      "arquivos": [
+        "src/components/experience/Hero.tsx",
+        "src/app/globals.css",
+        "src/components/experience/mobile-hero.css"
+      ],
+      "acoes": [
+        "Remover o bloco .hero-bottom e o link .hero-project-link ('Conheça o que fazemos') de Hero.tsx.",
+        "Remover projectArrowY e o import não utilizado de Arrow em Hero.tsx.",
+        "Remover regras CSS órfãs de .hero-bottom e .hero-project-link em globals.css e mobile-hero.css.",
+        "Aproveitar a altura útil liberada no palco sticky de #a-gente para manter retratos e nomes bem centralizados."
+      ]
+    },
+    {
+      "id": 5,
+      "categoria": "performance",
+      "secao": "#inicio (abertura)",
+      "titulo": "Melhorar LCP e carregamento da escultura",
+      "arquivos": [
+        "src/components/experience/HeroSculpture.tsx",
+        "src/components/experience/opening.css",
+        "src/components/experience/hero-sculpture.css"
+      ],
+      "acoes": [
+        "Avaliar e reduzir o atraso de LCP causado pelo tempo de encaixe da escultura (hoje 1.4s com .hero-sculpture-rest oculto até o fim), ajustando duração/timing sem perder a fluidez do efeito líquido.",
+        "Evitar disparar downloads eager das 4 imagens parciais (left/right solid e liquid) quando prefers-reduced-motion: reduce estiver ativo."
+      ]
+    },
+    {
+      "id": 6,
+      "categoria": "performance",
+      "secao": "#a-gente (equipe)",
+      "titulo": "Adiar importação dinâmica do Three.js (PortraitScene)",
+      "arquivos": [
+        "src/components/experience/Hero.tsx"
+      ],
+      "acoes": [
+        "Carregar import('./PortraitScene') apenas quando o usuário se aproximar da seção #a-gente (usando IntersectionObserver com rootMargin generoso, ex.: '400px 0px'), em vez de baixar Three.js imediatamente na hidratação inicial."
+      ]
+    },
+    {
+      "id": 7,
+      "categoria": "performance",
+      "secao": "Global",
+      "titulo": "Migrar Framer Motion para LazyMotion",
+      "arquivos": [
+        "src/components/experience/SmoothExperience.tsx",
+        "src/components/experience/*.tsx"
+      ],
+      "acoes": [
+        "Envolver a aplicação em <LazyMotion features={domAnimation} strict> (ou domMax apenas se necessário) em SmoothExperience.tsx.",
+        "Substituir motion.* por m.* nos componentes client para reduzir o bundle JS inicial."
+      ]
+    },
+    {
+      "id": 8,
+      "categoria": "performance",
+      "secao": "#a-gente (equipe)",
+      "titulo": "Gerar derivados WebP para Fernando e Eduardo",
+      "arquivos": [
+        "public/team/",
+        "src/data/team.ts"
+      ],
+      "acoes": [
+        "Gerar derivados redimensionados/recodificados em WebP (fernando-web.webp e eduardo-web.webp) preservando os originais .jpg intactos, cada um com seu sidecar .webp.json (origem, bytes, hash SHA-256 e transformações), seguindo o padrão de victor-web.webp e jose-vitor-web.webp.",
+        "Atualizar src/data/team.ts para apontar para os novos WebP."
+      ]
+    },
+    {
+      "id": 9,
+      "categoria": "performance",
+      "secao": "#contato (rodapé)",
+      "titulo": "Evitar layout thrashing no hover do wordmark 'codice'",
+      "arquivos": [
+        "src/components/experience/MotionChapter.tsx"
+      ],
+      "acoes": [
+        "Cachear as posições (left/width) das letras de .footer-word em ResizeObserver/scroll em vez de chamar getBoundingClientRect() de todas as 6 letras a cada frame de pointermove."
+      ]
+    },
+    {
+      "id": 10,
+      "categoria": "arquitetura",
+      "secao": "Global / #trabalho / #pacote / #contato",
+      "titulo": "Limpar código morto comentado e CSS órfão",
+      "arquivos": [
+        "src/app/page.tsx",
+        "src/app/globals.css",
+        "src/components/experience/MotionChapter.tsx"
+      ],
+      "acoes": [
+        "Remover blocos comentados antigos de #trabalho (Corretor/Roger), #pacote (bloco do pacote antigo), .founders em #contato e imports/variáveis não usadas em page.tsx (ProjectStage, ScrollFrame, corretor, roger).",
+        "Remover seletores mortos (.package-grid, .package-details, --offer-progress, --inclusion-progress) de MotionChapter.tsx.",
+        "Remover regras CSS órfãs correspondentes em globals.css e chapter-choreography.css, preservando todos os estilos ativos e de fallback."
+      ]
+    },
+    {
+      "id": 11,
+      "categoria": "arquitetura",
+      "secao": "Global",
+      "titulo": "Desacoplar detecção de data-large-text do Hero.tsx",
+      "arquivos": [
+        "src/components/experience/Hero.tsx",
+        "src/components/experience/SmoothExperience.tsx",
+        "src/components/experience/useLargeText.ts"
+      ],
+      "acoes": [
+        "Mover a medição de texto ampliado (que hoje seta document.documentElement[data-large-text] dentro de Hero.tsx) para um efeito/hook global independente da seção de equipe."
+      ]
+    },
+    {
+      "id": 12,
+      "categoria": "arquitetura",
+      "secao": "#contato (rodapé)",
+      "titulo": "Substituir mutação manual do DOM no wordmark 'codice'",
+      "arquivos": [
+        "src/components/experience/MotionChapter.tsx",
+        "src/app/page.tsx"
+      ],
+      "acoes": [
+        "Substituir o document.createElement / replaceWith em MotionChapter.tsx por renderização declarativa em React das letras .footer-letter / .footer-letter-ink, preservando aria-hidden='true', translate='no', fallback sem JS e o alinhamento com container-type: inline-size."
+      ]
+    },
+    {
+      "id": 13,
+      "categoria": "arquitetura",
+      "secao": "Dados / APIs / Agentes",
+      "titulo": "Fonte única de verdade para contatos e FAQ",
+      "arquivos": [
+        "src/data/faq.ts",
+        "src/data/site.ts",
+        "src/app/page.tsx",
+        "src/lib/mcp-handler.ts",
+        "src/lib/agent-markdown.ts"
+      ],
+      "acoes": [
+        "Extrair o array faq de src/app/page.tsx para src/data/faq.ts e reutilizá-lo no HTML, no JSON-LD FAQPage e em src/lib/agent-markdown.ts.",
+        "Fazer src/lib/mcp-handler.ts e src/lib/agent-markdown.ts lerem os contatos diretamente de siteContent.founders em src/data/site.ts, eliminando números hardcoded duplicados."
+      ]
+    },
+    {
+      "id": 14,
+      "categoria": "ux_conteudo",
+      "secao": "#servico (soluções)",
+      "titulo": "Refinar palco de Soluções",
+      "arquivos": [
+        "src/components/experience/ServicePanels.tsx",
+        "src/components/experience/service-panels.css",
+        "src/data/services.ts"
+      ],
+      "acoes": [
+        "Ajustar a altura do trilho desktop (de 500vh para ~400vh) e suavizar a transição entre paradas para reduzir o vazio escuro no fade-through.",
+        "Remover a trava rígida STORY_SHARED (services.length === teamMembers.length) tornando o palco mobile resiliente a qualquer quantidade de serviços."
+      ]
+    },
+    {
+      "id": 15,
+      "categoria": "ux_conteudo",
+      "secao": "#trabalho e #faq",
+      "titulo": "Refinar escaneabilidade no mobile e suavizar acordeão do FAQ",
+      "arquivos": [
+        "src/app/page.tsx",
+        "src/app/globals.css"
+      ],
+      "acoes": [
+        "Melhorar a separação visual entre os 4 itens de #trabalho no mobile sem transformar em cards.",
+        "Adicionar progressive enhancement em CSS puro (::details-content / interpolate-size: allow-keywords) para suavizar abertura/fechamento do <details name='faq'> em navegadores compatíveis, mantendo o funcionamento nativo sem JS."
+      ]
+    },
+    {
+      "id": 16,
+      "categoria": "seo_docs",
+      "secao": "SEO e Documentação",
+      "titulo": "Consolidar JSON-LD e corrigir artefato em doc",
+      "arquivos": [
+        "src/app/page.tsx",
+        "docs/servicos-socios-2026-10-23/README.md"
+      ],
+      "acoes": [
+        "Unificar Organization e ProfessionalService no JSON-LD usando @graph com @id compartilhado.",
+        "Remover o trecho residual de tool-call no final da linha 60-61 de docs/servicos-socios-2026-10-23/README.md."
+      ]
+    }
+  ],
+  "decisoes_pendentes_nao_executar_sem_confirmar": [
+    "Foto real da equipe na abertura (openingPhoto em src/data/opening.ts): aguarda envio do dono.",
+    "Texto de escopo (scope) do painel Consultoria em src/data/services.ts: não inventar fatos não documentados.",
+    "Grafia 'Jose' vs 'José' em src/data/team.ts e src/data/site.ts.",
+    "Quantidade de contatos públicos (2 ou 4 WhatsApps) nas superfícies para máquinas (/api/contacts, MCP, agent-markdown).",
+    "Manter ou renomear a âncora #pacote (hoje aponta para a seção de processo).",
+    "Consolidação do histórico antigo de README.md / PRODUCT.md / DESIGN.md em arquivo separado."
+  ],
+  "restricoes": [
+    "Preservar literalmente os números de WhatsApp em src/data/site.ts (Fernando 5566999356646, Eduardo 556684184488, Victor 556699598519, Jose Vitor 556681063600) — nunca adicionar ou inferir dígitos.",
+    "Não alterar a oferta comercial em src/data/offer.ts nem os originais em public/team/, public/brand/ e public/services/.",
+    "Manter 100% funcional: movimento reduzido (prefers-reduced-motion), ausência de JavaScript, texto ampliado (data-large-text), foco visível e navegação por teclado.",
+    "Registrar as decisões executadas em um bloco datado de 30/11/2026 no topo de AGENTS.md.",
+    "Não salvar relatórios de QA, capturas, JSONs de teste ou logs em docs/ ou no repositório (usar pasta temporária do sistema e reportar resultados somente no chat).",
+    "Não fazer commit nem push sem pedido explícito do usuário (push em main publica em produção na Vercel)."
+  ],
+  "verificacao": {
+    "comandos": [
+      "npm run typecheck",
+      "npm run build",
+      "node --experimental-strip-types --test scripts/portrait-motion.test.mjs",
+      "node --experimental-strip-types --test scripts/mobile-portrait-motion.test.mjs",
+      "node --experimental-strip-types --test scripts/motion-visibility.test.mjs",
+      "node --experimental-strip-types --test scripts/opening-state.test.mjs",
+      "node --experimental-strip-types --test scripts/styles.test.mjs",
+      "node --experimental-strip-types --test scripts/api-contracts.test.mjs",
+      "node --experimental-strip-types --test scripts/agent-readiness.test.mjs"
+    ],
+    "viewports": [
+      "360x640",
+      "390x844",
+      "430x932",
+      "1024x768",
+      "1366x768",
+      "1440x900",
+      "1920x1080"
+    ],
+    "checar": [
+      "Botão de pausa da logo, link 'Ver soluções', stepper/barra da equipe e link 'Conheça o que fazemos' não existem mais no DOM nem deixam espaço quebrado.",
+      "Abertura, Equipe, Soluções, Por que sob medida, Processo, FAQ e Contato continuam cabendo bem e sem overflow horizontal.",
+      "LCP da abertura melhorou e Three.js só carrega próximo de #a-gente.",
+      "Contatos de /api/contacts, /.well-known/mcp e Accept: text/markdown continuam íntegros e sem regressão.",
+      "Teclado, movimento reduzido, texto ampliado e navegação sem JavaScript passam sem erros de console."
+    ],
+    "servidor": "npm run dev -- --background (http://localhost:4321/)"
+  }
+}

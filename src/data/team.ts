@@ -20,7 +20,7 @@ export const teamMembers = [
     lastName: 'Riad',
     signature: 'Arquitetura e Design',
     portrait: {
-      src: '/team/fernando.jpg',
+      src: '/team/fernando-web.webp',
       alt: 'Retrato de Fernando Riad',
       width: 460,
       height: 460,
@@ -33,7 +33,7 @@ export const teamMembers = [
     lastName: 'Gobatto',
     signature: 'Engenharia e Produto',
     portrait: {
-      src: '/team/eduardo.jpg',
+      src: '/team/eduardo-web.webp',
       alt: 'Retrato de Eduardo Gobatto',
       width: 460,
       height: 460,

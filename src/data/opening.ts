@@ -10,7 +10,6 @@ export const openingContent = {
   headline: ['Tecnologia', 'feita por', 'gente.'],
   lede: 'Sites e sistemas sob medida, consultoria e manutenção de PCs, notebooks e redes para negócios de todo o Mato Grosso.',
   cta: { label: 'Vamos conversar no WhatsApp', href: landing.contactHref },
-  secondary: { label: 'Ver soluções', href: '#servico' },
 } as const;
 
 export type OpeningPhoto = {

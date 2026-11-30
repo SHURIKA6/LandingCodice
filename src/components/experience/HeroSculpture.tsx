@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useTransform } from 'framer-motion';
+import { m, useTransform } from 'framer-motion';
 import type { MotionValue } from 'framer-motion';
 import type { MotionMode } from './useMotionMode';
 import './hero-sculpture.css';
@@ -41,13 +41,15 @@ export function HeroSculpture({ mode, scrollY, pointerX, pointerY, priority = fa
   const scale = useTransform(scrollY, [0, 240, 580], [1, 1.06, .94]);
   const pointerRotate = useTransform(pointerX, [-11, 11], [-5, 5]);
   return <div className="hero-sculpture h-full w-full" aria-hidden="true" data-motion-mode={mode}>
-    <motion.div className="hero-sculpture-parallax h-full w-full" style={mode === 'static' ? undefined : { x, y, rotate, scale }}>
-      <motion.div className="hero-sculpture-pointer h-full w-full" style={mode === 'static' ? undefined : { x: pointerX, y: pointerY, rotate: pointerRotate }}>
+    <m.div className="hero-sculpture-parallax h-full w-full" style={mode === 'static' ? undefined : { x, y, rotate, scale }}>
+      <m.div className="hero-sculpture-pointer h-full w-full" style={mode === 'static' ? undefined : { x: pointerX, y: pointerY, rotate: pointerRotate }}>
         <div className="hero-sculpture-entry h-full w-full">
           <div className="hero-sculpture-float relative h-full w-full">
             <img className="hero-sculpture-rest h-full w-full object-contain" src="/brand/codice-sculpture-blue.webp" srcSet={sources} sizes={priority ? openingSizes : markSizes} alt="" width="800" height="800" loading="eager" decoding="async" draggable="false"
               fetchPriority={priority ? 'high' : undefined} />
-            {(['left', 'right'] as const).map(side => <div key={side} className={`hero-sculpture-part hero-sculpture-part-${side} absolute inset-0 opacity-0`}>
+            {/* Parts only mount when motion runs: with reduced motion, enlarged text or no script only the
+                rest paints, so no eager request fires for layers that stay invisible. */}
+            {mode !== 'static' && (['left', 'right'] as const).map(side => <div key={side} className={`hero-sculpture-part hero-sculpture-part-${side} absolute inset-0 opacity-0`}>
               <img className="hero-sculpture-liquid absolute -inset-[15%] h-[130%] w-[130%] max-w-none object-contain" src={`/brand/codice-sculpture-blue-${side}-liquid-680.webp`} srcSet={liquidSources(side)}
                 sizes={priority ? liquidSizes.opening : liquidSizes.mark} alt="" width="884" height="884" loading="eager" decoding="async" draggable="false" />
               <img className="hero-sculpture-solid absolute inset-0 h-full w-full object-contain" src={`/brand/codice-sculpture-blue-${side}-680.webp`} srcSet={parts[side]}
@@ -55,7 +57,7 @@ export function HeroSculpture({ mode, scrollY, pointerX, pointerY, priority = fa
             </div>)}
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   </div>;
 }

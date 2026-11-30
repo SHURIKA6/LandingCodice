@@ -1,4 +1,17 @@
+import { siteContent } from '../data/site.ts';
+import { faq } from '../data/faq.ts';
+
 const siteUrl = process.env.SITE_URL || 'https://landing-codice.vercel.app';
+
+// Single source of truth (30/11/2026): contacts from site.ts, FAQ from faq.ts.
+// Public count stays as it was (2 in home/contact) until the owner decides.
+function contactLines(): string[] {
+  return siteContent.founders.slice(0, 2).map(founder => `- WhatsApp ${founder.name}: ${founder.phoneLabel} — https://wa.me/${founder.whatsappNumber}`);
+}
+
+function faqLines(): string[] {
+  return faq.map(item => `- ${item.question} ${item.answer}`);
+}
 
 export function wantsMarkdown(accept: string | null): boolean {
   if (!accept) return false;
@@ -30,16 +43,12 @@ accounts. Custom software, consulting and maintenance are quoted separately.
 
 ## FAQ
 
-- Programmers? Yes — devs and programmers in Sinop serving all of Mato Grosso.
-- Service area? All of Mato Grosso, remotely via WhatsApp.
-- Price and deadline? Quoted in the proposal; domain and hosting are paid separately.
-- Computer repair? Yes — PCs, notebooks and networks, quoted separately.
+${faqLines().join('\n')}
 - Full answers: ${siteUrl}/#faq and ${siteUrl}/llms-full.txt
 
 ## Contact
 
-- WhatsApp Fernando Riad: +55 (66) 99935-6646 — https://wa.me/5566999356646
-- WhatsApp Eduardo Gobatto: +55 (66) 8418-4488 — https://wa.me/556684184488
+${contactLines().join('\n')}
 - Base: Sinop, Mato Grosso, Brazil — serving all of Mato Grosso.
 
 ## Resources
@@ -78,7 +87,10 @@ See the agent guide: ${siteUrl}/llms.txt
 export function pageMarkdown(pathname: string): string {
   const clean = pathname.replace(/\/$/, '') || '/';
   if (clean === '/about') return `# About Codice\n\nCodice is a programming and web design studio in Sinop, Mato Grosso, Brazil, serving the whole state: custom websites and systems by its devs and programmers, consulting, and maintenance of PCs, notebooks and networks. The packaged offer is a one-page website; custom software, consulting and maintenance are quoted separately. Team: Fernando Riad, Eduardo Gobatto, Victor Rafael and Jose Vitor.\n\nHomepage: ${siteUrl}/\n`;
-  if (clean === '/contact') return `# Contact Codice\n\nWhatsApp Fernando: https://wa.me/5566999356646\nWhatsApp Eduardo: https://wa.me/556684184488\nBase: Sinop, Mato Grosso — serving all of Mato Grosso.\n`;
+  if (clean === '/contact') {
+    const lines = siteContent.founders.slice(0, 2).map(founder => `WhatsApp ${founder.name.split(' ')[0]}: https://wa.me/${founder.whatsappNumber}`);
+    return `# Contact Codice\n\n${lines.join('\n')}\nBase: Sinop, Mato Grosso — serving all of Mato Grosso.\n`;
+  }
   if (clean === '/privacy') return `# Privacy — Codice\n\nCodice uses the information you send voluntarily when contacting the team only for service and proposals. The site also uses Vercel Speed Insights to measure page speed: page address, performance metrics, device type, operating system, browser, network speed and country. According to Vercel, this data is not associated with a visitor or an IP address.\n`;
   if (clean === '/docs') return `# Documentation — Codice\n\nResources: ${siteUrl}/llms.txt, ${siteUrl}/sitemap.xml, ${siteUrl}/.well-known/mcp, ${siteUrl}/openapi.json, ${siteUrl}/api, ${siteUrl}/developers.\n`;
   if (clean === '/developers') {

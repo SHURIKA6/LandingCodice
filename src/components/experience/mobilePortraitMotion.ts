@@ -19,13 +19,13 @@ const smooth = (value: number) => { const t = clamp(value, 0, 1); return t * t *
 /** Segment layout: one readable hold per person, one reversible handoff between each pair. */
 const HANDOFF_LENGTH = 0.18;
 
-function holdLength(): number {
-  return (1 - (teamMembers.length - 1) * HANDOFF_LENGTH) / teamMembers.length;
+function holdLength(count: number = teamMembers.length): number {
+  return (1 - (count - 1) * HANDOFF_LENGTH) / count;
 }
 
-function cursorAt(progress: number): number {
-  const hold = holdLength();
-  const people = teamMembers.length;
+function cursorAt(progress: number, count: number = teamMembers.length): number {
+  const hold = holdLength(count);
+  const people = count;
   for (let index = 0; index < people - 1; index += 1) {
     const holdEnd = index * (hold + HANDOFF_LENGTH) + hold;
     if (progress <= holdEnd) return index;
@@ -36,10 +36,10 @@ function cursorAt(progress: number): number {
 }
 
 /** Holds for reading, reversible handoffs, no frame-dependent state. */
-export function getMobileStoryFrame(progress: number): MobileStoryFrame {
+export function getMobileStoryFrame(progress: number, count: number = teamMembers.length): MobileStoryFrame {
   const p = Number.isNaN(progress) ? 0 : clamp(progress, 0, 1);
-  const cursor = cursorAt(p);
-  const people = teamMembers.length;
+  const cursor = cursorAt(p, count);
+  const people = count;
   return {
     activeIndex: Math.round(cursor),
     panels: Array.from({ length: people }, (_, index) => {
@@ -60,16 +60,16 @@ export function getMobileStoryFrame(progress: number): MobileStoryFrame {
 }
 
 /** Progress values that sit inside each readable hold: one stop per person. */
-export function mobileStoryStops(): readonly number[] {
-  const hold = holdLength();
-  const people = teamMembers.length;
+export function mobileStoryStops(count: number = teamMembers.length): readonly number[] {
+  const hold = holdLength(count);
+  const people = count;
   return Array.from({ length: people }, (_, index) => index * (hold + HANDOFF_LENGTH) + hold / 2);
 }
 
 /** Hold ends and handoff ends: where pose continuity between segments matters most. */
-export function mobileStoryBoundaries(): readonly number[] {
-  const hold = holdLength();
-  return Array.from({ length: teamMembers.length - 1 }, (_, index) => {
+export function mobileStoryBoundaries(count: number = teamMembers.length): readonly number[] {
+  const hold = holdLength(count);
+  return Array.from({ length: count - 1 }, (_, index) => {
     const holdEnd = index * (hold + HANDOFF_LENGTH) + hold;
     return [holdEnd, holdEnd + HANDOFF_LENGTH];
   }).flat();

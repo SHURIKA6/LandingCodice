@@ -1,3 +1,24 @@
+## 30/11/2026 — Limpeza de UI, performance, arquitetura e refino (prompt_melhorias_2026-11-30.json)
+
+Pedido do dono executado sem commit/push (push em `main` publica em produção): remover pausa da logo, link “Ver soluções”, stepper/barra da equipe e link “Conheça o que fazemos”; melhorar LCP/JS inicial; limpar código morto/duplicado; refinar UX, SEO e consistência, sem quebrar acessibilidade, fallback sem JS, movimento reduzido ou texto ampliado.
+
+- **Abertura:** saiu `SculpturePause` + CSS `:has()` (`Opening.tsx`, `hero-sculpture.css`); saiu `.opening-actions`/`Ver soluções` (`Opening.tsx`) e `secondary` em `opening.ts`. Pausa automática via `prefers-reduced-motion`, `data-large-text` e `data-motion-paused` continua.
+- **Equipe:** saíram `PortraitProgress` e `.hero-bottom`/“Conheça o que fazemos” (`Hero.tsx`), `projectArrowY`, `Arrow`, e CSS `.portrait-progress*`, `.hero-bottom`, `.hero-project-link`, `.hero-project-arrow` (`globals.css`, `mobile-hero.css`). Troca dos 4 sócios por scroll continua.
+- **LCP:** `--join-time` 1.4s→1s e float 1.6s→1.2s (`opening.css`, `hero-sculpture.css`); `HeroSculpture.tsx` só monta as 4 partes quando `mode !== 'static'`, então reduced-motion/texto ampliado/sem JS baixa só o `rest`.
+- **Three.js:** `Hero.tsx` importa `PortraitScene` via `IntersectionObserver` com `rootMargin 400px`, em vez de na hidratação.
+- **Framer:** `SmoothExperience.tsx` envolve tudo em `<LazyMotion features={domAnimation} strict>` + `MotionConfig`; `m.*` substitui `motion.*` em `HeroSculpture`, `ServicePanels`, `MotionChapter`, `OpeningCopyMotion`, `OpeningBackdrop`, `PersonCard`, `ScrollFrame` e `Header`. Hooks continuam de `framer-motion`.
+- **Retratos:** `fernando-web.webp` (22.160 bytes) e `eduardo-web.webp` (17.792) via FFmpeg libwebp q90, originais intactos, com `.webp.json` no padrão, apontados em `team.ts`.
+- **Rodapé:** `MotionChapter.tsx` cacheia `left/width` das letras (`cacheLetterBoxes` em `update`/`resize`) e o `pointermove` não lê mais layout.
+- **Morto:** `page.tsx` sem blocos comentados Corretor/Roger, pacote, `authorial-note` e `founders`, sem `ProjectStage`, `ScrollFrame`, `offer`, `corretor` e `roger`; `MotionChapter.tsx` sem `.package-grid`, `.package-details`, `--offer-progress` e `--inclusion-progress`; `globals.css` e `chapter-choreography.css` sem regras órfãs correspondentes (fallbacks `data-large-text` mantidos).
+- **Texto ampliado:** novo `LargeTextManager.tsx` (montado em `SmoothExperience`) é o único dono de `data-large-text`; `Hero.tsx` lê via `useLargeText()` e só decide `storyFits`.
+- **Wordmark:** novo `FooterWord.tsx` renderiza `.footer-letters/.footer-letter/.footer-letter-ink` em React; `MotionChapter.tsx` só consulta, sem `createElement/replaceWith`.
+- **Fonte única:** novo `src/data/faq.ts` usado em `page.tsx`, JSON-LD e `agent-markdown.ts`; `mcp-handler.ts` e `agent-markdown.ts` importam `site.ts` (`../data/*.ts` para o teste Node) em vez de números hardcoded. Contagem pública mantida (2 no Markdown, 4 via API/MCP) até decisão do dono.
+- **Serviços:** trilho desktop 500vh→400vh, crossfade 26/74→40/60; `STORY_SHARED` removida; `mobilePortraitMotion.ts` aceita `count` (padrão equipe) e `ServicePanels.tsx` passa `services.length`.
+- **Leitura:** `#trabalho` mobile com filete entre itens, sem cards; `<details name="faq">` com `::details-content` + `interpolate-size` como progressive enhancement.
+- **SEO/docs:** JSON-LD `Organization`+`ProfessionalService` unificados em `@graph` com `@id`; artefato de tool-call removido do fim de `docs/servicos-socios-2026-10-23/README.md`.
+- **Não executado sem confirmar:** foto da equipe, `scope` da Consultoria, grafia Jose/José, 2 vs 4 contatos, manter/renomear `#pacote`, consolidação do histórico.
+- **Verificação 30/11:** `typecheck` ok, `build` ok, 57/57 testes (`portrait-motion`, `mobile-portrait-motion`, `motion-visibility`, `opening-state`, `styles`, `api-contracts`, `agent-readiness`) ok. Resultados só no chat, sem artefatos em `docs/`.
+
 ## Documentação e QA — orientação vigente de 01/11/2026
 
 Não salvar resultados de testes, relatórios de verificação, JSONs de execução, logs, capturas, miniaturas ou outros artefatos de QA em `docs/`, nem versioná-los em outro diretório. Informar os resultados somente no chat; se uma ferramenta precisar gerar arquivos temporários, usar a pasta temporária do sistema, fora do repositório. Esta orientação substitui as exigências históricas abaixo de registrar resultados e evidências em arquivos. Manter apenas a documentação técnica necessária, decisões de produto e fontes editáveis dos assets.

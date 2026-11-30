@@ -53,7 +53,7 @@ html[data-large-text] .opening-line { white-space: normal; }
 /* ---------- Entrance: the two Cs join while the words cascade from globals.css (hero-sculpture.css) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .opening :is(.opening-sculpture, .opening-mark) {
-    --join-time: 1.4s;
+    --join-time: 1s;
     --join-delay: .15s;
   }
   .opening :is(.opening-sculpture, .opening-mark) .hero-sculpture-rest { animation: sculpture-join-rest var(--join-time) linear var(--join-delay) backwards; }
