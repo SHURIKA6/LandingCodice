@@ -19,7 +19,7 @@ export const landing = {
     
     headline: 'Tecnologia organizada para o seu negócio',
     headlineAccent: 'crescer.',
-    lede: 'Tiramos a operação do improviso, colocamos sua empresa com presença profissional na internet e construímos sistemas que acompanham a rotina real do seu time — não o contrário.',
+    lede: 'Tiramos a operação do improviso, colocamos sua empresa com presença profissional na internet e construímos sistemas que acompanham a rotina real do seu time, não o contrário.',
     topics: [
       {
         title: 'Presença digital que gera confiança',
