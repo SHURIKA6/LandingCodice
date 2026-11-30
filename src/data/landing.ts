@@ -21,6 +21,11 @@ export const landing = {
     headlineAccent: 'crescer.',
     lede: 'Tiramos a operação do improviso, colocamos sua empresa com presença profissional na internet e construímos sistemas que acompanham a rotina real do seu time, não o contrário.',
     topics: [
+      { label: 'Atuação', value: 'Sinop e todo o Mato Grosso' },
+      { label: 'Atendimento', value: 'Direto com quem desenvolve' },
+      { label: 'Escopo', value: 'Combinado por escrito antes de começar' },
+    ],
+    aside: [
       {
         title: 'Presença digital que gera confiança',
         text: 'Sites rápidos, claros e sob medida para apresentar seus serviços e facilitar o contato.',
@@ -33,11 +38,7 @@ export const landing = {
         title: 'Consultoria e estrutura funcionando',
         text: 'Apoio técnico direto para decisões de tecnologia e manutenção de computadores e redes.',
       },
-    ],
-    aside: [
-      { label: 'Atuação', value: 'Sinop e todo o Mato Grosso' },
-      { label: 'Atendimento', value: 'Direto com quem desenvolve' },
-      { label: 'Escopo', value: 'Combinado por escrito antes de começar' },
+      
     ],
   },
   /** The general conversation starts with Fernando; the package button keeps `siteOffer.href`. */
