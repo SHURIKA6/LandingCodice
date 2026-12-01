@@ -324,3 +324,33 @@ html[data-large-text] :is(.hero-line,.hero-fade,[data-reveal]){--enter-x:0px;--e
 }
 /* A control reached by focus is never left waiting for its entrance. Last, so it also outranks the fade above. */
 [data-reveal]:focus-within :is([data-reveal-item],[data-reveal-title] .reveal-line){transition:none!important}
+/* Terminal (404 and /devs, owner 30/11/2026): real tool output, printed line by line at each line's --at, in
+   CSS alone and by opacity only; then the cursor blinks twice and rests. Everything stays in the HTML:
+   enlarged text and data-done (Pular) show the end state at once; reduced motion already stops it above. */
+:root{--terminal-start:400ms}
+@keyframes terminal-line{from{opacity:0}}
+@keyframes terminal-cursor{50%{opacity:0}}
+.terminal-line{animation:terminal-line 80ms linear both;animation-delay:calc(var(--terminal-start) + var(--at,0ms))}
+.terminal-line[data-last]::after{content:'';display:inline-block;width:.6em;height:1.15em;vertical-align:-.22em;background:currentColor;animation:terminal-cursor .9s steps(1) 2 both;animation-delay:calc(var(--terminal-start) + var(--at,0ms) + 300ms)}
+:is(.terminal[data-done],html[data-large-text] .terminal) .terminal-line,
+:is(.terminal[data-done],html[data-large-text] .terminal) .terminal-line::after{animation:none}
+/* /devs intro (owner, 30/11/2026): the log runs full screen, then the layer rises and the credits enter as if
+   the page had just gone live. CSS alone shows it (motion allowed only) and lifts it at the end of the log, so
+   it never depends on script to leave; <noscript> in the page hides it and lets the credits show at once.
+   Script (BuildIntro) can lift it early (data-leaving) and then marks html[data-devs-intro=left], which brings
+   the credits in now instead of at the natural end. */
+@keyframes intro-out{to{transform:translate3d(0,-100%,0);visibility:hidden}}
+@keyframes intro-leave{to{transform:translate3d(0,-100%,0);visibility:hidden}}
+@keyframes enter-again{from{opacity:0;transform:translate3d(var(--enter-x),var(--enter-y),0)}}
+.devs-intro{display:none}
+.devs-credits :is(h2,li){--enter-x:0px;--enter-y:var(--enter-rise)}
+.devs-credits li:nth-child(1){--i:1}
+.devs-credits li:nth-child(2){--i:2}
+@media (prefers-reduced-motion:no-preference){
+  .devs-intro{display:flex;animation:intro-out 800ms var(--ease-out-quint) both;animation-delay:calc(var(--terminal-start) + var(--intro-end) + 900ms)}
+  .devs-intro[data-leaving]{animation:intro-leave 600ms var(--ease-out-quint) both}
+  .devs-credits :is(h2,li){animation:enter var(--enter-duration) var(--ease-out-quint) both;animation-delay:calc(var(--terminal-start) + var(--intro-end) + 1300ms + var(--i,0) * var(--enter-stagger))}
+  html[data-devs-intro=left] .devs-credits :is(h2,li){animation-name:enter-again;animation-delay:calc(250ms + var(--i,0) * var(--enter-stagger))}
+}
+html[data-large-text] .devs-intro{display:none}
+html[data-large-text] .devs-credits :is(h2,li){animation:none}

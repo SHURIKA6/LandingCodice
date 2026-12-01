@@ -45,3 +45,21 @@ export function TeamContacts() {
     })}
   </ul>;
 }
+
+/** Who built this site (/devs): the people with commits here, with the face, the signature and the GitHub. */
+export function TeamCredits({ ids }: { ids: readonly TeamMember['id'][] }) {
+  return <ul className="m-0 grid p-0 [list-style:none] md:grid-cols-2 md:gap-x-12 lg:gap-x-16">
+    {ids.map(id => {
+      const member = teamMembers.find(person => person.id === id)!;
+      const founder = siteContent.founders.find(person => person.id === id)!;
+      return <li key={id} className="flex items-center gap-6 border-t border-t-line py-8 md:gap-8">
+        <Portrait member={member} className="w-[96px] shrink-0 md:w-[144px]" />
+        <div className="min-w-0">
+          <h3 className={name} translate="no">{member.name}</h3>
+          <p className="mt-1.5 mb-1 text-[15px] text-quiet">{member.signature}</p>
+          {founder.githubHref && <a className="text-link" href={founder.githubHref} target="_blank" rel="noopener noreferrer">GitHub<Arrow direction="external" /><span className="sr-only"> de {member.name} (abre em outra aba)</span></a>}
+        </div>
+      </li>;
+    })}
+  </ul>;
+}

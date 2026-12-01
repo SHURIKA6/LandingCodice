@@ -106,5 +106,9 @@ Public, read-only API without authentication.
 - MCP server: ${siteUrl}/.well-known/mcp
 `;
   }
+  if (clean === '/devs') {
+    const builders = siteContent.founders.filter(founder => founder.id === 'fernando' || founder.id === 'eduardo');
+    return `# Who built this site | Codice\n\n${builders.map(founder => `- ${founder.name}: ${founder.githubHref}`).join('\n')}\n\nBuilt with Next.js, React, TypeScript, Tailwind CSS, Lenis, Framer Motion and Three.js, deployed on Vercel.\n`;
+  }
   return notFoundMarkdown(pathname);
 }

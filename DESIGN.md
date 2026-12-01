@@ -74,7 +74,9 @@ Bricolage Grotesque em marca, títulos e nomes; Source Sans 3 em leitura e contr
 
 ## Páginas de leitura
 
-`/about`, `/contact`, `/developers`, `/docs`, `/privacy` e a 404 usam `Subpage.tsx`: cabeçalho da home, título e primeiro parágrafo no campo escuro, conteúdo na folha arredondada, rodapé azul e botão flutuante. Só a abertura e o rodapé se movem. Retratos em `/about` e `/contact`; destinos em linhas com seta (`LinkRows.tsx`).
+`/about`, `/contact`, `/developers`, `/devs`, `/docs`, `/privacy` e a 404 usam `Subpage.tsx`: cabeçalho da home, título e primeiro parágrafo no campo escuro, conteúdo na folha arredondada, rodapé azul e botão flutuante. Só a abertura e o rodapé se movem.
+
+**Easter eggs** (pedido do dono, como nos outros sites da equipe): a 404 mostra o `curl -I` real do endereço visitado e volta ao início em 8 s depois de imprimir, até qualquer toque, tecla ou “Ficar aqui”; `/devs` (créditos de quem tem commit, link “Créditos” no rodapé, `noindex`) abre com um terminal em tela cheia que roda o `npm run build` real do site e o deploy na Vercel (`src/data/build.ts`, rotas conferidas por `scripts/build-output.test.mjs`); logo depois do “🚀 Launched” o terminal sobe e some, e os créditos entram como página recém-publicada. Tem “Com som” e “Pular”; Esc, roda, toque ou foco fora também fecham; “Rodar de novo”, no topo da página, reabre. Os dois usam `Terminal.tsx`: saída real das ferramentas, em inglês e monoespaçada, direto no campo escuro, sem janela nem piadas inventadas; as linhas entram por opacidade só em CSS. Sem JavaScript, com movimento reduzido ou texto ampliado, aparecem prontas e sem controles. Se o build mudar muito, atualize os números com uma execução real.
 
 ## Componentes
 

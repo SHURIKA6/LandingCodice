@@ -12,16 +12,19 @@ export const sharingImage = {
  * Metadata of a subpage. Its title is already complete, so it skips the layout's "— Codice" template;
  * the sharing card names the page and its address. Next merges metadata shallowly, so the image repeats here.
  */
-export function subpageMetadata({ title, description, path, keywords }: {
+export function subpageMetadata({ title, description, path, keywords, index = true }: {
   title: string;
   description: string;
   path: string;
   keywords?: string[];
+  /** False for pages kept out of search (the credits): `noindex`, links still followed. */
+  index?: boolean;
 }): Metadata {
   return {
     title: { absolute: title },
     description,
     ...(keywords ? { keywords } : {}),
+    ...(index ? {} : { robots: { index: false, follow: true } }),
     alternates: { canonical: path },
     openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Codice', title, description, url: path, images: [sharingImage] },
     twitter: { card: 'summary_large_image', title, description, images: [sharingImage] },

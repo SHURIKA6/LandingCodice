@@ -26,7 +26,7 @@ export function proxy(request: NextRequest) {
     return new NextResponse(homeMarkdown(), { status: 200, headers: MARKDOWN_HEADERS });
   }
 
-  const known = ['/about', '/contact', '/privacy', '/docs', '/developers'];
+  const known = ['/about', '/contact', '/privacy', '/docs', '/developers', '/devs'];
   if (known.includes(pathname.replace(/\/$/, '') || '/')) {
     return new NextResponse(pageMarkdown(pathname), { status: 200, headers: MARKDOWN_HEADERS });
   }

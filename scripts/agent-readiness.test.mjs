@@ -76,3 +76,9 @@ test('markdown for /docs and /developers lists the machine-readable resources', 
   assert.match(pageMarkdown('/developers'), /openapi\.json/);
   assert.match(pageMarkdown('/developers'), /api\/health/);
 });
+
+test('markdown for /devs credits the people who built the site', () => {
+  const markdown = pageMarkdown('/devs');
+  assert.match(markdown, /Fernando Riad: https:\/\/github\.com\/SHURIKA6/);
+  assert.match(markdown, /Eduardo Gobatto: https:\/\/github\.com\/Edu4rdo-Gobatto/);
+});
