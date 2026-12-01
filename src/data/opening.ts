@@ -15,7 +15,7 @@ export const openingContent = {
 } as const;
 
 export type OpeningPhoto = {
-  /** A same-origin path under /team/, saved and recorded as AGENTS.md (05/11/2026) describes. */
+  /** A same-origin path under /team/, saved and recorded as AGENTS.md ("Foto da equipe") describes. */
   readonly src: string;
   readonly alt: string;
   readonly width: number;

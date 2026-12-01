@@ -69,7 +69,6 @@ const founders: readonly Founder[] = [
   },
 ];
 
-// Superseded landing content is preserved in docs/code-cleanup-2026-10-22/archive/.
 export const siteContent = {
   founders,
   projects: [

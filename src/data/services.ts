@@ -5,7 +5,7 @@ import type { TeamMember } from './team';
  *
  * Each entry binds one socio (from team.ts) to one service the house offers, with a
  * striking one-line phrase. The mapping and the phrases were approved by the owner on
- * 23/10/2026 and are recorded in docs/servicos-socios-2026-10-23/README.md.
+ * 23/10/2026; the services and their documented scope are listed in PRODUCT.md.
  *
  * The media of each panel is a capture of one public repository chosen by the owner
  * on 23/10/2026 (see public/services/manifest.json). It replaces the portrait photo
