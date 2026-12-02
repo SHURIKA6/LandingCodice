@@ -62,6 +62,19 @@
   position: relative;
 }
 
+/* backface-visibility alone leaks: the portrait has its own layer (z-index), and some browsers paint it through
+   the turned face. So the face turning away also goes invisible halfway through the .75s turn; the face
+   turning in shows at once, so its button can take focus. */
+.team-card-face {
+  transition: visibility 0s;
+}
+
+.team-card[data-open="true"] .team-card-front,
+.team-card[data-open="false"] .team-card-back {
+  visibility: hidden;
+  transition-delay: .375s;
+}
+
 .team-card-front-body {
   padding: 16px 16px 20px;
 }
@@ -87,25 +100,27 @@
 
 .team-card-figure {
   display: block;
-  position: relative;
 }
 
-/* The displaced mist frame is the house motif behind every portrait. */
-.team-card-figure::before {
-  content: '';
-  position: absolute;
-  inset: 8px -8px -8px 8px;
-  background: var(--mist);
-}
-
+/* The displaced mist frame is the house motif behind every portrait. A shadow, not a layered pseudo-element:
+   a portrait on its own layer is what showed through the turned face. */
 .team-card-photo {
-  position: relative;
-  z-index: 1;
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   background: var(--mist);
+  box-shadow: 8px 8px 0 var(--mist);
+}
+
+/* The back opens with the same portrait as a low strip, so the person stays in view while reading. */
+.team-card-back .team-card-figure {
+  margin-bottom: 18px;
+}
+
+.team-card-back .team-card-photo {
+  aspect-ratio: 3 / 2;
+  object-position: 50% 25%;
 }
 
 /* Square crop in CSS only; the file keeps its bytes. This portrait is taller than wide. */
@@ -174,12 +189,11 @@
 
 .team-card-back-body {
   flex: 1;
-  margin-top: 18px;
 }
 
 .team-card-label {
   display: block;
-  margin: 0 0 6px;
+  margin: 16px 0 6px;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .08em;
@@ -251,7 +265,7 @@
   }
 }
 
-/* Wide screens: the fan. The cards sit in one row with an overlap; the open one is centered by its own index. */
+/* Wide screens: the fan. The cards sit in one row, overlapping only when they move (below); the open one is centered by its own index. */
 @media (min-width: 1024px) {
   .team-fan-hint {
     margin-bottom: clamp(64px, 9svh, 96px);
@@ -259,13 +273,9 @@
   html:not([data-large-text]) .team-fan-list {
     display: flex;
     align-items: stretch;
-    gap: 0;
   }
   html:not([data-large-text]) .team-card-slot {
     flex: 1 1 0;
-  }
-  html:not([data-large-text]) .team-card-slot + .team-card-slot {
-    margin-left: var(--overlap);
   }
   html:not([data-large-text]) .team-card-name {
     font-size: clamp(1.5rem, 2.3vw, 2rem);
@@ -274,6 +284,12 @@
 
 /* Motion: the fan tilts; the open card straightens, moves to the middle of the row and rises; the others sink and shrink. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-large-text]) .team-fan-list {
+    gap: 0;
+  }
+  html:not([data-large-text]) .team-card-slot + .team-card-slot {
+    margin-left: var(--overlap);
+  }
   html:not([data-large-text]) .team-card-slot {
     transform: rotate(var(--tilt, 0deg)) translateY(var(--rise, 0px));
     transform-origin: 50% 130%;
@@ -296,6 +312,9 @@
 
 /* Reduced motion: no fan, no tilt, no turn. The back simply replaces the front in the same place. */
 @media (prefers-reduced-motion: reduce) {
+  .team-card-face {
+    transition: none;
+  }
   .team-card-flip {
     transition: none;
     transform: none !important;

@@ -18,7 +18,7 @@ function useHydrated() {
 
 /** Without JavaScript the buttons do nothing, so their text goes and both faces stay in the page flow. */
 const noScriptStyles = `
-.team-fan .team-card-trigger,.team-fan .team-card-close,.team-fan .team-card-cta{display:none!important}
+.team-fan .team-card-trigger,.team-fan .team-card-close,.team-fan .team-card-cta,.team-fan .team-card-back .team-card-figure{display:none!important}
 .team-fan .team-card-flip{display:block!important;transform:none!important;transform-style:flat!important}
 .team-fan .team-card-face{position:static!important;grid-area:auto!important;transform:none!important;visibility:visible!important;backface-visibility:visible!important}
 .team-fan .team-card-front{border-bottom:0!important;border-radius:12px 12px 0 0!important}
@@ -93,6 +93,9 @@ export function TeamFan() {
                 </div>
                 <div className="team-card-face team-card-back" id={backId} inert={hydrated && !isOpen}>
                   <div className="team-card-back-body">
+                    <span className="team-card-figure">
+                      <img className="team-card-photo" src={member.portrait.src} alt="" width={member.portrait.width} height={member.portrait.height} loading="lazy" decoding="async" draggable={false} />
+                    </span>
                     <p className="team-card-back-name" translate="no">{member.name}</p>
                     <p className="team-card-back-signature">{member.signature}</p>
                     <span className="team-card-label">Serviço</span>
