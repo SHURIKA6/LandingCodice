@@ -161,9 +161,8 @@
    forward at once (ServicePanels.tsx), so no layer is ever pinned over another. */
 .service-panels[data-enhanced="true"] :is(.service-panel, .service-panels-closing):not([data-active="true"]) { pointer-events: none; }
 
-/* ---------- Phones in portrait (06/11/2026): the services change with the scroll the way the
-   portraits of #a-gente do — the capture travels like a photo, the words like a name in its mask,
-   one hold per service over the same 300svh, with the portraits' stepper underneath. ---------- */
+/* ---------- Phones in portrait (06/11/2026): the services change with the scroll, one hold per
+   service over the same 300svh, with their own stepper underneath. ---------- */
 .service-progress { display: none; }
 .service-panels[data-stage="story"] .service-panels-track { height: 300svh; }
 /* The room the floating button takes from the foot of the screen (sizes in WhatsAppFloat.tsx). */

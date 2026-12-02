@@ -4,7 +4,7 @@ import { landing } from '../data/landing';
 import { teamMembers } from '../data/team';
 import { faq } from '../data/faq';
 import { Header } from '../components/experience/Header';
-import { Hero } from '../components/experience/Hero';
+import { TeamFan } from '../components/experience/TeamFan';
 import { Opening } from '../components/experience/Opening';
 import { ServicePanels } from '../components/experience/ServicePanels';
 import { Arrow } from '../components/experience/Arrow';
@@ -169,7 +169,7 @@ export default function Home() {
           {faq.map((item, index) => <details key={item.question} {...revealItem(index)} className="faq-item border-b border-b-line" name="faq"><summary className="flex items-center justify-between gap-6 px-0 py-3 min-h-[clamp(60px,7.4svh,72px)] font-heading font-medium text-[20px] leading-[1.25] tracking-[-.03em] [list-style:none] hover:text-blue max-md:gap-4 max-md:py-2 max-md:min-h-[clamp(52px,8.4svh,80px)] max-md:text-[length:clamp(16px,2.35svh,20px)]">{item.question}<Arrow direction="down" /><span className="sr-only"> (expandir resposta)</span></summary><p className="p-0 pb-6 text-[16px] leading-[1.65] text-ink max-w-[72ch] max-md:text-[15px]">{item.answer}</p></details>)}
         </Reveal>
       </div></MotionChapter>
-      <Hero />
+      <TeamFan />
       <MotionChapter className="contact-section text-white overflow-visible min-h-[100svh] flex flex-col pt-[calc(var(--header)+clamp(16px,3svh,64px))] lg:[@media(max-height:820px)]:pt-[calc(var(--header)+16px)] max-md:pt-[calc(var(--header)+clamp(18px,3.6svh,40px))] max-md:[@media(max-height:720px)]:pt-[calc(var(--header)+14px)]" id="contato" labelledBy="contact-title"><div className="section-shell flex-1 flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[1fr_auto_auto] lg:gap-x-16">
         <Reveal from="left" className="contact-heading max-md:mb-5 max-md:[@media(max-height:720px)]:mb-3 lg:[grid-area:1/1] lg:self-center"><h2 id="contact-title" data-reveal-title="" className="relative mt-0 max-w-[1100px] font-medium text-[90px] lg:text-[length:clamp(44px,min(4.8vw,8.4svh),72px)] max-md:text-[length:clamp(52px,min(18.4vw,10.2svh),92px)] max-md:leading-[.98] max-md:[@media(max-height:720px)]:text-[48px]"><span className="reveal-line" {...line(0)}>Vamos fazer</span>{' '}<span className="reveal-line" {...line(1)}><em>acontecer?</em></span></h2><p {...revealItem(2)} className="text-[17px] text-blue-pale mt-8 max-w-[58ch] lg:mt-[clamp(14px,2.4svh,32px)] max-md:text-[length:clamp(16px,2.5svh,23px)] max-md:leading-[1.5] max-md:mt-[clamp(16px,2.8svh,32px)] max-md:[@media(max-height:720px)]:text-[14px] max-md:[@media(max-height:720px)]:leading-[1.45] max-md:[@media(max-height:720px)]:mt-3">Somos Fernando, Eduardo, Victor e Jose&nbsp;Vitor, da Codice, em Sinop.<br />Conte o que o seu negócio precisa.</p></Reveal>
         {/* The wrapper enters and keeps the place in the layout; the button keeps its own hover transitions. On

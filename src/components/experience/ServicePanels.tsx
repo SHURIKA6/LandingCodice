@@ -15,8 +15,8 @@ import type { ServicePanel } from '../../data/services';
 import './service-panels.css';
 
 /** flow: the reading list (server HTML, reduced motion, enlarged text, landscape); desktop: the 400vh
- *  crossfade; story: phones in portrait, where the services change with the scroll the way the
- *  portraits of #a-gente do (owner, 06/11/2026). */
+ *  crossfade; story: phones in portrait, where the services change with the scroll over one hold per service
+ *  (owner, 06/11/2026). */
 type Stage = 'flow' | 'desktop' | 'story';
 
 const STOP_COUNT = services.length + 1; // desktop: panels + closing stop
@@ -182,8 +182,8 @@ export function ServicePanels({ heading }: { heading: ReactNode }) {
     return () => observer.disconnect();
   }, []);
 
-  // A capture and words that outgrow the phone composition fall back to the reading flow, as the
-  // portraits do. Layout boxes only (offsetHeight ignores the travel transforms).
+  // A capture and words that outgrow the phone composition fall back to the reading flow.
+  // Layout boxes only (offsetHeight ignores the travel transforms).
   useLayoutEffect(() => {
     const root = section.current;
     if (stage !== 'story' || !root) return;

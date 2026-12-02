@@ -58,7 +58,7 @@ Bricolage Grotesque em marca, títulos e nomes; Source Sans 3 em leitura e contr
 | 4 | `#trabalho` | Folha clara de cantos arredondados sobre o campo escuro; quatro frases corridas |
 | 5 | `#pacote` | O processo em quatro passos |
 | 6 | `#faq` | Título à esquerda e perguntas à direita; uma aberta por vez |
-| 7 | `#a-gente` | Um retrato e um nome por vez |
+| 7 | `#a-gente` | Leque de quatro cartões, todos visíveis; grade 2x2 no celular |
 | 8 | `#contato` | Campo azul, chamada, botão e a palavra “codice” de borda a borda |
 
 **Passagens:** para `#proposta`, corte direto; para `#servico`, cantos que se abrem, faixa clara inclinada e linha azul ligados à rolagem; para `#trabalho`, a folha arredondada; para `#pacote`, degradê suave; para `#faq`, corte limpo no mesmo fundo; para `#contato`, degradê que desliza com a rolagem.
@@ -68,7 +68,7 @@ Bricolage Grotesque em marca, títulos e nomes; Source Sans 3 em leitura e contr
 - **Entradas:** só `opacity` e `transform`, uma keyframe (`enter`), com `--enter-rise`, `--enter-slide`, `--enter-duration` (1200 ms) e `--enter-stagger` (120 ms). Sobem no celular e entram pelos lados a partir de 1024 px. Cada bloco entra uma vez (`Reveal.tsx`). Com movimento reduzido, só opacidade, em 500 ms.
 - **Logo:** os dois Cs chegam líquidos pelas bordas e se juntam em 1 s; depois flutuam em ciclo de 7 s. É o único movimento contínuo. Para com movimento reduzido, texto ampliado ou aba oculta. Não há botão de pausa, por decisão do dono.
 - **Serviços:** no desktop, palco de 400vh com transição entre paradas; no celular em retrato, palco de 300svh com barra de progresso acima do botão flutuante. Nos demais casos, lista.
-- **Equipe:** trilho de 300svh. No celular em retrato (altura mínima de 560 px) os retratos e nomes se cruzam; no desktop, a cena Three.js é um reforço sobre o HTML.
+- **Equipe:** leque com os quatro cartões ao mesmo tempo; grade 2x2 no celular e fluxo em texto ampliado. Sem trilho de rolagem e sem Three.js.
 - **Rodapé:** as letras de “codice” se encaixam com a rolagem e respondem ao ponteiro.
 - Sem novos palcos fixos ou ciclos sem pedido do dono.
 

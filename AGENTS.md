@@ -38,12 +38,11 @@ Mudanças de interface também precisam de conferência no navegador: celular e 
 
 ## Regras técnicas
 
-- Stack: Next.js App Router, React, TypeScript, Tailwind CSS, Lenis, Framer Motion e Three.js. Node `26.x` fixo (a configuração do projeto na Vercel não prevalece sobre isso).
+- Stack: Next.js App Router, React, TypeScript, Tailwind CSS, Lenis e Framer Motion. Node `26.x` fixo (a configuração do projeto na Vercel não prevalece sobre isso).
 - Estilo novo entra como utilitário Tailwind. CSS fora de camada vence qualquer utilitário: use só para estados de movimento, `data-*`, keyframes e seletores que utilitários não expressam bem. Nomes de classe existentes são usados por scripts, testes e CSS.
 - Framer Motion roda em `LazyMotion strict`: use `m.*`, nunca `motion.*`.
 - `LargeTextManager` é o único dono de `data-large-text`; os demais leem com `useLargeText()`.
-- Todo conteúdo existe no HTML do servidor. Sem JavaScript, com movimento reduzido, texto ampliado ou falha do WebGL, a página continua completa e legível. Nada focado fica escondido esperando animação.
-- Three.js só é importado no desktop elegível, quando a seção da equipe se aproxima. No celular não há canvas.
+- Todo conteúdo existe no HTML do servidor. Sem JavaScript, com movimento reduzido ou texto ampliado, a página continua completa e legível. Nada focado fica escondido esperando animação.
 - Saltos de rolagem por script usam `scrollPageTo` (`scrollEngine.ts`).
 - Dados: contatos em `site.ts`, pessoas em `team.ts`, serviços em `services.ts`, FAQ em `faq.ts`, textos da home em `landing.ts` e `opening.ts`. Fora disso, os títulos de capítulo ficam em `page.tsx`, que também repete telefone e perfis do GitHub nos dados estruturados.
 - Ao mudar oferta, orçamento ou posicionamento, atualize juntos os textos escritos à mão: `/about`, `/docs`, os metadados de `layout.tsx`, `agent-markdown.ts`, `mcp-handler.ts`, `public/.well-known/mcp.json`, `public/openapi.json` e `public/llms*.txt`.

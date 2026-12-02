@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 
-// Hero.tsx measures enlarged text once (`.person-kicker`) and marks <html data-large-text>;
+// TeamFan.tsx keeps one `.person-kicker` probe that LargeTextManager reads;
 // other stages read that one signal instead of measuring again.
 const subscribe = (change: () => void) => {
   const observer = new MutationObserver(change);

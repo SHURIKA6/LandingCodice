@@ -85,26 +85,7 @@ html[data-hero-over="true"] .site-header{background:transparent;border-bottom-co
 html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);background:rgb(247 249 252 / .55)}
 .nav-menu[open] .menu-strokes i:first-child{transform:translateY(3px) rotate(45deg)}
 .nav-menu[open] .menu-strokes i:last-child{transform:translateY(-3px) rotate(-45deg)}
-.person-card+.person-card{border-top:1px solid var(--line)}
-.person-name>span{display:block}
-.person-name i{font-style:normal;color:var(--blue)}
-/* Square crops in CSS only; the files keep their bytes. Jose Vitor's portrait is taller than wide. */
-.person-portrait img[src$="/jose-vitor-web.webp"]{object-position:50% 20%}
-.portrait-canvas{display:block;width:100%;height:100%;opacity:0}
-.people-hero[data-renderer=three] .portrait-canvas{opacity:1}
-/* Transparent, not hidden: the canvas is decorative, so these images keep their alt text for screen readers. */
-.people-hero[data-renderer=three] .person-portrait img{opacity:0}
-.people-hero[data-renderer=three] .person-portrait::before{display:none}
-@media (min-width:1024px){
-  .people-hero[data-mode=scroll]{height:calc(300svh + 80px)}
-  .people-hero[data-mode=scroll] .hero-sticky{position:sticky;top:80px;height:calc(100svh - 80px);min-height:640px;display:flex;flex-direction:column;gap:0}
-  .people-hero[data-mode=scroll] .people-viewport{flex:1;min-height:0}
-  .people-hero[data-mode=scroll] .people-list{height:100%;position:relative}
-  .people-hero[data-mode=scroll] .person-card{position:absolute;inset:0;padding-block:20px;min-height:0;opacity:0;pointer-events:none;border:0;transition:opacity .25s}
-  .people-hero[data-mode=scroll] .person-card[data-active=true]{opacity:1}
-  .people-hero[data-mode=scroll] .person-portrait{width:min(100%,calc(100svh - 370px),460px)}
-  .people-hero[data-mode=scroll] .scene-container{width:min(39.5%,calc(100svh - 370px),460px);margin-top:-12px}
-}
+/* Team portrait crops (including Jose Vitor's taller file) live in team-fan.css. */
 /* Tailwind covers layout and type in the TSX; what remains here depends on state, motion or modes. */
 /* The services chapter opens with the same air as the chapters after it. */
 .services-section{padding-top:104px;padding-bottom:40px;background:var(--ink);color:var(--paper)}
@@ -121,19 +102,11 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 .contact-heading>.eyebrow{color:#e0e7ff}
 .contact-heading h2 em{color:inherit}
 .colophon>a svg{width:15px;height:15px}
-@media (min-width:1800px){
-  .person-name{font-size:140px}
-}
 @media (max-width:1200px){
-  .person-name{font-size:90px}
-  .person-card{gap:36px}
   .section-heading{column-gap:48px}
   .section-heading h2{font-size:64px}
 }
 @media (max-width:1023px){
-  .person-card{min-height:640px;gap:40px}
-  .person-name{font-size:clamp(65px,9vw,95px)}
-  .person-portrait::before{inset:10px -10px -10px 10px}
   .services-section{padding-top:80px}
   .work-section,.package-section{padding-block:80px}
   .section-heading{grid-template-columns:1fr;gap:24px;margin-bottom:56px}
@@ -144,15 +117,6 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
   section[id]{scroll-margin-top:86px}
   .header-cta{font-size:12px;gap:12px}
   .header-cta svg{width:16px;height:16px}
-  .people-hero{--person-kicker-size:12px}
-  .hero-sticky{padding-top:30px;padding-bottom:0}
-  .person-card{grid-template-columns:1fr;gap:30px;min-height:0;padding-block:44px 52px}
-  .person-portrait{grid-row:1;width:calc(100% - 10px);max-width:460px;justify-self:start}
-  .person-copy{grid-row:2}
-  .person-name{font-size:clamp(66px,14vw,104px);line-height:.9}
-  .person-name>span{display:inline}
-  .person-kicker{max-width:100%;margin-bottom:18px}
-  .person-signature{margin-top:18px;font-size:13px}
   .services-section{padding-top:56px}
   .work-section,.package-section{padding-block:56px}
   .section-heading{gap:22px;margin-bottom:42px}
@@ -160,23 +124,12 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
   .section-heading>p:last-child:not(.eyebrow){font-size:16px}
   .contact-heading>.eyebrow{max-width:26ch}
 }
-/* Owner, 28/11/2026 ("tem um gap de uma seção pra outra"): below the desktop stage the people chapter starts
-   right after the opening. The header clearance it carried is already given by the sticky stage (top under the
-   header) and by the anchor's scroll margin; enlarged text keeps its own padding (mobile-hero.css). */
-@media (max-width:1023px){
-  .people-hero{padding-top:0}
-  .people-hero .hero-sticky{padding-top:0}
-}
-/* Owner, 28/11/2026 ("tem outros gaps no site"): on phones "por que", the process and the FAQ take the
-   height of their content instead of a full centred screen, which left 180–260 px of empty band at each seam.
-   The header clearance moves from the padding to the anchor's scroll margin. The closing keeps its full screen. */
 @media (max-width:767px){
   #trabalho,#pacote .process,#faq{min-height:0;padding-top:48px;padding-bottom:48px}
   html :is(#trabalho,#pacote,#faq){scroll-margin-top:var(--header)}
 }
 @media (max-width:374px){
   .header-cta{font-size:11px;gap:8px}
-  .person-name{font-size:64px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -196,42 +149,15 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 @media (max-width:767px){
   .faq-section .section-heading{margin-bottom:32px}
 }
-/* Editorial choreography extends the photographic stage into the next chapters. */
-.person-name>span{overflow:clip;padding-block:.12em;margin-block:-.12em}
-.person-name>span>span{display:block}
+/* Editorial choreography extends into the next chapters. */
 .motion-chapter{position:relative;background:var(--paper)}
 .work-section.motion-chapter{background:var(--mist)}
 .services-section.motion-chapter{background:var(--ink)}
 .contact-section.motion-chapter{background:var(--blue)}
 .scroll-frame{min-width:0}
 .scroll-frame-surface{transform-origin:center center}
-@media (min-width:1024px) and (prefers-reduced-motion:no-preference){
-  .people-hero[data-mode=scroll] .person-card{transition:opacity .35s}
-  .people-hero[data-mode=scroll] .person-copy{transform:translateY(48px);transition:transform .65s cubic-bezier(.16,1,.3,1)}
-  .people-hero[data-mode=scroll] .person-card[data-active=true] .person-copy{transform:translateY(0)}
-  .people-hero[data-mode=scroll] .person-card[data-active=true] .person-name>span>span{animation:name-arrive .7s cubic-bezier(.16,1,.3,1) backwards}
-  .people-hero[data-mode=scroll] .person-card[data-active=true] .person-name>span:nth-child(2)>span{animation-delay:.075s}
-}
-@media (min-width:1024px) and (max-height:850px){
-  .people-hero[data-mode=scroll] .hero-sticky{padding-top:22px;padding-bottom:16px}
-  .people-hero[data-mode=scroll] .person-card{padding-block:12px}
-  .people-hero[data-mode=scroll] .person-name{font-size:clamp(64px,6.3vw,86px)}
-  .people-hero[data-mode=scroll] .person-kicker{margin-bottom:16px}
-  .people-hero[data-mode=scroll] .person-signature{margin-top:18px}
-  .people-hero[data-mode=scroll] .person-portrait{width:min(100%,calc(100svh - 440px),360px)}
-  .people-hero[data-mode=scroll] .scene-container{width:min(39.5%,calc(100svh - 440px),360px);margin-top:0}
-}
-@media (max-width:767px){
-  .person-name>span{overflow:visible;padding:0;margin:0}
-  .person-name>span>span{display:inline}
-}
-@keyframes name-arrive{
-  from{transform:translate3d(12px,110%,0) skewY(3deg)}
-  to{transform:translate3d(0,0,0) skewY(0)}
-}
 @media (prefers-reduced-motion:reduce){
   .motion-chapter{border-radius:0!important}
-  .person-copy,.scene-parallax{transform:none!important}
 }
 /* Owner, 28/11/2026: "uma seção, uma tela". Each chapter is at least one screen tall, starts under the
    fixed header and leaves the next one below the fold, and its content is composed to use that screen. Only
@@ -284,7 +210,6 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 /* Owner, 28/11/2026 ("as seções no desktop estão ridiculamente grandes"): one restrained desktop scale.
    A narrower measure for every chapter and the header, and display type that stops growing early. */
 @media (min-width:1024px){
-  .people-hero .person-name{font-size:clamp(56px,5.4vw,84px)}
   .services-section .section-heading h2{font-size:clamp(34px,3.2vw,52px)}
 }
 
@@ -354,3 +279,18 @@ html[data-large-text] :is(.hero-line,.hero-fade,[data-reveal]){--enter-x:0px;--e
 }
 html[data-large-text] .devs-intro{display:none}
 html[data-large-text] .devs-credits :is(h2,li){animation:none}
+/* Enlarged text shared rules, moved from mobile-hero.css when #a-gente became TeamFan. */
+html[data-large-text] :is(h1,h2,h3,h4,p,a,.button){overflow-wrap:anywhere}
+html[data-large-text] :is(.case,.package-grid,.section-heading,.founders){grid-template-columns:minmax(0,1fr)}
+html[data-large-text] .corretor-case>:is(.case-copy,.project-stage){grid-column:auto;grid-row:auto}
+html[data-large-text] :is(.section-shell,.case-copy,.case-copy-text,.package-grid,.package-summary,.package-details,.founder,.colophon)>*{min-width:0;max-width:100%}
+html[data-large-text] .site-header{width:100svw;height:auto;min-height:80px;padding-block:12px;gap:12px}
+html[data-large-text] .header-actions{min-width:0;flex:1;justify-content:flex-end;gap:12px}
+html[data-large-text] .header-cta{min-width:0;gap:8px;line-height:1.2}
+html[data-large-text] .nav-menu{flex-shrink:0}
+html[data-large-text] .nav-menu nav{top:var(--site-header-height,80px);max-height:calc(100svh - var(--site-header-height,80px))}
+html[data-large-text] section[id]{scroll-margin-top:calc(var(--site-header-height,80px) + 14px)}
+html[data-large-text] .package-summary{position:static}
+html[data-large-text] .package-summary>.button{width:100%;gap:12px;text-align:left}
+html[data-large-text] .footer-word{font-size:12vw;min-width:0}
+@media(max-width:767px){html[data-large-text] .site-header{min-height:72px}}

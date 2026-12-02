@@ -1,0 +1,291 @@
+/* #a-gente: four cards at once, in normal flow. No sticky stage, no scroll track. */
+
+.team-fan {
+  padding-block: clamp(72px, 10svh, 120px) clamp(64px, 8svh, 104px);
+  background: var(--paper);
+}
+
+.team-fan-hint {
+  margin: 0 0 clamp(20px, 3svh, 36px);
+  font-size: 15px;
+  color: var(--quiet);
+}
+
+.team-fan-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-card-slot {
+  min-width: 0;
+}
+
+/* The card is an opaque panel so neighbors in the fan never show through it. */
+.team-card {
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.team-card[open] {
+  box-shadow: 0 16px 40px rgb(20 32 51 / .12);
+}
+
+.team-card-summary {
+  display: block;
+  padding: 16px 16px 20px;
+  border-radius: 12px;
+  list-style: none;
+}
+
+.team-card-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The displaced mist frame is the house motif behind every portrait. */
+.team-card-figure {
+  display: block;
+  position: relative;
+}
+
+.team-card-figure::before {
+  content: '';
+  position: absolute;
+  inset: 8px -8px -8px 8px;
+  background: var(--mist);
+}
+
+.team-card-photo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--mist);
+}
+
+/* Square crop in CSS only; the file keeps its bytes. This portrait is taller than wide. */
+.team-card-photo[src$="/jose-vitor-web.webp"] {
+  object-position: 50% 20%;
+}
+
+.team-card-kicker {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: var(--person-kicker-size);
+  color: var(--quiet);
+}
+
+.team-card-name {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(22px, 5.4vw, 30px);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.team-card-dot {
+  color: var(--blue);
+}
+
+.team-card-signature {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+
+.team-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.team-card-cta .arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform .2s;
+}
+
+.team-card[open] .team-card-cta .arrow {
+  transform: rotate(180deg);
+}
+
+.team-card-cta-close {
+  display: none;
+}
+
+.team-card[open] .team-card-cta-open {
+  display: none;
+}
+
+.team-card[open] .team-card-cta-close {
+  display: inline;
+}
+
+.team-card-back {
+  display: block;
+  padding: 16px 16px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.team-card-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.team-card-label ~ .team-card-label {
+  margin-top: 16px;
+}
+
+.team-card-service {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.team-card-phrase {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.team-card-bio {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--quiet);
+}
+
+/* Native open/close with a smooth height, same pattern as the FAQ. */
+@supports (interpolate-size: allow-keywords) {
+  .team-card {
+    interpolate-size: allow-keywords;
+  }
+  .team-card::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height .32s var(--ease-out-quint, cubic-bezier(.22, 1, .36, 1)), content-visibility .32s allow-discrete;
+  }
+  .team-card[open]::details-content {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .team-card[open] .team-card-back {
+    animation: team-back-in .4s var(--ease-out-quint, cubic-bezier(.22, 1, .36, 1)) both;
+  }
+}
+
+@keyframes team-back-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .team-card {
+    transition: box-shadow .25s, border-color .25s;
+  }
+  .team-card:hover {
+    border-color: var(--blue);
+  }
+}
+
+@media (max-width: 767px) {
+  .team-fan {
+    --person-kicker-size: 12px;
+  }
+}
+
+@media (min-width: 640px) {
+  .team-fan-list {
+    gap: 24px;
+  }
+  .team-card-summary {
+    padding: 20px 20px 24px;
+  }
+  .team-card-back {
+    padding-inline: 20px;
+    padding-bottom: 24px;
+  }
+  .team-card-name {
+    font-size: clamp(26px, 3.2vw, 34px);
+  }
+}
+
+/* Wide screens: the fan. Four tilted cards, the open one straight and on top. */
+@media (min-width: 1024px) {
+  html:not([data-large-text]) .team-fan-list {
+    display: flex;
+    align-items: flex-start;
+  }
+  html:not([data-large-text]) .team-card-slot {
+    flex: 1 1 0;
+  }
+  html:not([data-large-text]) .team-card-slot + .team-card-slot {
+    margin-left: clamp(-56px, -3.5vw, -24px);
+  }
+  html:not([data-large-text]) .team-card-slot:has(.team-card[open]) {
+    z-index: 5;
+  }
+  html:not([data-large-text]) .team-card-name {
+    font-size: clamp(24px, 2.3vw, 32px);
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-large-text]) .team-card-slot {
+    transform: rotate(var(--tilt, 0deg));
+    transform-origin: 50% 130%;
+    transition: transform .35s var(--ease-out-quint, cubic-bezier(.22, 1, .36, 1));
+  }
+  html:not([data-large-text]) .team-card-slot:has(.team-card[open]) {
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) and (hover: hover) {
+  html:not([data-large-text]) .team-card-slot:has(.team-card:not([open])):hover {
+    transform: rotate(var(--tilt, 0deg)) translateY(-6px);
+  }
+}
+
+/* Enlarged text: a single flowing column that grows instead of clipping. */
+html[data-large-text] .team-fan-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-large-text] .team-card-slot {
+  transform: none;
+}
+
+html[data-large-text] .team-fan {
+  padding-top: var(--site-header-height, 80px);
+}

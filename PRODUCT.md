@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js App Router, React, TypeScript, Tailwind CSS, Lenis, Framer Motion e Three.js, publicado na Vercel em `https://landing-codice.vercel.app`.
+Next.js App Router, React, TypeScript, Tailwind CSS, Lenis e Framer Motion, publicado na Vercel em `https://landing-codice.vercel.app`.
 
 ## Users
 

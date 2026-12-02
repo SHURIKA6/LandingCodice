@@ -17,7 +17,7 @@ function measureLargeText(): boolean {
 /**
  * Global enlarged-text signal (30/11/2026).
  * Owns `document.documentElement[data-large-text]` for the whole page, so no
- * chapter (Hero, services, footer) measures it itself. Other stages only read
+ * chapter (team, services, footer) measures it itself. Other stages only read
  * it through `useLargeText()`.
  */
 export function LargeTextManager() {
