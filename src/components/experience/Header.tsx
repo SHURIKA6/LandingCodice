@@ -28,6 +28,15 @@ export function Header({ away = false }: { away?: boolean }) {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: .001 });
   const showProgress = mode !== 'static' && !largeText;
+  useEffect(() => {
+    const bar = document.querySelector<HTMLElement>('.site-header');
+    if (!bar) return;
+    const measure = () => document.documentElement.style.setProperty('--site-header-height', `${bar.getBoundingClientRect().height}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
   // The header floats over the opening only at the very top of the page. As soon as the page moves,
   // content would pass beneath a transparent bar, so it turns solid. Solid is the CSS default, so
   // without script the bar is never see-through over text. Layout effect: no flash after hydration.

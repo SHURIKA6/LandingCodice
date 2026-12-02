@@ -40,6 +40,7 @@ Mudanças de interface também precisam de conferência no navegador: celular e 
 
 - Stack: Next.js App Router, React, TypeScript, Tailwind CSS, Lenis e Framer Motion. Node `26.x` fixo (a configuração do projeto na Vercel não prevalece sobre isso).
 - Estilo novo entra como utilitário Tailwind. CSS fora de camada vence qualquer utilitário: use só para estados de movimento, `data-*`, keyframes e seletores que utilitários não expressam bem. Nomes de classe existentes são usados por scripts, testes e CSS.
+- O que migrar para Tailwind e o que fica em CSS (incluindo `team-fan.css`, que fica em CSS por decisão): ver [docs/css-para-tailwind.md](docs/css-para-tailwind.md).
 - Framer Motion roda em `LazyMotion strict`: use `m.*`, nunca `motion.*`.
 - `LargeTextManager` é o único dono de `data-large-text`; os demais leem com `useLargeText()`.
 - Todo conteúdo existe no HTML do servidor. Sem JavaScript, com movimento reduzido ou texto ampliado, a página continua completa e legível. Nada focado fica escondido esperando animação.

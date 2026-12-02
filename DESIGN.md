@@ -68,7 +68,7 @@ Bricolage Grotesque em marca, títulos e nomes; Source Sans 3 em leitura e contr
 - **Entradas:** só `opacity` e `transform`, uma keyframe (`enter`), com `--enter-rise`, `--enter-slide`, `--enter-duration` (1200 ms) e `--enter-stagger` (120 ms). Sobem no celular e entram pelos lados a partir de 1024 px. Cada bloco entra uma vez (`Reveal.tsx`). Com movimento reduzido, só opacidade, em 500 ms.
 - **Logo:** os dois Cs chegam líquidos pelas bordas e se juntam em 1 s; depois flutuam em ciclo de 7 s. É o único movimento contínuo. Para com movimento reduzido, texto ampliado ou aba oculta. Não há botão de pausa, por decisão do dono.
 - **Serviços:** no desktop, palco de 400vh com transição entre paradas; no celular em retrato, palco de 300svh com barra de progresso acima do botão flutuante. Nos demais casos, lista.
-- **Equipe:** leque com os quatro cartões ao mesmo tempo; grade 2x2 no celular e fluxo em texto ampliado. Sem trilho de rolagem e sem Three.js.
+- **Equipe:** leque com os quatro cartões ao mesmo tempo; cada cartão vira no próprio eixo para mostrar o verso, e o aberto centraliza e sobe enquanto os outros recuam. Grade 2x2 no celular, fluxo em texto ampliado e sem giro com movimento reduzido. Sem trilho de rolagem.
 - **Rodapé:** as letras de “codice” se encaixam com a rolagem e respondem ao ponteiro.
 - Sem novos palcos fixos ou ciclos sem pedido do dono.
 

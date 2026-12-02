@@ -36,7 +36,7 @@ export default function DevsPage() {
       </div>
       <div className="mt-14 grid gap-4 border-t border-t-line pt-10 md:grid-cols-2 md:gap-16">
         <p className={prose}>
-          Feito com Next.js, React, TypeScript, Tailwind CSS, Lenis, Framer Motion e Three.js, publicado na Vercel.
+          Feito com Next.js, React, TypeScript, Tailwind CSS, Lenis e Framer Motion, publicado na Vercel.
         </p>
         <p className={prose}>
           A API pública e os recursos para agentes estão na <a className="underline decoration-line underline-offset-[5px] hover:decoration-current" href="/developers">página para desenvolvedores</a>.

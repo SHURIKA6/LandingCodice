@@ -108,7 +108,7 @@ Public, read-only API without authentication.
   }
   if (clean === '/devs') {
     const builders = siteContent.founders.filter(founder => founder.id === 'fernando' || founder.id === 'eduardo');
-    return `# Who built this site | Codice\n\n${builders.map(founder => `- ${founder.name}: ${founder.githubHref}`).join('\n')}\n\nBuilt with Next.js, React, TypeScript, Tailwind CSS, Lenis, Framer Motion and Three.js, deployed on Vercel.\n`;
+    return `# Who built this site | Codice\n\n${builders.map(founder => `- ${founder.name}: ${founder.githubHref}`).join('\n')}\n\nBuilt with Next.js, React, TypeScript, Tailwind CSS, Lenis and Framer Motion, deployed on Vercel.\n`;
   }
   return notFoundMarkdown(pathname);
 }
