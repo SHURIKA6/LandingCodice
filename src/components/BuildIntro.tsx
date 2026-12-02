@@ -113,10 +113,11 @@ export function BuildIntro() {
 
   /** Milliseconds into this run, or Infinity once every line has printed. */
   const elapsed = useCallback(() => {
-    const first = log.current?.querySelector('.terminal-line')?.getAnimations()[0];
+    // The last line's animation is the clock: it runs (delay included) until the whole log has printed. The
+    // first line's would stop at its own end, a few hundred ms in, and pin the log to its top.
     const last = log.current?.querySelector('.terminal-line[data-last]')?.getAnimations()[0];
-    if (!first || !last || last.playState === 'finished') return Infinity;
-    return Number(first.currentTime ?? 0);
+    if (!last || last.playState === 'finished') return Infinity;
+    return Number(last.currentTime ?? 0);
   }, []);
 
   const leave = useCallback(() => {
@@ -139,7 +140,8 @@ export function BuildIntro() {
         let latest = lines.length - 1;
         if (time !== Infinity) latest = deployLog.findLastIndex(line => start + line.at <= time);
         const line = lines[Math.max(0, latest)];
-        if (line) box.scrollTop = Math.max(0, line.offsetTop + line.offsetHeight - box.clientHeight);
+        // Both offsets count from the fixed layer, so the box's own offset (controls, padding) comes off.
+        if (line) box.scrollTop = Math.max(0, line.offsetTop - box.offsetTop + line.offsetHeight - box.clientHeight);
       }
       frame = requestAnimationFrame(follow);
     };
