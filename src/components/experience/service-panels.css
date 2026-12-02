@@ -1,111 +1,6 @@
-.service-panels { position: relative; }
-
-.service-panels-track { position: relative; }
-
-.service-panels-viewport { position: relative; }
-/* The layers only exist as a box on the two pinned stages. */
-.service-panels-layers { display: contents; }
-
-/* Flow layout (default, phones, tablets, reduced motion, enlarged text, no-JS). */
-.service-panel {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  padding: 3.5rem 0;
-  border-top: 1px solid var(--line);
-}
-.service-panel:first-of-type { border-top: 0; }
-
-/* A framed thumbnail of each capture: the files keep their bytes; CSS crops each one to its
-   legible part (for the repository print, its name and About column). */
-.service-panel-media {
-  position: relative;
-  width: clamp(140px, 40%, 520px);
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  box-shadow: 0 20px 45px color-mix(in oklch, var(--ink) 5%, transparent);
-}
-.service-panel-media[data-photo] img { transform: none; object-position: top; }
-/* The Corretor's headline sits on the capture's left edge: a narrower frame crops its right side. */
-.service-panel-media[data-photo="software"] img { object-position: left top; }
-.service-panel-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transform: scale(1.31);
-  transform-origin: 50% 56.6%;
-}
-
-.service-panel-copy-mask { display: contents; }
-.service-panel-body { display: grid; gap: .75rem; align-content: center; justify-items: start; min-width: 0; }
-.service-panel-kicker {
-  font-family: var(--display);
-  font-weight: 500;
-  /* One clear step (1.3x) under the smallest chapter h2 at every width. */
-  font-size: clamp(1.875rem, 3.3vw, 3rem);
-  line-height: 1.02;
-  letter-spacing: -.045em;
-  color: var(--ink);
-  margin: 0;
-  text-wrap: balance;
-}
-.service-panel-phrase {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
-  line-height: 1.2;
-  letter-spacing: -.03em;
-  color: var(--quiet);
-  max-width: 24ch;
-}
-.service-panel-signature {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(1rem, 1.4vw, 1.25rem);
-  letter-spacing: -.02em;
-  color: var(--ink);
-  margin-top: .25rem;
-}
-.service-panel-signature { display: inline-flex; align-items: center; gap: .7rem; }
-.service-panel-signature img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
-.service-panel-scope { font-size: 0.9375rem; line-height: 1.55; color: var(--ink); max-width: 46ch; }
-.service-panel-scope-link { font-size: 0.875rem; min-height: 0; margin-left: .25rem; position: relative; }
-/* The link sits in the line of text, so the 44 px touch area is drawn around it instead of growing the line. */
-.service-panel-scope-link::after { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) -4px; }
-
-@media (min-width: 640px) {
-  .service-panel { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; column-gap: clamp(1.5rem, 4vw, 3rem); }
-  .service-panel-media { width: 100%; }
-}
-/* Phones reading the list (landscape, reduced motion, enlarged text, no script): the capture runs
-   the column and the phrase reads as a phrase, not as a caption. */
-@media (max-width: 639px) {
-  .service-panel-media { width: 100%; }
-  .service-panel-phrase { color: var(--ink); font-size: clamp(1.375rem, 7vw, 1.75rem); }
-}
-
-/* The closing keeps its phrase and its link together. */
-.service-panels-closing {
-  padding: 4rem 0 2rem;
-  text-align: center;
-  display: grid;
-  align-content: center;
-  gap: 1rem;
-  justify-items: center;
-}
-.service-panels-closing-phrase {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
-  line-height: 1.08;
-  letter-spacing: -.04em;
-  color: var(--ink);
-  margin: 0;
-  max-width: 22ch;
-}
+/* The flow layout (phones, tablets, reduced motion, enlarged text, no script) and the dark field are utilities in
+   ServicePanels.tsx. What stays here depends on the stage (data-enhanced, data-stage), on variables or on
+   selectors that cross elements. This file is unlayered, so it outranks those utilities in the pinned stages. */
 
 /* Enhanced (desktop, pinned) layout. */
 .service-panels[data-enhanced="true"] .service-panels-track { height: 400vh; }
@@ -148,7 +43,7 @@
 }
 .service-panels[data-enhanced="true"] .service-panel-kicker { font-size: clamp(1.875rem, 2.8vw, 2.625rem); }
 .service-panels[data-enhanced="true"] .service-panel-phrase { font-size: clamp(1.1875rem, 1.5vw, 1.375rem); }
-.service-panels[data-enhanced="true"] .service-panel-scope { padding-top: .9rem; margin-top: .4rem; border-top: 1px solid var(--line); }
+.service-panels[data-enhanced="true"] .service-panel-scope { padding-top: .9rem; margin-top: .4rem; border-top: 1px solid var(--ink-line); }
 
 .service-panels[data-enhanced="true"] .service-panels-closing {
   position: absolute;
@@ -163,7 +58,6 @@
 
 /* ---------- Phones in portrait (06/11/2026): the services change with the scroll, one hold per
    service over the same 300svh, with their own stepper underneath. ---------- */
-.service-progress { display: none; }
 .service-panels[data-stage="story"] .service-panels-track { height: 300svh; }
 /* The room the floating button takes from the foot of the screen (sizes in WhatsAppFloat.tsx). */
 .service-panels[data-stage="story"] { --float-clear: calc(max(12px, env(safe-area-inset-bottom)) + 48px); }
@@ -243,11 +137,6 @@
   bottom: calc(var(--float-clear) + 12px);
   padding-block: 4px;
 }
-.service-progress-track { height: 2px; background: var(--line); overflow: hidden; }
-.service-progress-track > span { display: block; height: 100%; background: var(--blue); transform-origin: left; }
-.service-progress-stops { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; }
-.service-progress-stops > span { width: 7px; height: 7px; border: 1px solid var(--line); background: var(--paper); border-radius: 50%; transition: background 200ms, border-color 200ms; }
-.service-progress-stops > span[data-reached="true"] { background: var(--blue); border-color: var(--blue); }
 .service-panels[data-stage="story"] > .service-panels-closing { padding: 2rem 0 0; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -256,22 +145,11 @@
   .service-panels:is([data-enhanced="true"], [data-stage="story"]) .service-panels-layers { display: contents; }
   .service-panels:is([data-enhanced="true"], [data-stage="story"]) .service-panel { position: static; }
   .service-panels[data-enhanced="true"] .service-panels-closing { position: static; }
-  .service-progress-stops > span { transition: none; }
 }
 
-/* Owner, 28/11/2026: the stage on the dark field, with heavier type. */
-.service-panels .service-panel { border-color: var(--ink-line); }
-.service-panel-media { background: var(--ink-raised); border-color: var(--ink-line); box-shadow: 0 24px 60px oklch(0% 0 0 / .4); }
-.service-panels[data-enhanced="true"] .service-panel-media { background: var(--ink-raised); }
-.service-panel-kicker { color: var(--paper); font-weight: 700; }
-.service-panel-phrase { color: var(--ink-quiet); font-weight: 600; }
-.service-panel-signature { color: var(--paper); font-weight: 600; }
-.service-panel-scope { color: var(--ink-quiet); }
-.service-panels .text-link { color: var(--paper); }
+/* Owner, 28/11/2026: the stage on the dark field. Its colours and weights sit in the utilities of ServicePanels.tsx;
+   focus is drawn for every control of the section at once. */
 .service-panels a:focus-visible { outline: 2px solid var(--color-blue-soft); outline-offset: 4px; }
-.service-panels-closing-phrase { color: var(--paper); }
-.service-panels[data-enhanced="true"] .service-panel-scope { border-top-color: var(--ink-line); }
-@media (max-width: 639px) { .service-panel-phrase { color: var(--paper); } }
 /* The desktop stage keeps its heading for assistive technology only: it never crosses the screen, so it
    rests in its final state instead of waiting for an entrance nobody sees (globals.css, "Entrances"). */
 .service-panels[data-enhanced="true"] .section-heading[data-reveal] :is([data-reveal-item], .reveal-line) { opacity: 1; transform: none; transition: none; }

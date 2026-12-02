@@ -68,6 +68,27 @@
 @layer components{
   .section-shell{@apply mx-auto w-[calc(100%-112px)] max-w-[1480px] max-[1201px]:w-[calc(100%-80px)] max-md:w-[calc(100%-40px)] min-[1201px]:max-w-[1200px]}
   .eyebrow{@apply flex items-center gap-2.5 font-text text-[0.75rem] font-semibold uppercase leading-[1.5] tracking-[.08em] max-md:text-[0.75rem] max-md:tracking-[.04em]}
+  /* Chapter heading (page.tsx, ServicePanels). The sections adjust it from outside (globals.css, service-panels.css). */
+  .section-heading{
+    @apply relative mb-20 grid grid-cols-[1.2fr_1fr] items-end gap-x-20;
+    & > .eyebrow{@apply col-span-full mb-7}
+    & h2{@apply text-[clamp(3rem,5.5vw,5.375rem)] font-medium}
+    & > p:last-child:not(.eyebrow){@apply max-w-[31ch] justify-self-end pb-1 text-[1.0625rem] text-pretty}
+    @media (max-width:1200px){
+      @apply gap-x-12;
+      & h2{@apply text-[4rem]}
+    }
+    @media (max-width:1023px){
+      @apply mb-14 grid-cols-[1fr] gap-6;
+      & > .eyebrow{@apply m-0}
+      & > p:last-child:not(.eyebrow){@apply max-w-[45ch] justify-self-start}
+    }
+    @media (max-width:767px){
+      @apply mb-10.5 gap-5.5;
+      & h2{@apply text-[clamp(2.5rem,9vw,4rem)]}
+      & > p:last-child:not(.eyebrow){@apply text-[1rem]}
+    }
+  }
   .button{@apply inline-flex min-h-13.5 items-center justify-between gap-9 rounded-[3px] px-6 py-3.75 text-[0.9375rem] font-semibold [transition:background_.2s,color_.2s] [&_svg]:size-[1.3em] [--icon-stroke:1.75]}
   .button-primary{@apply bg-blue text-white hover:bg-blue-hover focus-visible:outline-ink}
   .text-link{@apply inline-flex min-h-11 items-center gap-4.5 text-[0.875rem] font-semibold underline decoration-line underline-offset-[5px] hover:decoration-current [&_svg]:size-[1.2em] [--icon-stroke:1.5]}
@@ -107,33 +128,19 @@ html[data-hero-over="true"] .nav-menu summary{border-color:color-mix(in oklch,va
 .services-section .eyebrow{color:var(--ink-quiet)}
 /* The actual interfaces take over the frame after the portraits. */
 .work-section{background:var(--mist);padding-block:104px 112px;position:relative;z-index:2}
-.section-heading{position:relative;margin-bottom:80px;display:grid;grid-template-columns:1.2fr 1fr;column-gap:80px;align-items:end}
-.section-heading>.eyebrow{grid-column:1/-1;margin-bottom:28px}
-.section-heading h2{font-size:clamp(3rem,5.5vw,5.375rem);font-weight:500}
-.section-heading>p:last-child:not(.eyebrow){max-width:31ch;justify-self:end;font-size:1.0625rem;padding-bottom:4px;text-wrap:pretty}
 /* The final blue field keeps the conversation one click away. */
 .contact-section{background:var(--blue)}
 .contact-heading>.eyebrow{color:var(--blue-pale)}
 .contact-heading h2 em{color:inherit}
 .colophon>a svg{width:1.25em;height:1.25em;--icon-stroke:1.25}
-@media (max-width:1200px){
-  .section-heading{column-gap:48px}
-  .section-heading h2{font-size:4rem}
-}
 @media (max-width:1023px){
   .services-section{padding-top:80px}
   .work-section,.package-section{padding-block:80px}
-  .section-heading{grid-template-columns:1fr;gap:24px;margin-bottom:56px}
-  .section-heading>.eyebrow{margin:0}
-  .section-heading>p:last-child:not(.eyebrow){justify-self:start;max-width:45ch}
 }
 @media (max-width:767px){
   section[id]{scroll-margin-top:86px}
   .services-section{padding-top:56px}
   .work-section,.package-section{padding-block:56px}
-  .section-heading{gap:22px;margin-bottom:42px}
-  .section-heading h2{font-size:clamp(2.5rem,9vw,4rem)}
-  .section-heading>p:last-child:not(.eyebrow){font-size:1rem}
   .contact-heading>.eyebrow{max-width:26ch}
 }
 @media (max-width:767px){

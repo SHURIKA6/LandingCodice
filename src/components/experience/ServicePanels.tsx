@@ -27,6 +27,31 @@ const stopAt = (progress: number) => Math.min(CLOSING, Math.max(0, Math.floor(pr
 /** Where each stop rests fully visible: the middle of a panel's window, the closing's final hold. */
 const restingProgress = (stop: number) => stop === CLOSING ? .95 : (stop + .5) / STOP_COUNT;
 
+/** Flow layout and the dark field (the base look of every stage). The pinned stages (data-enhanced, data-stage)
+ *  override these in service-panels.css, which is unlayered and so outranks the utilities. */
+const ui = {
+  panel: 'grid grid-cols-[1fr] gap-[1.5rem] border-t border-ink-line py-[3.5rem] first-of-type:border-t-0 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start sm:gap-x-[clamp(1.5rem,4vw,3rem)]',
+  media: 'relative aspect-[16/10] w-full overflow-hidden border border-ink-line bg-ink-raised shadow-[0_24px_60px_oklch(0%_0_0/.4)]',
+  // Project captures are shown whole from the top; the repository print is zoomed to its legible part.
+  image: 'block size-full origin-[50%_56.6%] object-cover',
+  imageZoom: '[transform:scale(1.31)]',
+  body: 'grid min-w-0 content-center justify-items-start gap-[.75rem]',
+  kicker: 'm-0 font-heading text-[clamp(1.875rem,3.3vw,3rem)] font-bold leading-[1.02] tracking-[-.045em] text-paper text-balance',
+  phrase: 'max-w-[24ch] font-heading text-[clamp(1.25rem,1.9vw,1.75rem)] font-semibold leading-[1.2] tracking-[-.03em] text-ink-quiet max-sm:text-[clamp(1.375rem,7vw,1.75rem)] max-sm:text-paper',
+  signature: 'mt-[.25rem] inline-flex items-center gap-[.7rem] font-heading text-[clamp(1rem,1.4vw,1.25rem)] font-semibold tracking-[-.02em] text-paper',
+  portrait: 'size-11 flex-none rounded-[50%] object-cover',
+  scope: 'max-w-[46ch] text-[.9375rem] leading-[1.55] text-ink-quiet',
+  // The link sits in the line of text, so the 44 px touch area is drawn around it instead of growing the line.
+  scopeLink: 'relative ml-[.25rem] min-h-0 text-[.875rem] text-paper after:absolute after:-inset-x-[4px] after:inset-y-[min(0px,calc((100%-44px)/2))] after:content-[""]',
+  closing: 'grid content-center justify-items-center gap-[1rem] pt-[4rem] pb-[2rem] text-center',
+  closingPhrase: 'm-0 max-w-[22ch] font-heading text-[clamp(1.5rem,3.4vw,2.75rem)] font-semibold leading-[1.08] tracking-[-.04em] text-paper',
+  closingLink: 'text-paper',
+  progressTrack: 'h-[2px] overflow-hidden bg-line',
+  progressFill: 'block h-full origin-left bg-blue',
+  progressStops: 'absolute inset-0 flex items-center justify-between',
+  progressStop: 'size-[7px] rounded-[50%] border border-line bg-paper [transition:background_200ms,border-color_200ms] data-[reached=true]:border-blue data-[reached=true]:bg-blue',
+};
+
 function memberById(id: ServicePanel['memberId']) {
   return teamMembers.find(member => member.id === id)!;
 }
@@ -75,22 +100,23 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
 
   const desktop = stage === 'desktop';
   const story = stage === 'story';
+  const photo = service.id !== 'assistencia'; // project captures, not the repository print
   return (
-    <m.article className="service-panel" data-side={service.side} data-stop={index} data-active={active}
+    <m.article className={`service-panel ${ui.panel}`} data-side={service.side} data-stop={index} data-active={active}
       aria-labelledby={`service-${service.id}`} style={desktop ? { opacity, x: 0 } : story ? { zIndex } : undefined}>
-      <m.div className="service-panel-media" data-photo={service.id === 'assistencia' ? undefined : service.id /* project captures, not the repository print */}
+      <m.div className={`service-panel-media ${ui.media}`} data-photo={photo ? service.id : undefined}
         style={desktop ? { x: mediaX, scale: mediaScale } : story ? { x: storyX, y: storyY, scale: storyScale, rotate: storyRotate, opacity: storyOpacity } : undefined}>
-        <img src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} loading="lazy" decoding="async" draggable={false} />
+        <img className={`${ui.image} ${photo ? (service.id === 'software' ? 'object-[left_top]' : 'object-top') : ui.imageZoom}`} src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} loading="lazy" decoding="async" draggable={false} />
       </m.div>
-      <div className="service-panel-copy-mask">
-        <m.div className="service-panel-body" style={desktop ? { x: textX, y: textY, opacity: textOpacity } : story ? { y: copyY, opacity: copyOpacity } : undefined}>
-          <h3 id={`service-${service.id}`} className="service-panel-kicker">{service.kicker}</h3>
-          <p className="service-panel-phrase">{service.phrase}</p>
-          <p className="service-panel-signature" translate="no"><img src={member.portrait.src} alt="" width={44} height={44} loading="lazy" decoding="async" />{member.name}</p>
-          {service.scope && <p className="service-panel-scope">{service.scope.text}{service.scope.link && <>
+      <div className="service-panel-copy-mask contents">
+        <m.div className={`service-panel-body ${ui.body}`} style={desktop ? { x: textX, y: textY, opacity: textOpacity } : story ? { y: copyY, opacity: copyOpacity } : undefined}>
+          <h3 id={`service-${service.id}`} className={`service-panel-kicker ${ui.kicker}`}>{service.kicker}</h3>
+          <p className={`service-panel-phrase ${ui.phrase}`}>{service.phrase}</p>
+          <p className={`service-panel-signature ${ui.signature}`} translate="no"><img className={ui.portrait} src={member.portrait.src} alt="" width={44} height={44} loading="lazy" decoding="async" />{member.name}</p>
+          {service.scope && <p className={`service-panel-scope ${ui.scope}`}>{service.scope.text}{service.scope.link && <>
             {' '}{service.scope.link.href.startsWith('http')
-              ? <a className="text-link service-panel-scope-link" href={service.scope.link.href} target="_blank" rel="noopener noreferrer">{service.scope.link.label}<Arrow direction="external" /><span className="sr-only"> (abre em outra aba)</span></a>
-              : <a className="text-link service-panel-scope-link" href={service.scope.link.href}>{service.scope.link.label}<Arrow /></a>}
+              ? <a className={`text-link service-panel-scope-link ${ui.scopeLink}`} href={service.scope.link.href} target="_blank" rel="noopener noreferrer">{service.scope.link.label}<Arrow direction="external" /><span className="sr-only"> (abre em outra aba)</span></a>
+              : <a className={`text-link service-panel-scope-link ${ui.scopeLink}`} href={service.scope.link.href}>{service.scope.link.label}<Arrow /></a>}
           </>}</p>}
         </m.div>
       </div>
@@ -102,18 +128,18 @@ function ServiceClosing({ progress, enhanced, active }: { progress: MotionValue<
   const start = services.length / STOP_COUNT;
   const opacity = useTransform(progress, [start, start + 0.1, 1], [0, 1, 1]);
   return (
-    <m.div className="service-panels-closing" data-stop={CLOSING} data-active={active} style={enhanced ? { opacity } : undefined}>
-      <p className="service-panels-closing-phrase">{servicesClosing}</p>
-      <a className="text-link service-panels-closing-link" href="#trabalho">Por que sob medida<Arrow /></a>
+    <m.div className={`service-panels-closing ${ui.closing}`} data-stop={CLOSING} data-active={active} style={enhanced ? { opacity } : undefined}>
+      <p className={`service-panels-closing-phrase ${ui.closingPhrase}`}>{servicesClosing}</p>
+      <a className={`text-link service-panels-closing-link ${ui.closingLink}`} href="#trabalho">Por que sob medida<Arrow /></a>
     </m.div>
   );
 }
 
 /** The portraits' stepper, drawn for the services: one stop per service, filled by the scroll. */
 function ServiceProgress({ progress, active }: { progress: MotionValue<number>; active: number }) {
-  return <div className="service-progress" aria-hidden="true">
-    <div className="service-progress-track"><m.span style={{ scaleX: progress }} /></div>
-    <div className="service-progress-stops">{services.map((service, index) => <span key={service.id} data-reached={active >= index} />)}</div>
+  return <div className="service-progress hidden" aria-hidden="true">
+    <div className={`service-progress-track ${ui.progressTrack}`}><m.span className={ui.progressFill} style={{ scaleX: progress }} /></div>
+    <div className={`service-progress-stops ${ui.progressStops}`}>{services.map((service, index) => <span key={service.id} className={ui.progressStop} data-reached={active >= index} />)}</div>
   </div>;
 }
 
@@ -239,11 +265,11 @@ export function ServicePanels({ heading }: { heading: ReactNode }) {
 
   const story = stage === 'story';
   return (
-    <div ref={section} className="service-panels" data-enhanced={enhanced} data-stage={stage}>
-      <div ref={track} className="service-panels-track">
-        <div className="service-panels-viewport">
+    <div ref={section} className="service-panels relative" data-enhanced={enhanced} data-stage={stage}>
+      <div ref={track} className="service-panels-track relative">
+        <div className="service-panels-viewport relative">
           {heading}
-          <div className="service-panels-layers">
+          <div className="service-panels-layers contents">
             {services.map((service, index) => (
               <ServicePanelItem key={service.id} service={service} index={index} progress={scrollYProgress} storyProgress={storyProgress} stage={stage} active={active === index} />
             ))}

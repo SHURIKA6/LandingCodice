@@ -61,8 +61,8 @@ Contagem de linhas que contêm cada padrão (não é número de ocorrências). G
 
 | Arquivo | Veredito | Motivo |
 | --- | --- | --- |
-| `globals.css` | Parcial | Base e tokens já estão no Tailwind. Migrar: padding e fundo de capítulo, `.section-heading`, `.eyebrow`. Manter: keyframes de entrada (`enter`, `terminal-*`, `intro-out`, `faq-in`), `@supports`, `interpolate-size` do FAQ, `html:has(.reading-page)`, e o bloco de texto ampliado enquanto não houver variante. |
-| `service-panels.css` | Migrar (maior ganho) | Layout em fluxo, grid de duas colunas a partir de `sm`, tipografia com `clamp()`, palco fixo em `data-enhanced`. Manter o recorte da imagem por `data-photo` se a classe arbitrária ficar ilegível. |
+| `globals.css` | Parcial, `.section-heading` feito | `.section-heading` e suas faixas de largura estão em `@layer components` com `@apply`. Manter: padding e fundo dos capítulos (dependem de `:has()` do palco e de `.motion-chapter`), keyframes de entrada, `@supports`, `interpolate-size` do FAQ, `html:has(.reading-page)` e o bloco de texto ampliado enquanto não houver variante. |
+| `service-panels.css` | Parcial, fluxo e tema feitos | Layout em fluxo, grid de duas colunas a partir de `sm`, tipografia com `clamp()`, cores do campo escuro e o stepper estão em utilitários de `ServicePanels.tsx`. Ficam em CSS os palcos `data-enhanced` e `data-stage="story"`, o foco dos links e o estado final do título no desktop. |
 | `team-fan.css` | Manter em CSS | Ver seção 7. |
 | `chapter-choreography.css` | Manter | Movimento ligado a `--chapter-entry` e `--letter-progress`; `clip-path`, `mask-image`, `container-type` e `cqw`. |
 | `interaction-motion.css` | Manter | Transições de hover, setas e animação do menu. Migrar só `transition` simples, se valer a pena. |
@@ -82,6 +82,12 @@ Contagem de linhas que contêm cada padrão (não é número de ocorrências). G
 - O AGENTS.md já aceita CSS para movimento, estado e `data-*`.
 - A parte estática (grid, tipografia, cor) é pequena e está misturada com o movimento. Migrar só ela não compensa.
 - Risco conhecido: o arquivo está fora de camada, então vence qualquer utilitário aplicado no mesmo elemento. Hoje não há utilitário nos mesmos elementos; se houver, a regra precisa ser revisada.
+
+### `service-panels.css`: palcos fixos ficam em CSS
+
+- Os palcos reescrevem muitas propriedades do mesmo elemento (`display`, `padding`, `border`, `gap`, tamanhos com `svh`). Em utilitários, a ordem entre `sm:` e `group-data-[...]` decidiria quem vence; em CSS sem camada a regra é clara: o palco sempre vence o utilitário base.
+- Por isso o arquivo é sem camada de propósito: não mova as regras de palco para `@layer`.
+- Mais de seis valores encadeados em várias regras do palco `story` (`clamp` com `min()` e `svh`, `grid-template-areas`).
 
 ## 8. Verificação obrigatória
 
