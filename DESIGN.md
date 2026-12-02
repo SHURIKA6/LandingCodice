@@ -11,6 +11,9 @@ colors:
   blue-hover: "#203bd8"
   blue-soft: "#a4b2ff"
   blue-pale: "#e0e7ff"
+  ink-quiet: "#aab6cc"
+  ink-raised: "#1c2a42"
+  ink-line: "rgb(247 249 252 / .14)"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, sans-serif"
@@ -34,6 +37,9 @@ typography:
 | `line` | Fios e divisores |
 | `blue-soft` | Destaque sobre o campo escuro (o `blue` não tem contraste ali) |
 | `blue-pale` | Texto secundário sobre azul |
+| `ink-quiet` | Texto secundário sobre o campo escuro (8:1) |
+| `ink-raised` | Superfície elevada sobre o campo escuro (moldura das capturas) |
+| `ink-line` | Fios sobre o campo escuro |
 
 Tokens em `@theme` e `:root` (`src/app/globals.css`).
 
@@ -82,12 +88,13 @@ Bricolage Grotesque em marca, títulos e nomes; Source Sans 3 em leitura e contr
 
 - `.button` e `.button-primary`: ação principal, cantos de 3 px.
 - `.text-link`: link com sublinhado.
+- Menu do desktop: caixa normal, 15 px, peso 600; sem maiúsculas espaçadas.
 - `Arrow.tsx`: um desenho, quatro direções. `external` abre outra aba, `next` segue no site, `down` desce, `up` volta ao início. Setas em links e nas perguntas do FAQ.
 - Botão flutuante de WhatsApp: sempre visível, oculto com o menu aberto.
 
 ## Acessibilidade
 
-Foco visível em todo controle; contraste mínimo de 4,5:1 no texto; alvos de 44 px (hoje “Ver o site” e “Como começar”, nos serviços, são menores); sem rolagem horizontal; com texto ampliado, os palcos viram leitura em fluxo; zoom nunca é bloqueado.
+Foco visível em todo controle; contraste mínimo de 4,5:1 no texto; alvos de 44 px (links dentro do texto ganham a área por um pseudoelemento, sem crescer a linha); texto de no mínimo 12 px; sem rolagem horizontal; com texto ampliado, os palcos viram leitura em fluxo; zoom nunca é bloqueado.
 
 ## Compartilhamento
 

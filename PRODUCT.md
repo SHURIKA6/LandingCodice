@@ -84,4 +84,4 @@ Nome “Codice”, escrito em minúsculas na marca, com um quadrado azul. Símbo
 
 ## Accessibility & Inclusion
 
-Leitura completa sem JavaScript, com movimento reduzido e com texto ampliado; navegação por teclado com foco visível; alvos de toque de 44 px (dois links dos serviços ainda são menores); textos alternativos nas imagens. Aparelho físico e Safari não têm homologação registrada.
+Leitura completa sem JavaScript, com movimento reduzido e com texto ampliado; navegação por teclado com foco visível; alvos de toque de 44 px; textos alternativos nas imagens. Aparelho físico e Safari não têm homologação registrada.

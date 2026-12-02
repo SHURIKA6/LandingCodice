@@ -72,7 +72,9 @@
 .service-panel-signature { display: inline-flex; align-items: center; gap: .7rem; }
 .service-panel-signature img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
 .service-panel-scope { font-size: 15px; line-height: 1.55; color: var(--ink); max-width: 46ch; }
-.service-panel-scope-link { font-size: 14px; min-height: 0; margin-left: .25rem; }
+.service-panel-scope-link { font-size: 14px; min-height: 0; margin-left: .25rem; position: relative; }
+/* The link sits in the line of text, so the 44 px touch area is drawn around it instead of growing the line. */
+.service-panel-scope-link::after { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) -4px; }
 .service-panel-repo { font-size: 13px; }
 
 @media (min-width: 640px) {
@@ -144,7 +146,6 @@
   width: min(100%, calc((100svh - var(--site-header-height, 80px) - 176px) * 1.6));
   justify-self: start;
   padding: 12px;
-  background: #fff;
 }
 .service-panels[data-enhanced="true"] .service-panel-kicker { font-size: clamp(30px, 2.8vw, 42px); }
 .service-panels[data-enhanced="true"] .service-panel-phrase { font-size: clamp(19px, 1.5vw, 22px); }
@@ -261,17 +262,17 @@
 }
 
 /* Owner, 28/11/2026: the stage on the dark field, with heavier type. */
-.service-panels .service-panel { border-color: #ffffff1f; }
-.service-panel-media { background: #1c2a42; border-color: #ffffff1f; box-shadow: 0 24px 60px #0006; }
-.service-panels[data-enhanced="true"] .service-panel-media { background: #1c2a42; }
+.service-panels .service-panel { border-color: var(--ink-line); }
+.service-panel-media { background: var(--ink-raised); border-color: var(--ink-line); box-shadow: 0 24px 60px color-mix(in srgb, black 40%, transparent); }
+.service-panels[data-enhanced="true"] .service-panel-media { background: var(--ink-raised); }
 .service-panel-kicker { color: var(--paper); font-weight: 700; }
-.service-panel-phrase { color: #aab6cc; font-weight: 600; }
+.service-panel-phrase { color: var(--ink-quiet); font-weight: 600; }
 .service-panel-signature { color: var(--paper); font-weight: 600; }
-.service-panel-scope { color: #d7deea; }
+.service-panel-scope { color: var(--ink-quiet); }
 .service-panels .text-link { color: var(--paper); }
-.service-panels a:focus-visible { outline: 2px solid #a4b2ff; outline-offset: 4px; }
+.service-panels a:focus-visible { outline: 2px solid var(--color-blue-soft); outline-offset: 4px; }
 .service-panels-closing-phrase { color: var(--paper); }
-.service-panels[data-enhanced="true"] .service-panel-scope { border-top-color: #ffffff26; }
+.service-panels[data-enhanced="true"] .service-panel-scope { border-top-color: var(--ink-line); }
 @media (max-width: 639px) { .service-panel-phrase { color: var(--paper); } }
 /* The desktop stage keeps its heading for assistive technology only: it never crosses the screen, so it
    rests in its final state instead of waiting for an entrance nobody sees (globals.css, "Entrances"). */

@@ -81,4 +81,3 @@ Botão de pausa da logo, link “Ver soluções” e botão de WhatsApp na abert
 - Grafia “Jose” ou “José”.
 - Linha de escopo da Consultoria.
 - Manter o nome da âncora `#pacote`, que hoje é o processo.
-- Aumentar para 44 px os links “Ver o site” e “Como começar” dos serviços.

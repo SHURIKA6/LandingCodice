@@ -14,7 +14,7 @@ const navigation = landing.navigation;
 const menuLinks = [...landing.navigation, landing.menuContact];
 const navigationLabel = 'Navegação principal';
 /* Shared utilities for repeated links. The desktop link styles apply from 1025px; below that the nav is hidden. */
-const headerLinkClass = 'min-[1025px]:flex min-[1025px]:min-h-11 min-[1025px]:items-center min-[1025px]:text-[12.5px] min-[1025px]:font-semibold min-[1025px]:uppercase min-[1025px]:tracking-[.1em] min-[1025px]:hover:text-blue';
+const headerLinkClass = 'min-[1025px]:flex min-[1025px]:min-h-11 min-[1025px]:items-center min-[1025px]:text-[15px] min-[1025px]:font-semibold min-[1025px]:hover:text-blue';
 const menuLinkClass = 'flex min-h-16 items-center justify-between gap-6 border-b border-b-line font-heading text-[26px] font-medium leading-[1.1] tracking-[-.04em] hover:text-blue [&_svg]:size-5.5';
 
 /** `away`: on the reading pages the brand and the section links lead back to the home page. */

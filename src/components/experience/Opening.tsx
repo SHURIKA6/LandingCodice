@@ -42,7 +42,7 @@ export function Opening() {
 
       <OpeningCopyMotion>
         {photo && <div className="opening-mark relative order-1 mt-7 aspect-[1] w-32 max-lg:self-center lg:order-[-1] lg:mt-0 lg:mb-5 lg:w-[clamp(128px,12svh,176px)]"><OpeningSculpture /></div>}
-        <p className="eyebrow opening-eyebrow hero-fade text-[12px] max-md:text-[11px]" style={step(0)}>{content.eyebrow}</p>
+        <p className="eyebrow opening-eyebrow hero-fade text-[12px]" style={step(0)}>{content.eyebrow}</p>
         <h1 id="hero-title" className="opening-title flex flex-col mt-3.5 font-medium leading-[.96] tracking-[-.05em] text-[length:clamp(34px,min(11.4vw,12.5svh),64px)] md:text-[length:clamp(60px,min(10.6vw,13svh),104px)] lg:text-[length:clamp(52px,min(5.8vw,11svh),86px)]">
           {content.headline.map((line, index) => <span key={line}>
             <span className="opening-line hero-line block sm:whitespace-nowrap data-[accent=true]:text-blue" data-accent={index === content.headline.length - 1} style={step(index + 1)}>{line}</span>{' '}
