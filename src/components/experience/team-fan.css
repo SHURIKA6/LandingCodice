@@ -1,4 +1,5 @@
-/* #a-gente: four cards at once, in normal flow. No sticky stage, no scroll track. */
+/* #a-gente: one row of four on wide screens, a 2x2 grid below. Each card turns on its own vertical axis;
+   the open card centers and rises while the others step back. */
 
 .team-fan {
   padding-block: clamp(72px, 10svh, 120px) clamp(64px, 8svh, 104px);
@@ -12,59 +13,84 @@
 }
 
 .team-fan-list {
+  --overlap: clamp(-56px, -3.5vw, -24px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
-  /* An open card grows alone: its row neighbour keeps its own height. */
-  align-items: start;
 }
 
 .team-card-slot {
+  display: flex;
   min-width: 0;
 }
 
-/* Keyboard focus: the focused card comes above its fan neighbours and the ring stays inside it. */
-.team-card-slot:focus-within {
-  position: relative;
-  z-index: 6;
-}
-
-.team-card-summary:focus-visible {
-  outline-offset: -3px;
-}
-
-/* The card is an opaque panel so neighbors in the fan never show through it. */
+/* Every card in a row stretches to the tallest one, so a long name never leaves the others short. */
 .team-card {
-  height: 100%;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  perspective: 1400px;
+}
+
+/* Both faces share one grid cell: the card is as tall as its taller face, so no text is clipped. */
+.team-card-flip {
+  display: grid;
+  flex: 1;
+  transform-style: preserve-3d;
+  transition: transform .75s var(--ease-out-quint, cubic-bezier(.22, 1, .36, 1));
+}
+
+.team-card[data-open="true"] .team-card-flip {
+  transform: rotateY(180deg);
+}
+
+.team-card-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
 }
 
-.team-card[open] {
-  box-shadow: 0 16px 40px color-mix(in oklch, var(--ink) 12%, transparent);
+.team-card-front {
+  position: relative;
 }
 
-.team-card-summary {
-  display: block;
+.team-card-front-body {
   padding: 16px 16px 20px;
+}
+
+/* The whole front is the control. The visible text beneath it stays plain for readers without JavaScript. */
+.team-card-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
   border-radius: 12px;
-  list-style: none;
+  cursor: pointer;
 }
 
-.team-card-summary::-webkit-details-marker {
-  display: none;
+.team-card-back {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  transform: rotateY(180deg);
 }
 
-/* The displaced mist frame is the house motif behind every portrait. */
 .team-card-figure {
   display: block;
   position: relative;
 }
 
+/* The displaced mist frame is the house motif behind every portrait. */
 .team-card-figure::before {
   content: '';
   position: absolute;
@@ -127,32 +153,28 @@
 }
 
 .team-card-cta .arrow {
-  width: 1.3em;
-  height: 1.3em;
-  --icon-stroke: 1.5;
-  transition: transform .2s;
+  width: 18px;
+  height: 18px;
 }
 
-.team-card[open] .team-card-cta .arrow {
-  transform: rotate(180deg);
+.team-card-back-name {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  color: var(--ink);
 }
 
-.team-card-cta-close {
-  display: none;
+.team-card-back-signature {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--quiet);
 }
 
-.team-card[open] .team-card-cta-open {
-  display: none;
-}
-
-.team-card[open] .team-card-cta-close {
-  display: inline;
-}
-
-.team-card-back {
-  display: block;
-  padding: 16px 16px 20px;
-  border-top: 1px solid var(--line);
+.team-card-back-body {
+  flex: 1;
+  margin-top: 18px;
 }
 
 .team-card-label {
@@ -183,39 +205,29 @@
   color: var(--ink);
 }
 
-/* Native open/close with a smooth height, same pattern as the FAQ. */
-@supports (interpolate-size: allow-keywords) {
-  .team-card {
-    interpolate-size: allow-keywords;
-  }
-  .team-card::details-content {
-    height: 0;
-    overflow: clip;
-    transition: height .32s var(--ease-out-quint, cubic-bezier(.22, 1, .36, 1)), content-visibility .32s allow-discrete;
-  }
-  .team-card[open]::details-content {
-    height: auto;
-  }
+.team-card-close {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .team-card[open] .team-card-back {
-    animation: team-back-in .4s var(--ease-out-quint, cubic-bezier(.22, 1, .36, 1)) both;
-  }
+.team-card-close .arrow {
+  width: 18px;
+  height: 18px;
 }
 
-@keyframes team-back-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .team-card {
-    transition: box-shadow .25s, border-color .25s;
-  }
-  .team-card:hover {
+@media (hover: hover) {
+  .team-card-front:hover {
     border-color: var(--blue);
   }
 }
@@ -230,64 +242,86 @@
   .team-fan-list {
     gap: 24px;
   }
-  .team-card-summary {
-    padding: 20px 20px 24px;
-  }
+  .team-card-front-body,
   .team-card-back {
-    padding-inline: 20px;
-    padding-bottom: 24px;
+    padding: 20px;
   }
   .team-card-name {
     font-size: clamp(1.625rem, 3.2vw, 2.125rem);
   }
 }
 
-/* Wide screens: the fan. Four tilted cards, the open one straight and on top. */
+/* Wide screens: the fan. The cards sit in one row with an overlap; the open one is centered by its own index. */
 @media (min-width: 1024px) {
+  .team-fan-hint {
+    margin-bottom: clamp(64px, 9svh, 96px);
+  }
   html:not([data-large-text]) .team-fan-list {
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 0;
   }
   html:not([data-large-text]) .team-card-slot {
     flex: 1 1 0;
   }
   html:not([data-large-text]) .team-card-slot + .team-card-slot {
-    margin-left: clamp(-56px, -3.5vw, -24px);
-  }
-  html:not([data-large-text]) .team-card-slot:has(.team-card[open]) {
-    z-index: 5;
+    margin-left: var(--overlap);
   }
   html:not([data-large-text]) .team-card-name {
     font-size: clamp(1.5rem, 2.3vw, 2rem);
   }
 }
 
+/* Motion: the fan tilts; the open card straightens, moves to the middle of the row and rises; the others sink and shrink. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   html:not([data-large-text]) .team-card-slot {
-    transform: rotate(var(--tilt, 0deg));
+    transform: rotate(var(--tilt, 0deg)) translateY(var(--rise, 0px));
     transform-origin: 50% 130%;
-    transition: transform .35s var(--ease-out-quint, cubic-bezier(.22, 1, .36, 1));
+    transition: transform .6s var(--ease-out-quint, cubic-bezier(.22, 1, .36, 1));
   }
-  html:not([data-large-text]) .team-card-slot:has(.team-card[open]) {
-    transform: none;
+  html:not([data-large-text]) .team-fan-list:has(.team-card-slot[data-open="true"]) .team-card-slot[data-open="false"] {
+    transform: rotate(var(--tilt, 0deg)) translateY(calc(var(--rise, 0px) + 28px)) scale(.94);
+  }
+  html:not([data-large-text]) .team-card-slot[data-open="true"] {
+    z-index: 5;
+    transform: translate(calc((1.5 - var(--i)) * (100% + var(--overlap))), -40px) scale(1.05);
   }
 }
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) and (hover: hover) {
-  html:not([data-large-text]) .team-card-slot:has(.team-card:not([open])):hover {
-    transform: rotate(var(--tilt, 0deg)) translateY(-6px);
+  html:not([data-large-text]) .team-card-slot[data-open="false"]:hover {
+    transform: rotate(var(--tilt, 0deg)) translateY(calc(var(--rise, 0px) - 6px));
+  }
+}
+
+/* Reduced motion: no fan, no tilt, no turn. The back simply replaces the front in the same place. */
+@media (prefers-reduced-motion: reduce) {
+  .team-card-flip {
+    transition: none;
+    transform: none !important;
+    transform-style: flat;
+  }
+  .team-card-back {
+    transform: none;
+    visibility: hidden;
+  }
+  .team-card[data-open="true"] .team-card-back {
+    visibility: visible;
+  }
+  .team-card[data-open="true"] .team-card-front {
+    visibility: hidden;
   }
 }
 
 /* Enlarged text: a single flowing column that grows instead of clipping. */
+html[data-large-text] .team-fan {
+  padding-top: var(--site-header-height, 80px);
+}
+
 html[data-large-text] .team-fan-list {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
 
 html[data-large-text] .team-card-slot {
   transform: none;
-}
-
-html[data-large-text] .team-fan {
-  padding-top: var(--site-header-height, 80px);
 }
