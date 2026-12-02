@@ -17,9 +17,6 @@ dist/
 # local deployment metadata
 .vercel/
 
-# generated types
-.astro/
-
 # dependencies
 node_modules/
 
