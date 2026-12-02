@@ -15,7 +15,7 @@ function serviceFor(memberId: (typeof teamMembers)[number]['id']) {
 
 /** #a-gente: the four people at once. Each card opens its own profile, in flow, with no scroll stage. */
 export function TeamFan() {
-  return <section id="a-gente" aria-label="A gente" className="team-fan" style={{ '--person-kicker-size': '14px' } as CSSProperties}>
+  return <section id="a-gente" aria-label="A gente" className="team-fan" style={{ '--person-kicker-size': '0.875rem' } as CSSProperties}>
     <div className="section-shell">
       <p className="team-fan-hint">Escolha um cartão para ver o perfil de cada pessoa.</p>
       <ul className="team-fan-list">
@@ -40,8 +40,6 @@ export function TeamFan() {
                 <span className="team-card-label">Serviço</span>
                 <span className="team-card-service">{service.kicker}</span>
                 <span className="team-card-phrase">{service.phrase}</span>
-                <span className="team-card-label">Biografia</span>
-                <span className="team-card-bio">*** TEXTO AQUI ***</span>
               </div>
             </m.details>
           </li>;

@@ -16,8 +16,8 @@
 }
 .service-panel:first-of-type { border-top: 0; }
 
-/* A framed thumbnail of the repository page, like the project frames: the files keep their bytes;
-   CSS crops each capture to the repository's name and its About column. */
+/* A framed thumbnail of each capture: the files keep their bytes; CSS crops each one to its
+   legible part (for the repository print, its name and About column). */
 .service-panel-media {
   position: relative;
   width: clamp(140px, 40%, 520px);
@@ -25,7 +25,7 @@
   overflow: hidden;
   background: var(--paper);
   border: 1px solid var(--line);
-  box-shadow: 0 20px 45px #1420330d;
+  box-shadow: 0 20px 45px color-mix(in oklch, var(--ink) 5%, transparent);
 }
 .service-panel-media[data-photo] img { transform: none; object-position: top; }
 /* The Corretor's headline sits on the capture's left edge: a narrower frame crops its right side. */
@@ -45,7 +45,7 @@
   font-family: var(--display);
   font-weight: 500;
   /* One clear step (1.3x) under the smallest chapter h2 at every width. */
-  font-size: clamp(30px, 3.3vw, 48px);
+  font-size: clamp(1.875rem, 3.3vw, 3rem);
   line-height: 1.02;
   letter-spacing: -.045em;
   color: var(--ink);
@@ -55,7 +55,7 @@
 .service-panel-phrase {
   font-family: var(--display);
   font-weight: 500;
-  font-size: clamp(20px, 1.9vw, 28px);
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
   line-height: 1.2;
   letter-spacing: -.03em;
   color: var(--quiet);
@@ -64,18 +64,17 @@
 .service-panel-signature {
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(16px, 1.4vw, 20px);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
   letter-spacing: -.02em;
   color: var(--ink);
   margin-top: .25rem;
 }
 .service-panel-signature { display: inline-flex; align-items: center; gap: .7rem; }
 .service-panel-signature img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
-.service-panel-scope { font-size: 15px; line-height: 1.55; color: var(--ink); max-width: 46ch; }
-.service-panel-scope-link { font-size: 14px; min-height: 0; margin-left: .25rem; position: relative; }
+.service-panel-scope { font-size: 0.9375rem; line-height: 1.55; color: var(--ink); max-width: 46ch; }
+.service-panel-scope-link { font-size: 0.875rem; min-height: 0; margin-left: .25rem; position: relative; }
 /* The link sits in the line of text, so the 44 px touch area is drawn around it instead of growing the line. */
 .service-panel-scope-link::after { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) -4px; }
-.service-panel-repo { font-size: 13px; }
 
 @media (min-width: 640px) {
   .service-panel { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; column-gap: clamp(1.5rem, 4vw, 3rem); }
@@ -85,7 +84,7 @@
    the column and the phrase reads as a phrase, not as a caption. */
 @media (max-width: 639px) {
   .service-panel-media { width: 100%; }
-  .service-panel-phrase { color: var(--ink); font-size: clamp(22px, 7vw, 28px); }
+  .service-panel-phrase { color: var(--ink); font-size: clamp(1.375rem, 7vw, 1.75rem); }
 }
 
 /* The closing keeps its phrase and its link together. */
@@ -100,7 +99,7 @@
 .service-panels-closing-phrase {
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(24px, 3.4vw, 44px);
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
   line-height: 1.08;
   letter-spacing: -.04em;
   color: var(--ink);
@@ -147,8 +146,8 @@
   justify-self: start;
   padding: 12px;
 }
-.service-panels[data-enhanced="true"] .service-panel-kicker { font-size: clamp(30px, 2.8vw, 42px); }
-.service-panels[data-enhanced="true"] .service-panel-phrase { font-size: clamp(19px, 1.5vw, 22px); }
+.service-panels[data-enhanced="true"] .service-panel-kicker { font-size: clamp(1.875rem, 2.8vw, 2.625rem); }
+.service-panels[data-enhanced="true"] .service-panel-phrase { font-size: clamp(1.1875rem, 1.5vw, 1.375rem); }
 .service-panels[data-enhanced="true"] .service-panel-scope { padding-top: .9rem; margin-top: .4rem; border-top: 1px solid var(--line); }
 
 .service-panels[data-enhanced="true"] .service-panels-closing {
@@ -181,7 +180,7 @@
    screen; the capture takes whatever height the words leave. */
 .service-panels[data-stage="story"] .section-heading { flex: none; display: block; margin: 0; padding-top: 12px; }
 .service-panels[data-stage="story"] .section-heading > p { display: none; }
-.service-panels[data-stage="story"] .section-heading h2 { font-size: clamp(26px, min(7.6vw, 4.4svh), 44px); }
+.service-panels[data-stage="story"] .section-heading h2 { font-size: clamp(1.625rem, min(7.6vw, 4.4svh), 2.75rem); }
 .service-panels[data-stage="story"] .service-panels-layers {
   display: block;
   position: relative;
@@ -226,17 +225,16 @@
 }
 .service-panels[data-stage="story"] .service-panel-body {
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "kicker kicker" "phrase phrase" "scope scope" "signature repo";
+  grid-template-areas: "kicker kicker" "phrase phrase" "scope scope" "signature signature";
   gap: 6px 12px;
   align-content: start;
   align-items: center;
 }
-.service-panels[data-stage="story"] .service-panel-kicker { grid-area: kicker; font-size: clamp(26px, min(8vw, 3.7svh), 36px); color: #a4b2ff; }
-.service-panels[data-stage="story"] .service-panel-phrase { grid-area: phrase; font-size: clamp(20px, min(6.4vw, 2.9svh), 28px); font-weight: 500; line-height: 1.25; max-width: 28ch; color: var(--paper); }
-.service-panels[data-stage="story"] .service-panel-scope { grid-area: scope; font-size: clamp(13px, 1.7svh, 15px); line-height: 1.45; }
-.service-panels[data-stage="story"] .service-panel-signature { grid-area: signature; font-size: 15px; margin: 0; gap: .5rem; }
+.service-panels[data-stage="story"] .service-panel-kicker { grid-area: kicker; font-size: clamp(1.625rem, min(8vw, 3.7svh), 2.25rem); color: var(--blue-soft); }
+.service-panels[data-stage="story"] .service-panel-phrase { grid-area: phrase; font-size: clamp(1.25rem, min(6.4vw, 2.9svh), 1.75rem); font-weight: 500; line-height: 1.25; max-width: 28ch; color: var(--paper); }
+.service-panels[data-stage="story"] .service-panel-scope { grid-area: scope; font-size: clamp(0.8125rem, 1.7svh, 0.9375rem); line-height: 1.45; }
+.service-panels[data-stage="story"] .service-panel-signature { grid-area: signature; font-size: 0.9375rem; margin: 0; gap: .5rem; }
 .service-panels[data-stage="story"] .service-panel-signature img { width: 32px; height: 32px; }
-.service-panels[data-stage="story"] .service-panel-repo { grid-area: repo; justify-self: end; gap: 8px; }
 /* Owner, 28/11/2026: the stepper runs the whole column, above the floating button. */
 .service-panels[data-stage="story"] .service-progress {
   display: block;
@@ -263,7 +261,7 @@
 
 /* Owner, 28/11/2026: the stage on the dark field, with heavier type. */
 .service-panels .service-panel { border-color: var(--ink-line); }
-.service-panel-media { background: var(--ink-raised); border-color: var(--ink-line); box-shadow: 0 24px 60px color-mix(in srgb, black 40%, transparent); }
+.service-panel-media { background: var(--ink-raised); border-color: var(--ink-line); box-shadow: 0 24px 60px oklch(0% 0 0 / .4); }
 .service-panels[data-enhanced="true"] .service-panel-media { background: var(--ink-raised); }
 .service-panel-kicker { color: var(--paper); font-weight: 700; }
 .service-panel-phrase { color: var(--ink-quiet); font-weight: 600; }

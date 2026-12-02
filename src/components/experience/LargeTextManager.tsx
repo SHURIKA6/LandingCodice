@@ -2,15 +2,14 @@
 
 import { useEffect } from 'react';
 
+/** Text is enlarged when the browser's font size grows the root (type is in rem), or when the team's kicker,
+ *  authored in rem at a 16 px root, renders over 125% (a minimum font size or text-only zoom). */
 function measureLargeText(): boolean {
+  if (parseFloat(getComputedStyle(document.documentElement).fontSize) > 16 * 1.25) return true;
   const kicker = document.querySelector<HTMLElement>('.person-kicker');
-  if (!kicker) {
-    // No team stage on this page: fall back to a generic check (root font growth).
-    const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    return rootSize > 16 * 1.25;
-  }
+  if (!kicker) return false;
   const style = getComputedStyle(kicker);
-  const authored = parseFloat(style.getPropertyValue('--person-kicker-size')) || 14;
+  const authored = (parseFloat(style.getPropertyValue('--person-kicker-size')) || .875) * 16;
   return parseFloat(style.fontSize) > authored * 1.25;
 }
 

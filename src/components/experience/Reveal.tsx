@@ -36,5 +36,5 @@ export function Reveal({ as = 'div', from, className, children }: {
     return () => { observer.disconnect(); node.removeEventListener('focusin', reveal); };
   }, []);
   const Tag = as as 'div';
-  return <Tag ref={ref as RefObject<HTMLDivElement>} className={className} data-reveal="" data-reveal-from={from}>{children}</Tag>;
+  return <Tag ref={ref as RefObject<HTMLDivElement>} className={className} role={as === 'ol' ? 'list' : undefined /* Safari drops list semantics with list-style:none */} data-reveal="" data-reveal-from={from}>{children}</Tag>;
 }

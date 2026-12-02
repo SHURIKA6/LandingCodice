@@ -49,7 +49,7 @@ Site de uma página, com até seis seções. Inclui adaptação a celular e comp
 - Mudanças posteriores, novas páginas, lojas, sistemas, consultoria e assistência têm orçamento separado.
 - A experiência visual autoral da Codice não faz parte do pacote.
 
-O site publica estes termos por `src/data/faq.ts` e `src/data/services.ts`. `src/data/offer.ts` guarda a oferta, mas nenhuma página o importa hoje.
+O site publica estes termos por `src/data/faq.ts` e `src/data/services.ts`.
 
 **Preço:** não aparece no site. O último registrado foi R$ 1.500 (R$ 750 para iniciar e R$ 750 antes da publicação). Confirmar com o dono antes de citar.
 

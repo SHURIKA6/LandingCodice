@@ -1,7 +1,7 @@
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, openSync, unlinkSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
-import { Socket } from 'net';
+import { createSocket } from 'node:dgram';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -25,9 +25,9 @@ const lanAddresses = () =>
 // liberado por next.config.ts; aqui entram os endereços da rede local.
 const allowedOrigins = () => lanAddresses().join(',');
 
-// Abre um socket UDP sem enviar tráfego para descobrir o endereço escolhido pela rota padrão.
+// Um socket UDP "conectado" não envia pacotes: só revela o endereço escolhido pela rota padrão.
 const outboundAddress = async () => {
-  const socket = new Socket();
+  const socket = createSocket('udp4');
   try {
     await new Promise((resolveConnect, rejectConnect) => {
       socket.once('error', rejectConnect);
@@ -37,7 +37,7 @@ const outboundAddress = async () => {
   } catch {
     return null;
   } finally {
-    socket.destroy();
+    socket.close();
   }
 };
 

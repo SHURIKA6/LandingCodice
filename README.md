@@ -31,7 +31,7 @@ Push em `main` publica na Vercel.
 | --- | --- |
 | `SITE_URL` | URL pública usada em canonical, sitemap e dados estruturados |
 | `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | Verificação nos buscadores |
-| `CODEX_RATE_LIMIT` | Requisições por minuto na API (padrão: 300) |
+| `CODICE_RATE_LIMIT` | Requisições por minuto na API (padrão: 300; `CODEX_RATE_LIMIT`, o nome antigo, ainda vale) |
 
 ## Rotas
 

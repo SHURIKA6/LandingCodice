@@ -7,7 +7,7 @@ export const faq = [
   {
     question: 'Vocês são programadores? O que a Codice faz?',
     answer:
-      'Sim. A Codice é um estúdio de programação e web design em Sinop, com devs e programadores que atendem todo o Mato Grosso: sites e sistemas sob medida, consultoria e manutenção de PCs, notebooks e redes. O pacote de entrada é um site de uma página com até seis seções; software personalizado, consultoria e assistência têm orçamento separado.',
+      'Sim. A Codice é um estúdio de programação e web design em Sinop, com programadores que atendem todo o Mato Grosso: sites e sistemas sob medida, consultoria e manutenção de PCs, notebooks e redes. O pacote de entrada é um site de uma página com até seis seções; software personalizado, consultoria e assistência têm orçamento separado.',
   },
   {
     question: 'Vocês atendem onde?',

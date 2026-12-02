@@ -15,9 +15,8 @@ const snapshot = (): MotionMode => window.matchMedia(desktopQuery).matches ? 'de
   : window.matchMedia(storyQuery).matches ? 'mobile-story' : 'mobile-flow';
 const serverSnapshot = (): MotionMode => 'static';
 
-/** Responsive movement is independent of whether the optional renderer is ready. */
-export function useMotionMode({ sceneFailed = false }: { sceneFailed?: boolean } = {}): MotionMode {
+export function useMotionMode(): MotionMode {
   const mode = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const reduce = useReducedPreference();
-  return reduce || (mode === 'desktop' && sceneFailed) ? 'static' : mode;
+  return reduce ? 'static' : mode;
 }

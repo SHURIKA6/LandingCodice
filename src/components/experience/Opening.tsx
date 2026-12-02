@@ -1,5 +1,4 @@
 import { preload } from 'react-dom';
-import type { CSSProperties } from 'react';
 import { openingContent as content, openingPhoto } from '../../data/opening';
 import { OpeningAnchor } from './OpeningAnchor';
 import { OpeningBackdrop } from './OpeningBackdrop';
@@ -7,9 +6,9 @@ import { OpeningCopyMotion } from './OpeningCopyMotion';
 import { OpeningSculpture } from './OpeningSculpture';
 import { openingVisual } from './openingState';
 import './opening.css';
+import { step } from './revealItem';
 
 /** Place of an element in the opening's entrance cascade (globals.css, "Entrances"). */
-const step = (index: number) => ({ '--i': index }) as CSSProperties;
 
 /** First screen (#inicio): the value proposal (30/11/2026) — what Codice does and
  *  proposes to clients — beside a single visual. The team stage (#a-gente) now
@@ -42,13 +41,13 @@ export function Opening() {
 
       <OpeningCopyMotion>
         {photo && <div className="opening-mark relative order-1 mt-7 aspect-[1] w-32 max-lg:self-center lg:order-[-1] lg:mt-0 lg:mb-5 lg:w-[clamp(128px,12svh,176px)]"><OpeningSculpture /></div>}
-        <p className="eyebrow opening-eyebrow hero-fade text-[12px]" style={step(0)}>{content.eyebrow}</p>
-        <h1 id="hero-title" className="opening-title flex flex-col mt-3.5 font-medium leading-[.96] tracking-[-.05em] text-[length:clamp(34px,min(11.4vw,12.5svh),64px)] md:text-[length:clamp(60px,min(10.6vw,13svh),104px)] lg:text-[length:clamp(52px,min(5.8vw,11svh),86px)]">
+        <p className="eyebrow opening-eyebrow hero-fade text-[0.75rem]" style={step(0)}>{content.eyebrow}</p>
+        <h1 id="hero-title" className="opening-title flex flex-col mt-3.5 font-medium leading-[.96] tracking-[-.05em] text-[length:clamp(2.125rem,min(11.4vw,12.5svh),4rem)] md:text-[length:clamp(3.75rem,min(10.6vw,13svh),6.5rem)] lg:text-[length:clamp(3.25rem,min(5.8vw,11svh),5.375rem)]">
           {content.headline.map((line, index) => <span key={line}>
             <span className="opening-line hero-line block sm:whitespace-nowrap data-[accent=true]:text-blue" data-accent={index === content.headline.length - 1} style={step(index + 1)}>{line}</span>{' '}
           </span>)}
         </h1>
-        <p style={step(content.headline.length + 1)} className="opening-lede hero-fade mt-5 max-w-[46ch] text-[16px] leading-[1.5] text-pretty text-ink md:text-[19px] lg:mt-6 lg:max-w-[52ch] lg:text-[18px]">{content.lede}</p>
+        <p style={step(content.headline.length + 1)} className="opening-lede hero-fade mt-5 max-w-[46ch] text-[1rem] leading-[1.5] text-pretty text-ink md:text-[1.1875rem] lg:mt-6 lg:max-w-[52ch] lg:text-[1.125rem]">{content.lede}</p>
       </OpeningCopyMotion>
     </div>
   </section>;

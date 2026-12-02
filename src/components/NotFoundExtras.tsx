@@ -31,7 +31,9 @@ const stopEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart'] as const;
  * script, without reduced motion or enlarged text, and while the tab is visible. Its line is reserved in the
  * HTML, so nothing shifts when it appears.
  */
-export function ReturnCountdown({ seconds = 8, after, homeId }: { seconds?: number; after: number; homeId: string }) {
+const seconds = 8;
+
+export function ReturnCountdown({ after, homeId }: { after: number; homeId: string }) {
   const reduced = useReducedPreference();
   const largeText = useLargeText();
   const [left, setLeft] = useState<number | 'waiting' | 'stopped' | 'cancelled'>('waiting');
@@ -41,7 +43,7 @@ export function ReturnCountdown({ seconds = 8, after, homeId }: { seconds?: numb
     if (!allowed) return;
     const begin = window.setTimeout(() => setLeft(current => (current === 'waiting' ? seconds : current)), after);
     return () => window.clearTimeout(begin);
-  }, [allowed, after, seconds]);
+  }, [allowed, after]);
 
   const counting = allowed && typeof left === 'number';
   useEffect(() => {
@@ -70,9 +72,10 @@ export function ReturnCountdown({ seconds = 8, after, homeId }: { seconds?: numb
     if (left === 0) location.assign('/');
   }, [left]);
 
-  return <p className="mt-4 flex min-h-11 flex-wrap items-center gap-x-5 text-[15px] text-[#d7deea]">
+  // The live region speaks the start and the stop once, not every tick.
+  return <p role="status" className="mt-4 flex min-h-11 flex-wrap items-center gap-x-5 text-[0.9375rem] text-[#d7deea]">
     {counting && <>
-      <span>Voltando ao início em {left} s.</span>
+      <span>Voltando ao início em <span aria-hidden="true">{left}</span><span className="sr-only">{seconds}</span> s.</span>
       <button type="button" data-stay className="text-link text-paper decoration-[#ffffff55]" onClick={() => setLeft('stopped')}>Ficar aqui</button>
     </>}
     {allowed && left === 'stopped' && <span>Contagem parada.</span>}

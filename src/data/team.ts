@@ -1,8 +1,6 @@
 export interface TeamMember {
   readonly id: string;
   readonly name: string;
-  readonly firstName: string;
-  readonly lastName: string;
   readonly signature: string;
   readonly portrait: {
     readonly src: string;
@@ -16,8 +14,6 @@ export const teamMembers = [
   {
     id: 'fernando',
     name: 'Fernando Riad',
-    firstName: 'Fernando',
-    lastName: 'Riad',
     signature: 'Arquitetura e Design',
     portrait: {
       src: '/team/fernando-web.webp',
@@ -29,8 +25,6 @@ export const teamMembers = [
   {
     id: 'eduardo',
     name: 'Eduardo Gobatto',
-    firstName: 'Eduardo',
-    lastName: 'Gobatto',
     signature: 'Engenharia e Produto',
     portrait: {
       src: '/team/eduardo-web.webp',
@@ -42,8 +36,6 @@ export const teamMembers = [
   {
     id: 'victor',
     name: 'Victor Rafael',
-    firstName: 'Victor',
-    lastName: 'Rafael',
     signature: 'Experiência e Sistemas',
     portrait: {
       src: '/team/victor-web.webp',
@@ -55,8 +47,6 @@ export const teamMembers = [
   {
     id: 'jose-vitor',
     name: 'Jose Vitor',
-    firstName: 'Jose',
-    lastName: 'Vitor',
     signature: 'Infra e Redes',
     portrait: {
       src: '/team/jose-vitor-web.webp',

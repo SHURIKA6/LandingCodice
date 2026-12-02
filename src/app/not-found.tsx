@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Subpage } from '../components/Subpage';
 import { LinkRows } from '../components/LinkRows';
 import { CurrentAddress, ReturnCountdown } from '../components/NotFoundExtras';
@@ -5,6 +6,8 @@ import { Terminal, lastAt } from '../components/Terminal';
 import type { TerminalLine } from '../components/Terminal';
 import { landing } from '../data/landing';
 import { notFoundHeaders } from '../data/build';
+
+export const metadata: Metadata = { title: 'Página não encontrada' };
 
 /** The home's sections, as ways forward from an address that does not exist. */
 const destinations = [...landing.navigation, landing.menuContact].map(link => ({ href: `/${link.href}`, name: link.label }));
@@ -22,7 +25,7 @@ export default function NotFound() {
   return (
     <Subpage
       back={false}
-      title={<>Esse caminho ainda <em>não existe.</em></>}
+      title={<>Esse endereço <em>não existe.</em></>}
       lead={<>
         <p>O endereço pode ter mudado ou ter um erro de digitação. As seções do site estão logo abaixo.</p>
         <div className="mt-6"><Terminal lines={response} /></div>

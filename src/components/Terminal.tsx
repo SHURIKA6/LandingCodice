@@ -31,7 +31,7 @@ export function Terminal({ lines, done = false }: { lines: readonly TerminalLine
   return <pre
     lang="en"
     translate="no"
-    className="terminal m-0 font-mono text-[12px] leading-[1.7] whitespace-pre-wrap [overflow-wrap:anywhere] min-[400px]:text-[13px] md:text-[14px]"
+    className="terminal m-0 font-mono text-[0.75rem] leading-[1.7] whitespace-pre-wrap [overflow-wrap:anywhere] min-[400px]:text-[0.8125rem] md:text-[0.875rem]"
     data-done={done || undefined}
   >
     {lines.map(({ tone = 'plain', text, at }, index) => <span

@@ -40,11 +40,9 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
   active: boolean;
 }) {
   const member = memberById(service.memberId);
-  const repository = service.repository;
-  const picture = service.image ?? repository.print;
-  const total = STOP_COUNT;
-  const start = index / total;
-  const end = (index + 1) / total;
+  const picture = service.image;
+  const start = index / STOP_COUNT;
+  const end = (index + 1) / STOP_COUNT;
   // Softer crossfade (30/11/2026): longer overlap shrinks the dark void between stops.
   const enterEnd = start + (end - start) * 0.4;
   const exitStart = start + (end - start) * 0.6;
@@ -80,7 +78,7 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
   return (
     <m.article className="service-panel" data-side={service.side} data-stop={index} data-active={active}
       aria-labelledby={`service-${service.id}`} style={desktop ? { opacity, x: 0 } : story ? { zIndex } : undefined}>
-      <m.div className="service-panel-media" data-photo={service.image ? service.id : undefined}
+      <m.div className="service-panel-media" data-photo={service.id === 'assistencia' ? undefined : service.id /* project captures, not the repository print */}
         style={desktop ? { x: mediaX, scale: mediaScale } : story ? { x: storyX, y: storyY, scale: storyScale, rotate: storyRotate, opacity: storyOpacity } : undefined}>
         <img src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} loading="lazy" decoding="async" draggable={false} />
       </m.div>
@@ -94,10 +92,6 @@ function ServicePanelItem({ service, index, progress, storyProgress, stage, acti
               ? <a className="text-link service-panel-scope-link" href={service.scope.link.href} target="_blank" rel="noopener noreferrer">{service.scope.link.label}<Arrow direction="external" /><span className="sr-only"> (abre em outra aba)</span></a>
               : <a className="text-link service-panel-scope-link" href={service.scope.link.href}>{service.scope.link.label}<Arrow /></a>}
           </>}</p>}
-          {/* Owner, 28/11/2026: no GitHub links in the services chapter. The repository stays in services.ts.
-          <a className="text-link service-panel-repo" href={repository.url} target="_blank" rel="noopener noreferrer">
-            Ver no GitHub<Arrow direction="external" /><span className="sr-only"> o repositório {repository.repo} (abre em outra aba)</span>
-          </a> */}
         </m.div>
       </div>
     </m.article>
@@ -253,8 +247,6 @@ export function ServicePanels({ heading }: { heading: ReactNode }) {
             {services.map((service, index) => (
               <ServicePanelItem key={service.id} service={service} index={index} progress={scrollYProgress} storyProgress={storyProgress} stage={stage} active={active === index} />
             ))}
-            {/* Owner, 28/11/2026: the row of service names under the desktop stage is out.
-            {enhanced && <ol className="service-index" aria-hidden="true">{services.map((service, index) => <li key={service.id} data-active={active === index}>{service.kicker}</li>)}</ol>} */}
             {!story && <ServiceClosing progress={scrollYProgress} enhanced={enhanced} active={active === CLOSING} />}
           </div>
           {story && <ServiceProgress progress={storyProgress} active={active} />}

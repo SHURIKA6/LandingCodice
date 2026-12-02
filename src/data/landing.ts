@@ -5,9 +5,8 @@ const contactMessage = 'Olá! Vim pelo site da Codice e quero conversar sobre um
 
 export const landing = {
   title: 'Codice Web Design | Programadores em Mato Grosso: sites, sistemas e suporte',
-  description: 'Codice é um estúdio de programação e web design em Sinop, MT, atendendo todo o Mato Grosso: sites e sistemas sob medida com nossos devs e programadores, consultoria e manutenção de PCs, notebooks e redes.',
+  description: 'Codice é um estúdio de programação e web design em Sinop, MT, atendendo todo o Mato Grosso: sites e sistemas sob medida com nossos programadores, consultoria e manutenção de PCs, notebooks e redes.',
   founders: siteContent.founders,
-  project: siteContent.projects.find(project => project.id === 'corretor')!,
   contactMessage,
   whyCustom: [
     { title: 'Feito do seu jeito de trabalhar.', text: 'O site e o sistema seguem o seu processo. Você não precisa se adaptar a uma ferramenta pronta.' },
@@ -16,14 +15,13 @@ export const landing = {
     { title: 'Cresce junto com o negócio.', text: 'O site de hoje pode ganhar um sistema amanhã, sobre a mesma base.' },
   ],
   proposal: {
-    
     headline: 'Tecnologia organizada para o seu negócio',
     headlineAccent: 'crescer.',
-    lede: 'Tiramos a operação do improviso, colocamos sua empresa com presença profissional na internet e construímos sistemas que acompanham a rotina real do seu time, não o contrário.',
+    lede: 'Tiramos a operação do improviso, colocamos sua empresa com presença profissional na internet e construímos sistemas que acompanham a rotina real do seu time.',
     topics: [
       {
-        title: 'Presença digital que gera confiança',
-        text: 'Sites rápidos, claros e sob medida para apresentar seus serviços e facilitar o contato.',
+        title: 'Presença digital profissional',
+        text: 'Sites claros e sob medida para apresentar seus serviços e facilitar o contato.',
       },
       {
         title: 'Sistemas feitos para a sua rotina',
@@ -40,7 +38,7 @@ export const landing = {
       { label: 'Escopo', value: 'Combinado por escrito antes de começar' },
     ],
   },
-  /** The general conversation starts with Fernando; the package button keeps `siteOffer.href`. */
+  /** The general conversation starts with Fernando. */
   contactHref: whatsappUrl(siteContent.founders[0].whatsappNumber, contactMessage),
   /** One list, in page order, feeds the header links and the mobile menu. */
   navigation: [

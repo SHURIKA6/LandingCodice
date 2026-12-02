@@ -1,5 +1,3 @@
-import { landing } from './landing';
-
 /**
  * First screen (#inicio), decided by the owner on 05/11/2026 and refocused on
  * 30/11/2026: a client-facing value proposal, not a team intro. The team stage
@@ -9,9 +7,8 @@ import { landing } from './landing';
  */
 export const openingContent = {
   eyebrow: 'Soluções digitais e tecnologia sob medida',
-  headline: ['Sites, sistemas', 'e tecnologia', 'para crescer.'],
+  headline: ['Sites, sistemas', 'e suporte técnico', 'para negócios de\u00a0MT.'],
   lede: 'Desenvolvimento sob medida, consultoria técnica e suporte de computadores e redes para negócios em todo o Mato Grosso.',
-  cta: { label: 'Vamos conversar no WhatsApp', href: landing.contactHref },
 } as const;
 
 export type OpeningPhoto = {

@@ -18,17 +18,6 @@
 /* Forced colours overrides the accent colour (utility in Opening.tsx); unlayered, so it wins there. */
 @media (forced-colors: active) { .opening-line[data-accent="true"] { color: CanvasText; } }
 
-/* ---------- The actions (dead while the opening's CTA is commented out) ---------- */
-.opening-button { position: relative; width: 100%; }
-.opening-button { transition: background .2s, color .2s, transform .2s var(--o-ease); }
-.opening-button:hover { background: #203bd8; }
-@media (hover: hover) { .opening-button:hover { transform: translateY(-1px); } }
-.opening-button:focus-visible { outline-color: var(--ink); }
-
-@media (min-width: 640px) {
-  .opening-button { width: auto; }
-}
-
 /* ---------- The team photo, once the owner sends it ---------- */
 .opening-backdrop[data-motion=true] { will-change: transform; }
 html[data-large-text] .opening-backdrop { transform: none !important; will-change: auto; }
@@ -37,12 +26,12 @@ html[data-large-text] .opening-backdrop { transform: none !important; will-chang
 }
 /* Photo variant: the title and the grid keep their photo-specific sizes (these outrank the utilities). */
 @media (max-width: 767px) {
-  .opening[data-visual="photo"] .opening-title { font-size: clamp(48px, min(17.4vw, 9svh), 96px); }
+  .opening[data-visual="photo"] .opening-title { font-size: clamp(3rem, min(17.4vw, 9svh), 6rem); }
 }
 @media (min-width: 1024px) {
   .opening[data-visual="photo"] .opening-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .opening[data-visual="photo"] .opening-visual { align-self: stretch; display: block; }
-  .opening[data-visual="photo"] .opening-title { font-size: clamp(56px, min(7vw, 10svh), 140px); }
+  .opening[data-visual="photo"] .opening-title { font-size: clamp(3.5rem, min(7vw, 10svh), 8.75rem); }
 }
 
 /* Enlarged text: one flowing column, nothing held side by side. */

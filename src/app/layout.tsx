@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { landing } from '../data/landing';
-import { sharingImage } from '../data/metadata';
+import { homeDescription, homeTitle, sharingImage } from '../data/metadata';
 import { SmoothExperience } from '../components/experience/SmoothExperience';
 import './globals.css';
+import { siteUrl } from '../data/site';
 
 const displayFont = localFont({ src: '../../public/fonts/study/bricolage-grotesque-latin.woff2', variable: '--font-display', weight: '200 800', display: 'swap' });
 const bodyFont = localFont({ src: '../../public/fonts/source-sans-3-latin-wght-normal.woff2', variable: '--font-body', weight: '200 900', display: 'swap' });
 
-const siteUrl = process.env.SITE_URL || 'https://landing-codice.vercel.app';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: landing.title, template: '%s | Codice' },
-  description: landing.description,
+  title: { default: homeTitle, template: '%s | Codice' },
+  description: homeDescription,
   authors: [{ name: 'Codice' }],
   creator: 'Codice',
   publisher: 'Codice',
@@ -24,8 +23,8 @@ export const metadata: Metadata = {
   },
   keywords: ['Codice', 'Codice web design', 'programadores', 'programador', 'devs', 'desenvolvedores', 'programação', 'desenvolvimento de sites', 'desenvolvimento de sistemas', 'estúdio de web design', 'sites profissionais', 'site de uma página', 'sites e sistemas sob medida', 'software personalizado', 'consultoria em tecnologia', 'assistência técnica', 'manutenção de computadores', 'manutenção de notebooks', 'conserto de computadores', 'conserto de notebooks', 'manutenção de redes', 'assistência de redes', 'Sinop', 'Mato Grosso', 'programadores em Mato Grosso', 'criação de sites Mato Grosso'],
   icons: { icon: '/brand-people.svg' },
-  openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Codice', title: landing.title, description: landing.description, url: siteUrl, images: [sharingImage] },
-  twitter: { card: 'summary_large_image', title: landing.title, description: landing.description, images: [sharingImage] },
+  openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Codice', title: homeTitle, description: homeDescription, url: siteUrl, images: [sharingImage] },
+  twitter: { card: 'summary_large_image', title: homeTitle, description: homeDescription, images: [sharingImage] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

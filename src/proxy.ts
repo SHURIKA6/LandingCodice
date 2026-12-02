@@ -1,4 +1,4 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { homeMarkdown, notFoundMarkdown, pageMarkdown, wantsMarkdown } from './lib/agent-markdown';
 
@@ -26,7 +26,7 @@ export function proxy(request: NextRequest) {
     return new NextResponse(homeMarkdown(), { status: 200, headers: MARKDOWN_HEADERS });
   }
 
-  const known = ['/about', '/contact', '/privacy', '/docs', '/developers', '/devs'];
+  const known = ['/about', '/contact', '/privacy', '/terms', '/docs', '/developers', '/devs'];
   if (known.includes(pathname.replace(/\/$/, '') || '/')) {
     return new NextResponse(pageMarkdown(pathname), { status: 200, headers: MARKDOWN_HEADERS });
   }
@@ -36,5 +36,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Files with an extension skip the proxy: they never negotiate Markdown, so they need no `Vary: Accept`.
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.[a-zA-Z0-9]+$).*)'],
+  // So do the JSON endpoints (/api, /.well-known/mcp): asking them for Markdown must not turn them into a 404 page.
+  matcher: ['/((?!_next/static|_next/image|api(?:/|$)|\\.well-known/|favicon.ico|.*\\.[a-zA-Z0-9]+$).*)'],
 };

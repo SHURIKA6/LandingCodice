@@ -76,7 +76,10 @@ Botão de pausa da logo, link “Ver soluções” e botão de WhatsApp na abert
 ## Em aberto com o dono
 
 - Foto da equipe.
+- Biografias da equipe: o verso dos cartões (`TeamFan.tsx`) mostra só o serviço até o dono mandar os textos.
 - Quantos contatos publicar: o Markdown para agentes mostra dois; `/contact`, API e MCP mostram quatro.
 - Grafia “Jose” ou “José”.
 - Linha de escopo da Consultoria.
 - Manter o nome da âncora `#pacote`, que hoje é o processo.
+- CNPJ, razão social e encarregado de dados: `/privacy` cita só “Codice, Sinop, Mato Grosso”.
+- `/terms` é rascunho: revisar cancelamento, reembolso, correção de defeitos e o compromisso de apagar conversas a pedido em `/privacy`.

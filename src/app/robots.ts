@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { siteUrl } from '../data/site';
 
-const siteUrl = process.env.SITE_URL || 'https://landing-codice.vercel.app';
 
 export default function robots(): MetadataRoute.Robots {
   return {

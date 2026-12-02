@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
 
+/** Home title and description: the title is complete (the layout's "| Codice" template does not apply to it). */
+export const homeTitle = 'Codice | Programadores de sites e sistemas em Mato Grosso';
+export const homeDescription = 'Estúdio de programação e web design em Sinop, MT: sites e sistemas sob medida, consultoria e conserto de PCs, notebooks e redes em todo o Mato Grosso.';
+
 export const sharingImage = {
   url: '/media/codice-share-v1.png',
   width: 1200,

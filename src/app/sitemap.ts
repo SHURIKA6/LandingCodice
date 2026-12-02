@@ -1,11 +1,15 @@
 import type { MetadataRoute } from 'next';
+import { siteUrl } from '../data/site';
 
-const siteUrl = process.env.SITE_URL || 'https://landing-codice.vercel.app';
+
+/** Last time the pages' content changed; update it with them. */
+const lastModified = new Date('2026-12-02');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: new URL('/', siteUrl).href,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 1,
       images: [
@@ -15,8 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${siteUrl}/media/roger-shot.webp`,
       ],
     },
-    ...['/about', '/contact', '/privacy', '/docs', '/developers'].map(path => ({
+    ...['/about', '/contact', '/privacy', '/terms', '/docs', '/developers'].map(path => ({
       url: new URL(path, siteUrl).href,
+      lastModified,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

@@ -1,5 +1,3 @@
-import { teamMembers } from '../../data/team.ts';
-
 export type MobilePose = {
   xPercent: number;
   yPercent: number;
@@ -16,33 +14,31 @@ export type MobileStoryFrame = { activeIndex: number; panels: readonly MobilePos
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const smooth = (value: number) => { const t = clamp(value, 0, 1); return t * t * (3 - 2 * t); };
 
-/** Segment layout: one readable hold per person, one reversible handoff between each pair. */
+/** Segment layout: one readable hold per panel, one reversible handoff between each pair. */
 const HANDOFF_LENGTH = 0.18;
 
-function holdLength(count: number = teamMembers.length): number {
+function holdLength(count: number): number {
   return (1 - (count - 1) * HANDOFF_LENGTH) / count;
 }
 
-function cursorAt(progress: number, count: number = teamMembers.length): number {
+function cursorAt(progress: number, count: number): number {
   const hold = holdLength(count);
-  const people = count;
-  for (let index = 0; index < people - 1; index += 1) {
+  for (let index = 0; index < count - 1; index += 1) {
     const holdEnd = index * (hold + HANDOFF_LENGTH) + hold;
     if (progress <= holdEnd) return index;
     const handoffEnd = holdEnd + HANDOFF_LENGTH;
     if (progress < handoffEnd) return index + smooth((progress - holdEnd) / HANDOFF_LENGTH);
   }
-  return people - 1;
+  return count - 1;
 }
 
 /** Holds for reading, reversible handoffs, no frame-dependent state. */
-export function getMobileStoryFrame(progress: number, count: number = teamMembers.length): MobileStoryFrame {
+export function getMobileStoryFrame(progress: number, count: number): MobileStoryFrame {
   const p = Number.isNaN(progress) ? 0 : clamp(progress, 0, 1);
   const cursor = cursorAt(p, count);
-  const people = count;
   return {
     activeIndex: Math.round(cursor),
-    panels: Array.from({ length: people }, (_, index) => {
+    panels: Array.from({ length: count }, (_, index) => {
       const distance = index - cursor;
       const depth = Math.abs(distance);
       return {
@@ -60,14 +56,13 @@ export function getMobileStoryFrame(progress: number, count: number = teamMember
 }
 
 /** Progress values that sit inside each readable hold: one stop per person. */
-export function mobileStoryStops(count: number = teamMembers.length): readonly number[] {
+export function mobileStoryStops(count: number): readonly number[] {
   const hold = holdLength(count);
-  const people = count;
-  return Array.from({ length: people }, (_, index) => index * (hold + HANDOFF_LENGTH) + hold / 2);
+  return Array.from({ length: count }, (_, index) => index * (hold + HANDOFF_LENGTH) + hold / 2);
 }
 
 /** Hold ends and handoff ends: where pose continuity between segments matters most. */
-export function mobileStoryBoundaries(count: number = teamMembers.length): readonly number[] {
+export function mobileStoryBoundaries(count: number): readonly number[] {
   const hold = holdLength(count);
   return Array.from({ length: count - 1 }, (_, index) => {
     const holdEnd = index * (hold + HANDOFF_LENGTH) + hold;

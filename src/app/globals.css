@@ -15,9 +15,9 @@
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-blue: var(--blue);
-  --color-blue-hover: #203bd8;
-  --color-blue-soft: #a4b2ff;
-  --color-blue-pale: #e0e7ff;
+  --color-blue-hover: var(--blue-hover);
+  --color-blue-soft: var(--blue-soft);
+  --color-blue-pale: var(--blue-pale);
   --color-mist: var(--mist);
   --color-quiet: var(--quiet);
   --color-line: var(--line);
@@ -28,7 +28,15 @@
   --font-text: var(--body);
 }
 
-:root{--paper:#f7f9fc;--ink:#142033;--blue:#2f4bff;--mist:#dce5f3;--quiet:#526079;--line:#c5cfdf;--ink-quiet:#aab6cc;--ink-raised:#1c2a42;--ink-line:rgb(247 249 252 / .14);--display:var(--font-display),sans-serif;--body:var(--font-body),sans-serif}
+:root{
+  /* Colour in OKLCH (same colours as the former hex: paper #f7f9fc, ink #142033, blue #2f4bff, mist #dce5f3,
+     quiet #526079, blue-hover #203bd8, blue-soft #a4b2ff, blue-pale #e0e7ff, ink-quiet #aab6cc, ink-raised #1c2a42). */
+  --paper:oklch(98.14% .0045 258.32);--ink:oklch(24.26% .0404 259.3);--blue:oklch(52.65% .2634 267.74);--mist:oklch(91.93% .0214 259.19);--quiet:oklch(48.71% .0439 261.92);
+  --blue-hover:oklch(45.77% .2368 266.88);--blue-soft:oklch(78.2% .111 275.63);--blue-pale:oklch(92.99% .0334 272.79);
+  --ink-quiet:oklch(77.4% .0342 262.66);--ink-raised:oklch(28.49% .0484 260.74);--ink-line:oklch(98.14% .0045 258.32 / .14);
+  /* Hairlines are ink at 26% alpha: on paper they equal the former solid #c5cfdf, and on mist or white they adapt. */
+  --line:oklch(46% .095 259.3 / .26);
+  --display:var(--font-display),sans-serif;--body:var(--font-body),sans-serif}
 /* Entrance of titles, labels and text blocks (owner, 28/11/2026). Amplified the same day ("aumente as
    transições"): about three times the travel, a longer settle and a wider cascade. */
 :root{--enter-rise:clamp(48px,8svh,80px);--enter-slide:clamp(96px,10vw,160px);--enter-duration:1200ms;--enter-stagger:120ms}
@@ -39,7 +47,7 @@
 /* Element defaults, in the base layer so utilities win over them. */
 @layer base{
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;font-synthesis:none;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55;font-synthesis:none;-webkit-font-smoothing:antialiased}
   body,button,a,summary{-webkit-tap-highlight-color:transparent}
   ::selection{background:var(--blue);color:white}
   h1,h2,h3,h4,p,figure{margin:0}
@@ -59,55 +67,58 @@
 /* Shared primitives. In the components layer, so a utility on the element can adjust them. */
 @layer components{
   .section-shell{@apply mx-auto w-[calc(100%-112px)] max-w-[1480px] max-[1201px]:w-[calc(100%-80px)] max-md:w-[calc(100%-40px)] min-[1201px]:max-w-[1200px]}
-  .eyebrow{@apply flex items-center gap-2.5 font-text text-[12px] font-semibold uppercase leading-[1.5] tracking-[.08em] max-md:text-[12px] max-md:tracking-[.04em]}
-  .button{@apply inline-flex min-h-13.5 items-center justify-between gap-9 rounded-[3px] px-6 py-3.75 text-[15px] font-semibold [transition:background_.2s,color_.2s] [&_svg]:size-5}
+  .eyebrow{@apply flex items-center gap-2.5 font-text text-[0.75rem] font-semibold uppercase leading-[1.5] tracking-[.08em] max-md:text-[0.75rem] max-md:tracking-[.04em]}
+  .button{@apply inline-flex min-h-13.5 items-center justify-between gap-9 rounded-[3px] px-6 py-3.75 text-[0.9375rem] font-semibold [transition:background_.2s,color_.2s] [&_svg]:size-[1.3em] [--icon-stroke:1.75]}
   .button-primary{@apply bg-blue text-white hover:bg-blue-hover focus-visible:outline-ink}
-  .text-link{@apply inline-flex min-h-11 items-center gap-4.5 text-[14px] font-semibold underline decoration-line underline-offset-[5px] hover:decoration-current [&_svg]:size-4.25}
+  .text-link{@apply inline-flex min-h-11 items-center gap-4.5 text-[0.875rem] font-semibold underline decoration-line underline-offset-[5px] hover:decoration-current [&_svg]:size-[1.2em] [--icon-stroke:1.5]}
   /* Arrow system (Arrow.tsx): one drawn arrow, pointed with the individual rotate property so the
      hover nudges (translate, interaction-motion.css) compose with it. */
+  /* The stroke is drawn in screen pixels (non-scaling-stroke), so it follows the weight of the text beside it:
+     each context sets --icon-stroke. */
+  .arrow{stroke-width:var(--icon-stroke,1.5)}
   .arrow-external{@apply -rotate-45}
   .arrow-down{@apply rotate-90}
   .arrow-up{@apply -rotate-90}
   /* Shared by the header wordmark and the 404 wordmark. */
-  .brand-type{@apply flex min-h-11 items-center gap-[5px] font-heading text-[35px] font-extrabold leading-none tracking-[-.07em] min-[375px]:max-md:text-[31px] max-[375px]:text-[29px]}
+  .brand-type{@apply flex min-h-11 items-center gap-[5px] font-heading text-[2.1875rem] font-extrabold leading-none tracking-[-.07em] min-[375px]:max-md:text-[1.9375rem] max-[375px]:text-[1.8125rem]}
 }
 /* Smooth native scrolling once the page's script runs (SmoothExperience marks the scroll engine);
    without JavaScript an anchor lands at once instead of travelling for over a second. */
 @media (prefers-reduced-motion:no-preference){
   html[data-scroll-engine]{scroll-behavior:smooth}
 }
-.founder-contact small{-webkit-user-select:text;user-select:text}
 section[id]{scroll-margin-top:100px}
 /* Reading pages: what the keyboard reaches going upwards stops below the fixed header. */
 html:has(.reading-page){scroll-padding-top:calc(var(--header) + 16px)}
 /* Solid by default. Only the top of the page, set by script, lets the opening show through. */
 html[data-hero-over="true"] .site-header{background:transparent;border-bottom-color:transparent}
-.header-cta{display:inline-flex;align-items:center;gap:26px;font-size:14px;font-weight:600;min-height:44px}
-.header-cta:hover{color:var(--blue)}
-.header-cta svg{width:18px;height:18px}
-html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);background:rgb(247 249 252 / .55)}
-.nav-menu[open] .menu-strokes i:first-child{transform:translateY(3px) rotate(45deg)}
-.nav-menu[open] .menu-strokes i:last-child{transform:translateY(-3px) rotate(-45deg)}
+html[data-hero-over="true"] .nav-menu summary{border-color:color-mix(in oklch,var(--ink) 50%,transparent);background:color-mix(in oklch,var(--paper) 55%,transparent)}
+/* Menu rows are 26px medium: the arrow draws a touch heavier. */
+.nav-menu nav a{--icon-stroke:1.75}
+.nav-menu[open] .menu-strokes i:first-child{transform:translateY(3.25px) rotate(45deg)}
+.nav-menu[open] .menu-strokes i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
 /* Team portrait crops (including Jose Vitor's taller file) live in team-fan.css. */
 /* Tailwind covers layout and type in the TSX; what remains here depends on state, motion or modes. */
 /* The services chapter opens with the same air as the chapters after it. */
-.services-section{padding-top:104px;padding-bottom:40px;background:var(--ink);color:var(--paper)}
+.services-section{padding-top:104px;padding-bottom:40px;background:var(--ink);color:var(--paper);
+  /* The hairline is ink-alpha, invisible on ink: on this field it is the solid light line (former #c5cfdf). */
+  --line:oklch(85.17% .0248 259.82)}
 .services-section .section-heading h2,.services-section .section-heading p{color:var(--paper)}
 .services-section .eyebrow{color:var(--ink-quiet)}
 /* The actual interfaces take over the frame after the portraits. */
 .work-section{background:var(--mist);padding-block:104px 112px;position:relative;z-index:2}
 .section-heading{position:relative;margin-bottom:80px;display:grid;grid-template-columns:1.2fr 1fr;column-gap:80px;align-items:end}
 .section-heading>.eyebrow{grid-column:1/-1;margin-bottom:28px}
-.section-heading h2{font-size:clamp(48px,5.5vw,86px);font-weight:500}
-.section-heading>p:last-child:not(.eyebrow){max-width:31ch;justify-self:end;font-size:17px;padding-bottom:4px}
+.section-heading h2{font-size:clamp(3rem,5.5vw,5.375rem);font-weight:500}
+.section-heading>p:last-child:not(.eyebrow){max-width:31ch;justify-self:end;font-size:1.0625rem;padding-bottom:4px;text-wrap:pretty}
 /* The final blue field keeps the conversation one click away. */
 .contact-section{background:var(--blue)}
-.contact-heading>.eyebrow{color:#e0e7ff}
+.contact-heading>.eyebrow{color:var(--blue-pale)}
 .contact-heading h2 em{color:inherit}
-.colophon>a svg{width:15px;height:15px}
+.colophon>a svg{width:1.25em;height:1.25em;--icon-stroke:1.25}
 @media (max-width:1200px){
   .section-heading{column-gap:48px}
-  .section-heading h2{font-size:64px}
+  .section-heading h2{font-size:4rem}
 }
 @media (max-width:1023px){
   .services-section{padding-top:80px}
@@ -118,21 +129,16 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 }
 @media (max-width:767px){
   section[id]{scroll-margin-top:86px}
-  .header-cta{font-size:12px;gap:12px}
-  .header-cta svg{width:16px;height:16px}
   .services-section{padding-top:56px}
   .work-section,.package-section{padding-block:56px}
   .section-heading{gap:22px;margin-bottom:42px}
-  .section-heading h2{font-size:clamp(40px,9vw,64px)}
-  .section-heading>p:last-child:not(.eyebrow){font-size:16px}
+  .section-heading h2{font-size:clamp(2.5rem,9vw,4rem)}
+  .section-heading>p:last-child:not(.eyebrow){font-size:1rem}
   .contact-heading>.eyebrow{max-width:26ch}
 }
 @media (max-width:767px){
   #trabalho,#pacote .process,#faq{min-height:0;padding-top:48px;padding-bottom:48px}
   html :is(#trabalho,#pacote,#faq){scroll-margin-top:var(--header)}
-}
-@media (max-width:374px){
-  .header-cta{font-size:12px;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -141,7 +147,7 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 /* FAQ (AEO/GEO): visible dropdown, one open at a time via details[name]. No motion dependency. */
 .faq-section .section-heading{margin-bottom:48px}
 .faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary svg{width:20px;height:20px;flex-shrink:0;transition:transform .2s}
+.faq-item summary svg{width:20px;height:20px;flex-shrink:0;transition:transform .2s;--icon-stroke:1.5}
 .faq-item[open] summary svg{transform:rotate(180deg)}
 /* Smooth height where supported (30/11/2026): pure CSS, native <details> keeps working everywhere. */
 @supports (interpolate-size: allow-keywords) {
@@ -157,8 +163,6 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 .work-section.motion-chapter{background:var(--mist)}
 .services-section.motion-chapter{background:var(--ink)}
 .contact-section.motion-chapter{background:var(--blue)}
-.scroll-frame{min-width:0}
-.scroll-frame-surface{transform-origin:center center}
 @media (prefers-reduced-motion:reduce){
   .motion-chapter{border-radius:0!important}
 }
@@ -171,10 +175,10 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 .services-section:has(.service-panels[data-stage=story]){padding-block:0 24px}
 .services-section:has(.service-panels[data-enhanced=true]){padding-block:0}
 /* Blue on the ink field falls under 3:1; the light blue of the system keeps the accent readable. */
-.services-section .section-heading em{color:#a4b2ff}
+.services-section .section-heading em{color:var(--blue-soft)}
 .why-section{padding-block:calc(var(--header) + clamp(16px,3svh,48px)) clamp(20px,3svh,48px)}
 .why-section .section-heading{grid-template-columns:1fr;gap:clamp(12px,2.4svh,28px);margin-bottom:clamp(20px,4svh,48px)}
-.why-section .section-heading h2{font-size:clamp(34px,3.2vw,52px);text-wrap:balance}
+.why-section .section-heading h2{font-size:clamp(2.125rem,3.2vw,3.25rem);text-wrap:balance}
 .why-section .section-heading>p:last-child:not(.eyebrow){justify-self:start;max-width:36ch;padding:0}
 /* Mobile separation without cards (30/11/2026): a hairline between arguments, no boxes. */
 @media (max-width:767px){
@@ -188,7 +192,7 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 .package-section{padding-block:0}
 @media (min-width:1024px){
   .faq-section .section-heading{grid-template-columns:1fr;gap:24px;margin:0}
-  .faq-section .section-heading h2{font-size:clamp(34px,3.2vw,52px)}
+  .faq-section .section-heading h2{font-size:clamp(2.125rem,3.2vw,3.25rem)}
   .faq-section .section-heading>p:last-child:not(.eyebrow){justify-self:start}
 }
 /* The closing fills the screen: words and action on top, the full-width wordmark and colophon at the foot. */
@@ -198,11 +202,11 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
   :root{--header:var(--site-header-height,72px)}
   .why-section{padding-block:calc(var(--header) + clamp(12px,2.8svh,36px)) 68px}
   .why-section .section-heading{margin-bottom:clamp(16px,3svh,32px)}
-  .why-section .section-heading h2{font-size:clamp(28px,min(8.2vw,5svh),48px)}
-  .why-section .section-heading>p:last-child:not(.eyebrow){font-size:15px;line-height:1.45}
+  .why-section .section-heading h2{font-size:clamp(1.75rem,min(8.2vw,5svh),3rem)}
+  .why-section .section-heading>p:last-child:not(.eyebrow){font-size:0.9375rem;line-height:1.45}
   .faq-section .section-heading{gap:12px;margin-bottom:clamp(16px,3svh,36px)}
-  .faq-section .section-heading h2{font-size:clamp(32px,min(10vw,5.4svh),52px)}
-  .faq-section .section-heading>p:last-child:not(.eyebrow){font-size:15px;line-height:1.45}
+  .faq-section .section-heading h2{font-size:clamp(2rem,min(10vw,5.4svh),3.25rem)}
+  .faq-section .section-heading>p:last-child:not(.eyebrow){font-size:0.9375rem;line-height:1.45}
   /* Three links on one row: the arrows give up their room. */
   .colophon>a svg{display:none}
 }
@@ -212,7 +216,7 @@ html[data-hero-over="true"] .nav-menu summary{border-color:rgb(20 32 51 / .5);ba
 /* Owner, 28/11/2026 ("as seções no desktop estão ridiculamente grandes"): one restrained desktop scale.
    A narrower measure for every chapter and the header, and display type that stops growing early. */
 @media (min-width:1024px){
-  .services-section .section-heading h2{font-size:clamp(34px,3.2vw,52px)}
+  .services-section .section-heading h2{font-size:clamp(2.125rem,3.2vw,3.25rem)}
 }
 
 /* Entrances (owner, 28/11/2026): compositor only (opacity and transform), cascaded by --i. Phones rise;
@@ -283,16 +287,12 @@ html[data-large-text] .devs-intro{display:none}
 html[data-large-text] .devs-credits :is(h2,li){animation:none}
 /* Enlarged text shared rules, moved from mobile-hero.css when #a-gente became TeamFan. */
 html[data-large-text] :is(h1,h2,h3,h4,p,a,.button){overflow-wrap:anywhere}
-html[data-large-text] :is(.case,.package-grid,.section-heading,.founders){grid-template-columns:minmax(0,1fr)}
-html[data-large-text] .corretor-case>:is(.case-copy,.project-stage){grid-column:auto;grid-row:auto}
-html[data-large-text] :is(.section-shell,.case-copy,.case-copy-text,.package-grid,.package-summary,.package-details,.founder,.colophon)>*{min-width:0;max-width:100%}
+html[data-large-text] .section-heading{grid-template-columns:minmax(0,1fr)}
+html[data-large-text] :is(.section-shell,.colophon)>*{min-width:0;max-width:100%}
 html[data-large-text] .site-header{width:100svw;height:auto;min-height:80px;padding-block:12px;gap:12px}
 html[data-large-text] .header-actions{min-width:0;flex:1;justify-content:flex-end;gap:12px}
-html[data-large-text] .header-cta{min-width:0;gap:8px;line-height:1.2}
 html[data-large-text] .nav-menu{flex-shrink:0}
 html[data-large-text] .nav-menu nav{top:var(--site-header-height,80px);max-height:calc(100svh - var(--site-header-height,80px))}
 html[data-large-text] section[id]{scroll-margin-top:calc(var(--site-header-height,80px) + 14px)}
-html[data-large-text] .package-summary{position:static}
-html[data-large-text] .package-summary>.button{width:100%;gap:12px;text-align:left}
 html[data-large-text] .footer-word{font-size:12vw;min-width:0}
 @media(max-width:767px){html[data-large-text] .site-header{min-height:72px}}

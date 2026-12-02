@@ -28,6 +28,7 @@ export const buildRoutes = [
   ['○', '/devs'],
   ['○', '/docs'],
   ['○', '/privacy'],
+  ['○', '/terms'],
   ['○', '/robots.txt'],
   ['○', '/sitemap.xml'],
 ] as const;

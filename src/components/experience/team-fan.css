@@ -7,7 +7,7 @@
 
 .team-fan-hint {
   margin: 0 0 clamp(20px, 3svh, 36px);
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--quiet);
 }
 
@@ -18,10 +18,22 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  /* An open card grows alone: its row neighbour keeps its own height. */
+  align-items: start;
 }
 
 .team-card-slot {
   min-width: 0;
+}
+
+/* Keyboard focus: the focused card comes above its fan neighbours and the ring stays inside it. */
+.team-card-slot:focus-within {
+  position: relative;
+  z-index: 6;
+}
+
+.team-card-summary:focus-visible {
+  outline-offset: -3px;
 }
 
 /* The card is an opaque panel so neighbors in the fan never show through it. */
@@ -33,7 +45,7 @@
 }
 
 .team-card[open] {
-  box-shadow: 0 16px 40px rgb(20 32 51 / .12);
+  box-shadow: 0 16px 40px color-mix(in oklch, var(--ink) 12%, transparent);
 }
 
 .team-card-summary {
@@ -85,7 +97,7 @@
 .team-card-name {
   font-family: var(--display);
   font-weight: 500;
-  font-size: clamp(22px, 5.4vw, 30px);
+  font-size: clamp(1.375rem, 5.4vw, 1.875rem);
   line-height: 1.02;
   letter-spacing: -.04em;
   color: var(--ink);
@@ -99,7 +111,7 @@
 .team-card-signature {
   display: block;
   margin-top: 8px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--quiet);
 }
 
@@ -109,14 +121,15 @@
   gap: 8px;
   min-height: 44px;
   margin-top: 12px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--blue);
 }
 
 .team-card-cta .arrow {
-  width: 18px;
-  height: 18px;
+  width: 1.3em;
+  height: 1.3em;
+  --icon-stroke: 1.5;
   transition: transform .2s;
 }
 
@@ -145,22 +158,18 @@
 .team-card-label {
   display: block;
   margin: 0 0 6px;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--quiet);
 }
 
-.team-card-label ~ .team-card-label {
-  margin-top: 16px;
-}
-
 .team-card-service {
   display: block;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 19px;
+  font-size: 1.1875rem;
   line-height: 1.2;
   letter-spacing: -.02em;
   color: var(--ink);
@@ -169,16 +178,9 @@
 .team-card-phrase {
   display: block;
   margin-top: 6px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--ink);
-}
-
-.team-card-bio {
-  display: block;
-  margin-top: 6px;
-  font-size: 15px;
-  color: var(--quiet);
 }
 
 /* Native open/close with a smooth height, same pattern as the FAQ. */
@@ -220,7 +222,7 @@
 
 @media (max-width: 767px) {
   .team-fan {
-    --person-kicker-size: 12px;
+    --person-kicker-size: 0.75rem;
   }
 }
 
@@ -236,7 +238,7 @@
     padding-bottom: 24px;
   }
   .team-card-name {
-    font-size: clamp(26px, 3.2vw, 34px);
+    font-size: clamp(1.625rem, 3.2vw, 2.125rem);
   }
 }
 
@@ -256,7 +258,7 @@
     z-index: 5;
   }
   html:not([data-large-text]) .team-card-name {
-    font-size: clamp(24px, 2.3vw, 32px);
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
   }
 }
 

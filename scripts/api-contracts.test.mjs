@@ -147,7 +147,7 @@ test('methodNotAllowed returns 405 JSON with the method_not_allowed code', async
 });
 
 test('API index returns the openapi pointer and the public endpoints', async () => {
-  const response = getApiIndex();
+  const response = getApiIndex(requestAt('/api'));
   assert.equal(response.status, 200);
   const body = await jsonBody(response);
   assert.equal(body.openapi, '/openapi.json');
@@ -159,14 +159,14 @@ test('API index returns the openapi pointer and the public endpoints', async () 
 });
 
 test('every path advertised by the API index exists in the openapi specification', async () => {
-  const body = await getApiIndex().json();
+  const body = await getApiIndex(requestAt('/api')).json();
   for (const endpoint of body.endpoints) {
     assert.ok(endpoint.path in openApiSpec.paths, `${endpoint.path} is missing from the specification`);
   }
 });
 
 test('health endpoint reports ok status, service name, version and ISO time', async () => {
-  const response = getHealth();
+  const response = getHealth(requestAt('/api/health'));
   assert.equal(response.status, 200);
   const body = await jsonBody(response);
   assert.equal(body.status, 'ok');

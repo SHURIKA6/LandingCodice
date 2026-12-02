@@ -1,3 +1,5 @@
+import { checkRateLimit } from './rate-limit.ts';
+
 export interface ApiErrorBody {
   readonly type: string;
   readonly title: string;
@@ -8,7 +10,7 @@ export interface ApiErrorBody {
   readonly resolution: string;
 }
 
-const API_ERROR_TYPE_URL = 'https://landing-codice.vercel.app/docs#errors';
+const API_ERROR_TYPE_URL = 'https://landing-codice.vercel.app/docs#errors'; // public docs link, not SITE_URL
 
 const jsonResponseHeaders: HeadersInit = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -52,3 +54,25 @@ export function methodNotAllowed(allowed: readonly string[], headers?: HeadersIn
     headers,
   );
 }
+
+/** Counts the request against the caller's limit; over it, a 429 instead of `respond`. */
+export function withRateLimit(request: Request, respond: (headers: Record<string, string>) => Response): Response {
+  const { allowed, headers } = checkRateLimit(request);
+  if (!allowed) return jsonError(429, 'rate_limit_exceeded', 'Too many requests.', 'Retry after the number of seconds in the Retry-After header.', headers);
+  return respond(headers);
+}
+
+/** A read-only JSON endpoint: rate limit, then `format` (only json), then the payload. */
+export function jsonGet(request: Request, payload: () => unknown): Response {
+  return withRateLimit(request, headers => {
+    const format = new URL(request.url).searchParams.get('format');
+    if (format !== null && format !== 'json') {
+      return jsonError(400, 'unsupported_format', `Query parameter format must be "json", received "${format}".`, 'Omit the format parameter or send format=json.', headers);
+    }
+    return apiJson(payload(), 200, headers);
+  });
+}
+
+/** Handler for the methods an endpoint does not accept. */
+export const notAllowed = (allowed: readonly string[]) => (request: Request): Response =>
+  withRateLimit(request, headers => methodNotAllowed(allowed, headers));

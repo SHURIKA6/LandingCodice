@@ -1,4 +1,7 @@
-const DEFAULT_LIMIT = Number(process.env.CODEX_RATE_LIMIT ?? 300);
+// CODEX_RATE_LIMIT is the old name, still read so an existing deployment keeps its value.
+const DEFAULT_LIMIT = Number(process.env.CODICE_RATE_LIMIT ?? process.env.CODEX_RATE_LIMIT ?? 300);
+/** Past this many callers, expired buckets are dropped so the map does not grow for the instance's lifetime. */
+const MAX_BUCKETS = 10_000;
 const WINDOW_MS = 60_000;
 
 interface Bucket {
@@ -8,7 +11,7 @@ interface Bucket {
 
 const buckets = new Map<string, Bucket>();
 
-export function getClientIp(request: Request): string {
+function getClientIp(request: Request): string {
   const forwarded = request.headers.get('x-forwarded-for');
   if (forwarded) {
     const first = forwarded.split(',')[0]?.trim();
@@ -25,6 +28,7 @@ export function checkRateLimit(request: Request, limit = DEFAULT_LIMIT): {
   const ip = getClientIp(request);
   let bucket = buckets.get(ip);
   if (!bucket || bucket.reset <= now) {
+    if (buckets.size >= MAX_BUCKETS) for (const [key, old] of buckets) if (old.reset <= now) buckets.delete(key);
     bucket = { count: 0, reset: now + WINDOW_MS };
     buckets.set(ip, bucket);
   }

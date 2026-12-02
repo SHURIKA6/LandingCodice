@@ -13,8 +13,9 @@ export default function AboutPage() {
   return (
     <Subpage
       title={<>Sobre a <em>Codice</em></>}
+      breadcrumb={{ name: 'Sobre', path: '/about' }}
       lead={<>A Codice é um estúdio de programação e web design sediado em Sinop, Mato Grosso, atendendo todo o estado. Fazemos sites e sistemas
-        sob medida com nossos devs e programadores, consultoria e manutenção de PCs, notebooks e redes para negócios que precisam apresentar seus
+        sob medida com nossos programadores, consultoria e manutenção de PCs, notebooks e redes para negócios que precisam apresentar seus
         serviços, organizar o trabalho e facilitar o contato com clientes. O time é formado por Fernando Riad,
         Eduardo Gobatto, Victor Rafael e Jose&nbsp;Vitor.</>}
     >
@@ -30,6 +31,7 @@ export default function AboutPage() {
           consultoria e assistência técnica para computadores e equipamentos de rede têm orçamento separado.
         </p>
       </div>
+      <p className={`mt-10 ${prose}`}>Conte o que o seu negócio precisa: <a className="text-link" href="/contact">veja como falar com a gente</a>.</p>
     </Subpage>
   );
 }

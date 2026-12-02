@@ -12,30 +12,30 @@ function Portrait({ member, className }: { member: TeamMember; className: string
   </figure>;
 }
 
-const name = 'font-heading text-[length:clamp(22px,2.2vw,30px)] font-medium leading-[1.1] tracking-[-.04em]';
+const name = 'font-heading text-[length:clamp(1.375rem,2.2vw,1.875rem)] font-medium leading-[1.1] tracking-[-.04em]';
 
 /** The four people, in the home's order, as portraits. */
 export function TeamPortraits() {
-  return <ul className="m-0 grid grid-cols-2 gap-x-6 gap-y-10 p-0 [list-style:none] md:gap-x-10 lg:grid-cols-4">
+  return <ul role="list" className="m-0 grid grid-cols-2 gap-x-6 gap-y-10 p-0 [list-style:none] md:gap-x-10 lg:grid-cols-4">
     {teamMembers.map(member => <li key={member.id}>
       <Portrait member={member} className="mr-2.5" />
       <h2 className={`mt-6 ${name}`} translate="no">{member.name}</h2>
-      <p className="mt-2 text-[15px] text-quiet">{member.signature}</p>
+      <p className="mt-2 text-[0.9375rem] text-quiet">{member.signature}</p>
     </li>)}
   </ul>;
 }
 
 /** The four people with their direct contacts: the WhatsApp number and the GitHub profile of each. */
 export function TeamContacts() {
-  return <ul className="m-0 grid p-0 [list-style:none] lg:grid-cols-2 lg:gap-x-16">
+  return <ul role="list" className="m-0 grid p-0 [list-style:none] lg:grid-cols-2 lg:gap-x-16">
     {teamMembers.map(member => {
       const founder = siteContent.founders.find(person => person.id === member.id)!;
       return <li key={member.id} className="flex items-start gap-6 border-t border-t-line py-8 md:gap-8">
         <Portrait member={member} className="w-[88px] shrink-0 md:w-[144px]" />
         <div className="min-w-0">
           <h2 className={name} translate="no">{member.name}</h2>
-          <p className="mt-1.5 mb-2 text-[15px] text-quiet">{member.signature}</p>
-          <p className="text-[17px] font-semibold">{founder.phoneLabel}</p>
+          <p className="mt-1.5 mb-2 text-[0.9375rem] text-quiet">{member.signature}</p>
+          <p className="text-[1.0625rem] font-semibold">{founder.phoneLabel}</p>
           <p className="flex flex-wrap gap-x-7">
             <a className="text-link" href={whatsappUrl(founder.whatsappNumber, landing.contactMessage)} target="_blank" rel="noopener noreferrer">WhatsApp<Arrow direction="external" /><span className="sr-only"> de {member.name} (abre em outra aba)</span></a>
             {founder.githubHref && <a className="text-link" href={founder.githubHref} target="_blank" rel="noopener noreferrer">GitHub<Arrow direction="external" /><span className="sr-only"> de {member.name} (abre em outra aba)</span></a>}
@@ -48,7 +48,7 @@ export function TeamContacts() {
 
 /** Who built this site (/devs): the people with commits here, with the face, the signature and the GitHub. */
 export function TeamCredits({ ids }: { ids: readonly TeamMember['id'][] }) {
-  return <ul className="m-0 grid p-0 [list-style:none] md:grid-cols-2 md:gap-x-12 lg:gap-x-16">
+  return <ul role="list" className="m-0 grid p-0 [list-style:none] md:grid-cols-2 md:gap-x-12 lg:gap-x-16">
     {ids.map(id => {
       const member = teamMembers.find(person => person.id === id)!;
       const founder = siteContent.founders.find(person => person.id === id)!;
@@ -56,7 +56,7 @@ export function TeamCredits({ ids }: { ids: readonly TeamMember['id'][] }) {
         <Portrait member={member} className="w-[96px] shrink-0 md:w-[144px]" />
         <div className="min-w-0">
           <h3 className={name} translate="no">{member.name}</h3>
-          <p className="mt-1.5 mb-1 text-[15px] text-quiet">{member.signature}</p>
+          <p className="mt-1.5 mb-1 text-[0.9375rem] text-quiet">{member.signature}</p>
           {founder.githubHref && <a className="text-link" href={founder.githubHref} target="_blank" rel="noopener noreferrer">GitHub<Arrow direction="external" /><span className="sr-only"> de {member.name} (abre em outra aba)</span></a>}
         </div>
       </li>;

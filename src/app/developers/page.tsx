@@ -26,6 +26,7 @@ const resources = [
 export default function DevelopersPage() {
   return (
     <Subpage
+      breadcrumb={{ name: 'Desenvolvedores', path: '/developers' }}
       title={<>API e recursos para <em>desenvolvedores</em> da Codice</>}
       lead={<>Os recursos abaixo são públicos e legíveis por máquina, criados para que agentes e integrações acessem
         informações do estúdio sem registro e sem autenticação.</>}
@@ -39,12 +40,12 @@ export default function DevelopersPage() {
             <code translate="no">RateLimit-Reset</code> e, em 429, <code translate="no">Retry-After</code>.
           </p>
           <p>
-            A API é somente leitura e não exige autenticação. /api/health informa o estado do serviço e /api/contacts
-            retorna os contatos públicos do estúdio. A especificação completa está em /openapi.json e o índice de
-            endpoints em /api.
+            A API é somente leitura e não exige autenticação. <code translate="no">/api/health</code> informa o estado do serviço e <code translate="no">/api/contacts</code>
+            retorna os contatos públicos do estúdio. A especificação completa está em <code translate="no">/openapi.json</code> e o índice de
+            endpoints em <code translate="no">/api</code>.
           </p>
         </div>
-        <LinkRows items={resources} />
+        <div><h2 className="sr-only">Recursos</h2><LinkRows items={resources} /></div>
       </div>
     </Subpage>
   );

@@ -16,9 +16,7 @@ section.motion-chapter[data-choreography=true] > .chapter-surface-clip {
 section.package-section.motion-chapter {
   border-radius: 0 !important;
   background:
-    linear-gradient(to bottom, var(--mist), color-mix(in srgb, var(--mist) 78%, transparent) 24%,
-      color-mix(in srgb, var(--mist) 42%, transparent) 52%, color-mix(in srgb, var(--mist) 12%, transparent) 78%, transparent)
-      top / 100% clamp(220px, 34svh, 380px) no-repeat,
+    linear-gradient(in oklch to bottom, var(--mist), transparent) top / 100% clamp(220px, 34svh, 380px) no-repeat,
     var(--paper);
 }
 section.package-section.motion-chapter > .chapter-surface-clip { display: none !important; }
@@ -39,7 +37,7 @@ section.proposal-section.motion-chapter > .chapter-surface-clip,
 section.faq-section.motion-chapter > .chapter-surface-clip { display: none !important; }
 /* The closing passage dissolves into the blue field: no straight foot, no cut along the slant. */
 .contact-section[data-choreography=true] .chapter-surface {
-  background: linear-gradient(to bottom, var(--blue-hover, #203bd8), transparent); clip-path: none;
+  background: linear-gradient(in oklch to bottom, var(--blue-hover), transparent); clip-path: none;
   mask-image: linear-gradient(100deg, black 20%, color-mix(in srgb, black 72%, transparent) 45%, color-mix(in srgb, black 35%, transparent) 68%, color-mix(in srgb, black 10%, transparent) 85%, transparent);
 }
 .motion-chapter[data-choreography=true] .chapter-seam {
@@ -47,10 +45,10 @@ section.faq-section.motion-chapter > .chapter-surface-clip { display: none !impo
   clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
   transform: translate3d(calc(7% - var(--chapter-entry, 1) * 116%), 0, 0);
   opacity: calc(1 - var(--chapter-entry, 1));
-  filter: drop-shadow(10px 12px 16px rgb(20 32 51 / .08));
+  filter: drop-shadow(10px 12px 16px color-mix(in oklch, var(--ink) 8%, transparent));
 }
 .contact-section[data-choreography=true] .chapter-seam {
-  background: linear-gradient(to bottom, var(--paper), transparent); clip-path: none; filter: none;
+  background: linear-gradient(in oklch to bottom, var(--paper), transparent); clip-path: none; filter: none;
   mask-image: linear-gradient(100deg, black 45%, transparent 96%);
   opacity: calc((1 - var(--chapter-entry, 1)) * .16);
 }
@@ -104,6 +102,7 @@ html[data-large-text] .chapter-surface-clip { display: none !important; }
   /* Owner, 28/11/2026: the wordmark runs the full width of the shell, unless the screen is too short. */
   .motion-chapter .footer-word > .footer-letters {
     flex-shrink: 0;
+    letter-spacing: -.085em; /* inherited, it would be a length from .footer-word's own size */
     font-size: min(calc(100cqw / 2.75), 51svh);
   }
   html[data-large-text] .motion-chapter .footer-word > .footer-letters { font-size: calc(100cqw / 7.7); }
@@ -113,7 +112,6 @@ html[data-large-text] .chapter-surface-clip { display: none !important; }
   @media (min-width: 1024px) {
     .motion-chapter .footer-word > .footer-letters {
       margin-left: -.123em;
-      letter-spacing: -.085em; /* inherited, it would be a length from .footer-word's own size */
       font-size: min(calc(100cqw / 2.742), calc((100svh - 360px) * 1.22));
     }
   }

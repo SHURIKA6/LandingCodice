@@ -25,11 +25,13 @@ const resources = [
   { href: '/about', name: 'Sobre a Codice' },
   { href: '/contact', name: 'Contato' },
   { href: '/privacy', name: 'Privacidade' },
+  { href: '/terms', name: 'Termos de serviço' },
 ];
 
 export default function DocsPage() {
   return (
     <Subpage
+      breadcrumb={{ name: 'Documentação', path: '/docs' }}
       title={<>Documentação e recursos para <em>desenvolvedores</em> da Codice</>}
       lead={<>A Codice é um estúdio de programação e web design em Sinop, MT, atendendo todo o Mato Grosso: sites e sistemas
         sob medida, consultoria e manutenção de PCs, notebooks e redes. O pacote de entrada é um site de uma página; o restante tem orçamento separado. Esta
@@ -44,13 +46,13 @@ export default function DocsPage() {
             <code translate="no">Retry-After</code> em respostas 429.
           </p>
           <p>
-            A API pública é somente leitura e não exige autenticação. /api/health retorna o estado do serviço e
-            /api/contacts retorna os contatos públicos do estúdio. A especificação completa está em /openapi.json e o
-            índice de endpoints em /api. O manifest MCP expõe a ferramenta get_codice_contact com os contatos
+            A API pública é somente leitura e não exige autenticação. <code translate="no">/api/health</code> retorna o estado do serviço e
+            <code translate="no">/api/contacts</code> retorna os contatos públicos do estúdio. A especificação completa está em <code translate="no">/openapi.json</code> e o
+            índice de endpoints em <code translate="no">/api</code>. O manifest MCP expõe a ferramenta <code translate="no">get_codice_contact</code> com os contatos
             públicos da equipe.
           </p>
         </div>
-        <LinkRows items={resources} />
+        <div><h2 className="sr-only">Recursos</h2><LinkRows items={resources} /></div>
       </div>
     </Subpage>
   );

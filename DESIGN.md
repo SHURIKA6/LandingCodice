@@ -2,18 +2,18 @@
 name: Codice — Pessoas em cena
 description: Composição clara, campos de cor, tipografia expressiva e retratos reais.
 colors:
-  paper: "#f7f9fc"
-  ink: "#142033"
-  blue: "#2f4bff"
-  mist: "#dce5f3"
-  quiet: "#526079"
-  line: "#c5cfdf"
-  blue-hover: "#203bd8"
-  blue-soft: "#a4b2ff"
-  blue-pale: "#e0e7ff"
-  ink-quiet: "#aab6cc"
-  ink-raised: "#1c2a42"
-  ink-line: "rgb(247 249 252 / .14)"
+  paper: "oklch(98.14% .0045 258.32)"
+  ink: "oklch(24.26% .0404 259.3)"
+  blue: "oklch(52.65% .2634 267.74)"
+  mist: "oklch(91.93% .0214 259.19)"
+  quiet: "oklch(48.71% .0439 261.92)"
+  line: "oklch(46% .095 259.3 / .26)"
+  blue-hover: "oklch(45.77% .2368 266.88)"
+  blue-soft: "oklch(78.2% .111 275.63)"
+  blue-pale: "oklch(92.99% .0334 272.79)"
+  ink-quiet: "oklch(77.4% .0342 262.66)"
+  ink-raised: "oklch(28.49% .0484 260.74)"
+  ink-line: "oklch(98.14% .0045 258.32 / .14)"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, sans-serif"
@@ -34,18 +34,18 @@ typography:
 | `blue` | Ação, palavra em destaque, fechamento |
 | `mist` | Campo suave e moldura deslocada dos retratos |
 | `quiet` | Texto secundário |
-| `line` | Fios e divisores |
+| `line` | Fios e divisores: tinta a 26% de opacidade, igual ao antigo `#c5cfdf` sobre `paper` e se adapta a `mist` e branco. No campo escuro de serviços vira um tom claro sólido |
 | `blue-soft` | Destaque sobre o campo escuro (o `blue` não tem contraste ali) |
 | `blue-pale` | Texto secundário sobre azul |
 | `ink-quiet` | Texto secundário sobre o campo escuro (8:1) |
 | `ink-raised` | Superfície elevada sobre o campo escuro (moldura das capturas) |
 | `ink-line` | Fios sobre o campo escuro |
 
-Tokens em `@theme` e `:root` (`src/app/globals.css`).
+Tokens em `@theme` e `:root` (`src/app/globals.css`), em OKLCH. Degradês de cor interpolam em `oklch`; só máscaras de preto para transparente ficam em sRGB.
 
 ## Tipografia
 
-Bricolage Grotesque em marca, títulos e nomes; Source Sans 3 em leitura e controles. Locais, com `font-display: swap` e licenças preservadas. Títulos em peso 500, com uma palavra em azul quando ajuda a ler. No desktop os títulos de capítulo vão até 52 px (o de `#proposta`, até 84 px), os nomes até 84 px, a abertura até 86 px e o fechamento até 72 px.
+Bricolage Grotesque em marca, títulos e nomes; Source Sans 3 em leitura e controles. Locais, com `font-display: swap` e licenças preservadas. Títulos em peso 500, com uma palavra em azul quando ajuda a ler. No desktop os títulos de capítulo vão até 52 px (o de `#proposta`, até 84 px), os nomes até 84 px, a abertura até 86 px e o fechamento até 72 px. Tamanhos de texto em `rem` (os valores aqui são a 16 px de raiz), para seguir o tamanho de fonte escolhido no navegador; só a palavra do rodapé, medida pela largura, fica fora disso.
 
 ## Layout
 
@@ -89,12 +89,13 @@ Bricolage Grotesque em marca, títulos e nomes; Source Sans 3 em leitura e contr
 - `.button` e `.button-primary`: ação principal, cantos de 3 px.
 - `.text-link`: link com sublinhado.
 - Menu do desktop: caixa normal, 15 px, peso 600; sem maiúsculas espaçadas.
-- `Arrow.tsx`: um desenho, quatro direções. `external` abre outra aba, `next` segue no site, `down` desce, `up` volta ao início. Setas em links e nas perguntas do FAQ.
+- Menu do celular: pílula de 44 px com a palavra “Menu” visível ao lado das duas barras.
+- `Arrow.tsx`: um desenho, quatro direções. `external` abre outra aba, `next` segue no site, `down` desce, `up` volta ao início. Setas em links e nas perguntas do FAQ. O traço é `non-scaling-stroke` e a espessura vem do CSS (`--icon-stroke`): 1,75 px em botões e no menu, 1,5 px em links e no FAQ, 1,25 px no rodapé, acompanhando o peso do texto ao lado; nos links o tamanho segue o texto (`em`).
 - Botão flutuante de WhatsApp: sempre visível, oculto com o menu aberto.
 
 ## Acessibilidade
 
-Foco visível em todo controle; contraste mínimo de 4,5:1 no texto; alvos de 44 px (links dentro do texto ganham a área por um pseudoelemento, sem crescer a linha); texto de no mínimo 12 px; sem rolagem horizontal; com texto ampliado, os palcos viram leitura em fluxo; zoom nunca é bloqueado.
+Foco visível em todo controle; contraste mínimo de 4,5:1 no texto; alvos de 44 px (links dentro do texto ganham a área por um pseudoelemento, sem crescer a linha); texto de no mínimo 12 px; sem rolagem horizontal; com texto ampliado (zoom de texto ou fonte maior no navegador, detectados por `LargeTextManager`), os palcos viram leitura em fluxo; zoom nunca é bloqueado.
 
 ## Compartilhamento
 
