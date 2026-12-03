@@ -5,6 +5,7 @@ import { homeDescription, homeTitle, sharingImage } from '../data/metadata';
 import { SmoothExperience } from '../components/experience/SmoothExperience';
 import './globals.css';
 import { siteUrl } from '../data/site';
+import { sourceComment } from '../data/sourceArt';
 
 const displayFont = localFont({ src: '../../public/fonts/study/bricolage-grotesque-latin.woff2', variable: '--font-display', weight: '200 800', display: 'swap' });
 const bodyFont = localFont({ src: '../../public/fonts/source-sans-3-latin-wght-normal.woff2', variable: '--font-body', weight: '200 900', display: 'swap' });
@@ -30,5 +31,5 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="pt-BR" className={`${displayFont.variable} ${bodyFont.variable}`}><head>
     <meta name="theme-color" content="#f7f9fc" />
-  </head><body><a className="skip-link fixed z-[100] left-5 top-3 px-5.5 py-3 bg-ink text-white [transform:translateY(-200%)] focus:[transform:none]" href="#conteudo">Ir para o conteúdo</a><SmoothExperience>{children}</SmoothExperience><SpeedInsights /></body></html>;
+  </head><body><div hidden dangerouslySetInnerHTML={{ __html: `<!--${sourceComment}-->` }} /><a className="skip-link fixed z-[100] left-5 top-3 px-5.5 py-3 bg-ink text-white [transform:translateY(-200%)] focus:[transform:none]" href="#conteudo">Ir para o conteúdo</a><SmoothExperience>{children}</SmoothExperience><SpeedInsights /></body></html>;
 }
