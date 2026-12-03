@@ -101,7 +101,7 @@ export function TeamFan() {
                   </div>
                   <button type="button" className="team-card-trigger" aria-label={`Ver perfil de ${member.name}`} aria-expanded={isOpen} aria-controls={backId} onClick={() => choose(member.id)} />
                 </div>
-                <div className="team-card-face team-card-back" id={backId} inert={hydrated && !isOpen}>
+                <div className="team-card-face team-card-back" id={backId} inert={hydrated && !isOpen} onClick={() => close(member.id)}>
                   <div className="team-card-back-body">
                     <span className="team-card-figure">
                       <img className="team-card-photo" src={member.portrait.src} alt="" width={member.portrait.width} height={member.portrait.height} loading="lazy" decoding="async" draggable={false} />
@@ -112,7 +112,7 @@ export function TeamFan() {
                     <span className="team-card-service">{service.kicker}</span>
                     <span className="team-card-phrase">{service.phrase}</span>
                   </div>
-                  <button type="button" className="team-card-close" aria-label={`Fechar perfil de ${member.name}`} onClick={() => close(member.id)}>Fechar <Arrow direction="up" /></button>
+                  <button type="button" className="team-card-close" aria-label={`Fechar perfil de ${member.name}`}>Fechar <Arrow direction="up" /></button>
                 </div>
               </div>
             </article>
