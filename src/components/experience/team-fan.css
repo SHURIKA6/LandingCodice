@@ -244,6 +244,38 @@
   .team-card-front:hover {
     border-color: var(--blue);
   }
+
+  /* A soft blue glow follows the mouse on the front face. TeamFan writes --spot-x and --spot-y. It sits behind the
+     text (z-index -1 inside the isolated face) and only fades in, so the turn and the contrast are untouched. */
+  .team-card-front {
+    isolation: isolate;
+  }
+
+  .team-card-front::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+    background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in oklch, var(--blue) 14%, transparent), transparent 70%);
+  }
+
+  .team-card-front:hover::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .team-card-front::before {
+      display: none;
+    }
+  }
+
+  html[data-large-text] .team-card-front::before {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {

@@ -1,6 +1,6 @@
 'use client';
 
-import type { CSSProperties, KeyboardEvent } from 'react';
+import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { teamMembers } from '../../data/team';
 import { services } from '../../data/services';
@@ -66,11 +66,21 @@ export function TeamFan() {
     triggers[(current + (event.key === 'ArrowRight' ? 1 : -1) + triggers.length) % triggers.length].focus();
   };
 
+  /** Mouse only: the glow on a card's front follows the pointer through two CSS variables (no React state). */
+  const onPointerMove = (event: PointerEvent<HTMLUListElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    const front = (event.target as HTMLElement).closest<HTMLElement>('.team-card-front');
+    if (!front) return;
+    const box = front.getBoundingClientRect();
+    front.style.setProperty('--spot-x', `${event.clientX - box.left}px`);
+    front.style.setProperty('--spot-y', `${event.clientY - box.top}px`);
+  };
+
   return <section id="a-gente" aria-label="A gente" className="team-fan" style={{ '--person-kicker-size': '0.875rem' } as CSSProperties}>
     <noscript><style>{noScriptStyles}</style></noscript>
     <div className="section-shell">
       <p className="team-fan-hint">Escolha um cartão para ver o perfil de cada pessoa.</p>
-      <ul ref={list} className="team-fan-list" onKeyDown={onKeyDown}>
+      <ul ref={list} className="team-fan-list" onKeyDown={onKeyDown} onPointerMove={onPointerMove}>
         {teamMembers.map((member, index) => {
           const service = serviceFor(member.id);
           const isOpen = openId === member.id;
